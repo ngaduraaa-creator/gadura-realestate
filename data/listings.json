@@ -132,7 +132,7 @@
     "mlsNumber": "1075066",
     "agentID": "",
     "isOurListing": false,
-    "lastSync": "2026-12-03T17:43:44.084Z"
+    "lastSync": "2026-12-04T10:03:59.543Z"
   },
   {
     "id": "1042190",
@@ -243,7 +243,7 @@
     "mlsNumber": "1036863",
     "agentID": "",
     "isOurListing": false,
-    "lastSync": "2026-12-03T17:43:44.085Z"
+    "lastSync": "2026-12-04T10:03:59.543Z"
   },
   {
     "id": "986454",
@@ -280,7 +280,7 @@
     "state": "New York",
     "zip": "11418",
     "county": "",
-    "price": 925000,
+    "price": 900000,
     "beds": 5,
     "baths": 0,
     "sqft": 0,
@@ -310,7 +310,7 @@
     "mlsNumber": "1076812",
     "agentID": "",
     "isOurListing": false,
-    "lastSync": "2026-12-03T17:43:44.085Z"
+    "lastSync": "2026-12-04T10:03:59.543Z"
   },
   {
     "id": "1036121",
@@ -383,7 +383,7 @@
     "mlsNumber": "1076795",
     "agentID": "",
     "isOurListing": false,
-    "lastSync": "2026-12-03T17:43:44.085Z"
+    "lastSync": "2026-12-04T10:03:59.543Z"
   },
   {
     "id": "1076832",
@@ -413,7 +413,7 @@
     "mlsNumber": "1076832",
     "agentID": "",
     "isOurListing": false,
-    "lastSync": "2026-12-03T17:43:44.085Z"
+    "lastSync": "2026-12-04T10:03:59.543Z"
   },
   {
     "id": "999236",
@@ -470,6 +470,6 @@
     "mlsNumber": "986483",
     "agentID": "",
     "isOurListing": false,
-    "lastSync": "2026-12-03T17:43:44.085Z"
+    "lastSync": "2026-12-04T10:03:59.543Z"
   }
 ]
