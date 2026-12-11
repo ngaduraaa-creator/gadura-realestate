@@ -241,20 +241,28 @@ def build_json_feed() -> str:
 # ---------------------------------------------------------------------------
 # SITEMAP INDEX — references all sitemaps in one file
 # ---------------------------------------------------------------------------
+SITEMAP_INDEX_CHILDREN = [
+    "sitemap.xml",
+    "sitemap-images.xml",
+    "sitemap-news.xml",
+    "blog-sitemap.xml",
+    "sitemap-faq.xml",
+    "sitemap-listings.xml",
+    "sitemap-buyer.xml",
+]
+
+
 def build_sitemap_index() -> str:
-    sitemaps = [
-        f"{DOMAIN}/sitemap.xml",
-        f"{DOMAIN}/sitemap-images.xml",
-        f"{DOMAIN}/sitemap-news.xml",
-        f"{DOMAIN}/blog-sitemap.xml",
-        "https://homes.gadurarealestate.com/sitemap.xml",
-    ]
+    # Same-host children only. No <lastmod>: the run date is not the date a
+    # child sitemap last changed (sitemap-listings.xml is rewritten by a
+    # separate job without touching this index).
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for sm in sitemaps:
+    for name in SITEMAP_INDEX_CHILDREN:
+        if not (ROOT / name).is_file():
+            raise SystemExit(f"ERROR: sitemap index child missing: {name}")
         lines.append("  <sitemap>")
-        lines.append(f"    <loc>{escape(sm)}</loc>")
-        lines.append(f"    <lastmod>{TODAY}</lastmod>")
+        lines.append(f"    <loc>{escape(f'{DOMAIN}/{name}')}</loc>")
         lines.append("  </sitemap>")
     lines.append("</sitemapindex>")
     return "\n".join(lines) + "\n"

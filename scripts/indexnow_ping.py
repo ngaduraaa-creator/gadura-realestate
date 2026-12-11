@@ -54,10 +54,12 @@ def parse_sitemap(path: Path) -> list[tuple[str, dt.date]]:
         lm = url_node.findtext("sm:lastmod", default="", namespaces=NS).strip()
         if not loc:
             continue
+        # A URL without a valid <lastmod> has no known change date, so it is
+        # never treated as recently changed; --all still submits it.
         try:
-            d = dt.date.fromisoformat(lm[:10]) if lm else dt.date.today()
+            d = dt.date.fromisoformat(lm[:10]) if lm else dt.date.min
         except ValueError:
-            d = dt.date.today()
+            d = dt.date.min
         out.append((loc, d))
     return out
 
