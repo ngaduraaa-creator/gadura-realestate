@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NYC Mortgage Calculator with Mansion Tax + Closing Costs</title>
-<meta name="description" content="Free NYC + Long Island mortgage calculator. Includes mansion tax, RPTT, mortgage recording tax, FHA MIP, PMI. Built by Nitin Gadura, NYS Salesperson.">
+<meta name="description" content="Free mortgage calculator for New York City and Long Island. See the monthly payment and the cash you need at closing, with New York taxes and FHA insurance.">
 <link rel="canonical" href="https://gadurarealestate.com/calculators/mortgage.html">
 <meta property="og:title" content="NYC Mortgage Calculator">
-<meta property="og:description" content="NY-specific mortgage payment calculator with mansion tax + closing costs included.">
+<meta property="og:description" content="Free mortgage calculator for New York City and Long Island. See the monthly payment and the cash you need at closing, with New York taxes and FHA insurance.">
 <meta property="og:url" content="https://gadurarealestate.com/calculators/mortgage.html">
 <meta property="og:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.6;background:#fff}
   a{color:var(--navy);text-decoration:none} a:hover{color:var(--green)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:100}
@@ -30,8 +30,8 @@
   .calc{background:#fff;border-radius:10px;padding:32px;margin:36px 0;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
   .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
   label{display:block;font-size:13px;color:#555;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-  input,select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:15px;font-family:inherit}
-  input:focus,select:focus{outline:none;border-color:var(--green)}
+  input,select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit}
+  input:focus,select:focus{outline:3px solid var(--navy);outline-offset:2px;border-color:var(--navy)}
   .results{background:linear-gradient(135deg,var(--navy),var(--dark-navy));color:#fff;border-radius:10px;padding:28px;margin:32px 0}
   .results h2{font-family:Montserrat;font-size:24px;margin-bottom:18px}
   .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-bottom:18px}
@@ -51,7 +51,7 @@
 </style>
 
 <script type="application/ld+json" id="ai-mortgage-calc">
-{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Mortgage Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://gadurarealestate.com/calculators/mortgage.html","description":"NY-specific mortgage payment calculator with mansion tax, RPTT, mortgage recording tax, FHA MIP/PMI included.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Nitin Gadura","url":"https://gadurarealestate.com/author/nitin-gadura.html"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Mortgage Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://gadurarealestate.com/calculators/mortgage.html","description":"Shows the monthly payment and the cash needed at closing in New York City and Long Island, with mansion tax, mortgage recording tax and mortgage insurance.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Nitin Gadura","url":"https://gadurarealestate.com/author/nitin-gadura.html"}}
 </script>
 <!-- ai-hreflang-block -->
 
@@ -86,7 +86,7 @@
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="NYC Mortgage Calculator with Mansion Tax + Closing Costs | Gadura Real Estate" />
-<meta name="twitter:description" content="Free NYC + Long Island mortgage calculator. Includes mansion tax, RPTT, mortgage recording tax, FHA MIP, PMI. Built by Nitin Gadura, NYS Salesperson." />
+<meta name="twitter:description" content="Free mortgage calculator for New York City and Long Island. See the monthly payment and the cash you need at closing, with New York taxes and FHA insurance." />
 <meta name="twitter:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg" />
   <link rel="stylesheet" href="../css/conversion-widgets.css">
   <link rel="stylesheet" href="/css/senior-friendly.css">
@@ -124,30 +124,30 @@
 <section class="hero">
   <div class="container">
     <h1>NYC + Long Island Mortgage Calculator</h1>
-    <p>Includes mansion tax, RPTT, mortgage recording tax, NYS transfer tax, FHA MIP, PMI. Generic calculators miss these.</p>
+    <p>See the monthly payment and the cash you need at closing, with New York's mansion tax, mortgage recording tax and FHA or private mortgage insurance included.</p>
   </div>
 </section>
 
 <div class="container">
 
 <div class="calc">
-  <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:6px">Inputs</h2>
-  <p style="color:#666;font-size:14px;margin-bottom:14px">Defaults reflect Queens 1-fam median.</p>
+  <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:6px">Your Numbers</h2>
+  <p style="color:#555;font-size:14px;margin-bottom:14px">The numbers below are only an example. Type your own and the results change right away.</p>
   <div class="calc-grid">
     <div>
-      <label>Home Price ($)</label>
-      <input type="number" id="price" value="725000" step="1000">
+      <label for="price">Home Price ($)</label>
+      <input type="number" id="price" value="725000" step="1000" min="0">
     </div>
     <div>
-      <label>Down Payment (%)</label>
-      <input type="number" id="downPct" value="3.5" step="0.1">
+      <label for="downPct">Down Payment (%)</label>
+      <input type="number" id="downPct" value="3.5" step="0.1" min="0" max="100">
     </div>
     <div>
-      <label>Interest Rate (%)</label>
-      <input type="number" id="rate" value="7.25" step="0.05">
+      <label for="rate">Interest Rate (%)</label>
+      <input type="number" id="rate" value="7.25" step="0.05" min="0">
     </div>
     <div>
-      <label>Loan Term (years)</label>
+      <label for="term">Loan Term (years)</label>
       <select id="term">
         <option value="30" selected>30 years</option>
         <option value="20">20 years</option>
@@ -155,63 +155,68 @@
       </select>
     </div>
     <div>
-      <label>Annual Property Tax (%)</label>
-      <input type="number" id="taxPct" value="1.0" step="0.05">
+      <label for="taxPct">Property Tax (% of price a year)</label>
+      <input type="number" id="taxPct" value="1.0" step="0.05" min="0">
     </div>
     <div>
-      <label>Annual Insurance ($)</label>
-      <input type="number" id="ins" value="1800" step="100">
+      <label for="ins">Home Insurance ($ a year)</label>
+      <input type="number" id="ins" value="1800" step="100" min="0">
     </div>
     <div>
-      <label>Loan Type</label>
+      <label for="loanType">Loan Type</label>
       <select id="loanType">
-        <option value="fha" selected>FHA (3.5% down, MIP for life)</option>
-        <option value="conv">Conventional (PMI drops at 78% LTV)</option>
-        <option value="va">VA (no MI)</option>
+        <option value="fha" selected>FHA (from 3.5% down)</option>
+        <option value="conv">Conventional</option>
+        <option value="va">VA</option>
       </select>
     </div>
     <div>
-      <label>NYC or LI?</label>
+      <label for="loc">Where Is the Home?</label>
       <select id="loc">
-        <option value="nyc" selected>NYC (RPTT applies)</option>
-        <option value="li">Long Island (no RPTT)</option>
+        <option value="nyc" selected>New York City</option>
+        <option value="li">Nassau or Suffolk</option>
       </select>
     </div>
   </div>
+  <p id="note" style="margin-top:14px;font-weight:600;color:#b00020"></p>
+  <p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 </div>
 
 <div class="results">
   <h2>Monthly Payment</h2>
   <div class="res-grid">
     <div class="res"><div class="label">Total Monthly</div><div class="value" id="totalMo">$0</div></div>
-    <div class="res"><div class="label">P &amp; I</div><div class="value" id="piMo">$0</div></div>
-    <div class="res"><div class="label">Tax + Ins</div><div class="value" id="tiMo">$0</div></div>
-    <div class="res"><div class="label">MI (FHA/PMI)</div><div class="value" id="miMo">$0</div></div>
+    <div class="res"><div class="label">Loan Payment</div><div class="value" id="piMo">$0</div></div>
+    <div class="res"><div class="label">Tax + Insurance</div><div class="value" id="tiMo">$0</div></div>
+    <div class="res"><div class="label">Mortgage Insurance</div><div class="value" id="miMo">$0</div></div>
   </div>
 
   <div class="breakdown">
-    <h3>Up-Front Closing Costs (NY-specific)</h3>
+    <h3>Cash You Need at Closing</h3>
     <table>
-      <tr><td>Down Payment</td><td id="cDown">$0</td></tr>
-      <tr><td>Mortgage Recording Tax (1.8–1.925%)</td><td id="cMrt">$0</td></tr>
-      <tr><td>Mansion Tax (kicks in at $1M)</td><td id="cMansion">$0</td></tr>
-      <tr><td>Title Insurance (~0.5%)</td><td id="cTitle">$0</td></tr>
-      <tr><td>Attorney Fee (avg)</td><td id="cAtty">$2,500</td></tr>
-      <tr><td>Lender Fees + Origination</td><td id="cLender">$3,500</td></tr>
-      <tr><td>FHA Upfront MIP (1.75%)</td><td id="cMip">$0</td></tr>
-      <tr><td>Pre-paid taxes + insurance escrow</td><td id="cEscrow">$0</td></tr>
-      <tr class="total"><td>Total Cash to Close</td><td id="cTotal">$0</td></tr>
+      <tr><td>Down payment</td><td id="cDown">$0</td></tr>
+      <tr><td>Mortgage recording tax (your share)</td><td id="cMrt">$0</td></tr>
+      <tr><td>Mansion tax (from $1 million)</td><td id="cMansion">$0</td></tr>
+      <tr><td>Title insurance (estimate)</td><td id="cTitle">$0</td></tr>
+      <tr><td>Attorney (estimate)</td><td id="cAtty">$2,500</td></tr>
+      <tr><td>Lender fees (estimate, 1% of the loan)</td><td id="cLender">$0</td></tr>
+      <tr><td>Inspection, appraisal and recording fees (estimate)</td><td id="cFees">$0</td></tr>
+      <tr><td>FHA upfront insurance (1.75%, can be added to the loan)</td><td id="cMip">$0</td></tr>
+      <tr><td>Property tax and insurance in advance (estimate, 3 months)</td><td id="cEscrow">$0</td></tr>
+      <tr class="total"><td>Total cash to close</td><td id="cTotal">$0</td></tr>
     </table>
   </div>
 
   <div class="breakdown" style="margin-top:14px">
-    <h3>Loan Lifetime Stats</h3>
+    <h3>Over the Life of the Loan</h3>
     <table>
-      <tr><td>Total Interest Paid</td><td id="totInterest">$0</td></tr>
-      <tr><td>Total of All Payments</td><td id="totPayments">$0</td></tr>
-      <tr><td>Loan Amount</td><td id="loanAmt">$0</td></tr>
+      <tr><td>Total interest</td><td id="totInterest">$0</td></tr>
+      <tr><td>Total of all loan payments</td><td id="totPayments">$0</td></tr>
+      <tr><td>Loan amount</td><td id="loanAmt">$0</td></tr>
     </table>
   </div>
+
+  <p style="font-size:14px;margin-top:14px">Conventional mortgage insurance is an estimate at 0.6% a year when the down payment is under 20%. It usually ends when the loan falls to 78% of the home's original value. FHA insurance lasts 11 years if you put at least 10% down, and otherwise for the life of the loan (<a href="https://www.hud.gov/hud-partners/single-family-handbook-4000-1" rel="noopener" style="color:#fff;text-decoration:underline">HUD Handbook 4000.1</a>). The fees other than taxes are our own estimates. The VA funding fee and the Peconic Bay tax in five East End towns of Suffolk are not included. Buying a co-op? There is no mortgage recording tax on a co-op loan: use the <a href="/calculators/closing-costs.html" style="color:#fff;text-decoration:underline">closing costs calculator</a>. Tax rates: <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="color:#fff;text-decoration:underline">Form MT-15</a> and the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="color:#fff;text-decoration:underline">New York State Tax Department</a>, checked December 11, 2026.</p>
 </div>
 
 <div class="cta">
@@ -228,79 +233,69 @@
   </div>
 </footer>
 
+<script src="/js/closing-taxes.js"></script>
 <script>
-function fmt(n){ if(isNaN(n)||!isFinite(n)) n=0; return '$' + Math.round(n).toLocaleString('en-US'); }
+const T = window.NYClosingTaxes;
+const el = (id) => document.getElementById(id);
+const num = (id) => T.amount(el(id).value);
+function fmt(n){ return '$' + (Math.round(isFinite(n) ? n : 0) || 0).toLocaleString('en-US'); }
 
 function calc(){
-  const price = +document.getElementById('price').value || 0;
-  const downPct = +document.getElementById('downPct').value || 0;
-  const rate = (+document.getElementById('rate').value || 0) / 100;
-  const term = +document.getElementById('term').value || 30;
-  const taxPct = (+document.getElementById('taxPct').value || 0) / 100;
-  const ins = +document.getElementById('ins').value || 0;
-  const loanType = document.getElementById('loanType').value;
-  const loc = document.getElementById('loc').value;
+  const price = num('price');
+  const downPct = Math.min(num('downPct'), 100);
+  const term = +el('term').value || 30;
+  const loanType = el('loanType').value;
+  const place = el('loc').value;
 
   const down = price * downPct / 100;
   const loan = price - down;
-  const ltv = loan / price;
 
-  // Monthly P&I
-  const r = rate / 12;
+  // Loan payment
+  const r = num('rate') / 100 / 12;
   const n = term * 12;
-  const piMo = r > 0 ? (loan * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) : loan / n;
+  const piMo = r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n;
 
   // Mortgage insurance
-  let miMo = 0;
-  let upfrontMip = 0;
-  if (loanType === 'fha') {
-    miMo = loan * 0.0055 / 12; // 0.55% annual MIP, typical
-    upfrontMip = loan * 0.0175;
-  } else if (loanType === 'conv' && downPct < 20) {
-    miMo = loan * 0.006 / 12; // ~0.6% PMI
-  }
+  const fha = loanType === 'fha';
+  const yearly = fha ? T.fhaAnnualRate(loan, 1 - downPct / 100, term)
+    : loanType === 'conv' && downPct < 20 ? 0.006 : 0;
+  const miMo = loan * yearly / 12;
+  const upfront = fha ? loan * T.FHA_UPFRONT_RATE : 0;
 
-  // Property tax + insurance monthly
-  const taxMo = price * taxPct / 12;
-  const insMo = ins / 12;
-  const totalMo = piMo + miMo + taxMo + insMo;
+  const taxInsMo = (price * num('taxPct') / 100 + num('ins')) / 12;
 
-  // Closing costs (NY)
-  const mrtRate = loan > 500000 ? 0.01925 : 0.018;
-  const mrt = loan * mrtRate;
-  // Mansion tax tiers (kicks in at $1M)
-  let mansion = 0;
-  if (price >= 25000000) mansion = price * 0.039;
-  else if (price >= 20000000) mansion = price * 0.035;
-  else if (price >= 15000000) mansion = price * 0.0325;
-  else if (price >= 10000000) mansion = price * 0.0275;
-  else if (price >= 5000000) mansion = price * 0.0225;
-  else if (price >= 3000000) mansion = price * 0.015;
-  else if (price >= 2000000) mansion = price * 0.0125;
-  else if (price >= 1000000) mansion = price * 0.01;
-  const title = price * 0.005;
-  const lender = 3500;
-  const atty = 2500;
-  const escrow = (taxMo + insMo) * 3; // 3 months reserves
-  const totalClose = down + mrt + mansion + title + atty + lender + upfrontMip + escrow;
+  // Closing costs
+  const recording = loan * T.recordingRate(loan, place, 'house');
+  const mansion = price * T.mansionRate(price, place);
+  const title = T.titleEstimate(price, loan, 'house');
+  // attorney, lender fees, inspection, appraisal, recording: the same estimates as the closing costs page
+  const fees = T.feeEstimates(loan, place, 'house');
+  const other = fees[2][1] + fees[3][1] + fees[4][1];
+  const advance = loan > 0 ? taxInsMo * 3 : 0;   // only a lender collects these in advance
 
-  document.getElementById('totalMo').textContent = fmt(totalMo);
-  document.getElementById('piMo').textContent = fmt(piMo);
-  document.getElementById('tiMo').textContent = fmt(taxMo + insMo);
-  document.getElementById('miMo').textContent = fmt(miMo);
-  document.getElementById('cDown').textContent = fmt(down);
-  document.getElementById('cMrt').textContent = fmt(mrt);
-  document.getElementById('cMansion').textContent = fmt(mansion);
-  document.getElementById('cTitle').textContent = fmt(title);
-  document.getElementById('cMip').textContent = fmt(upfrontMip);
-  document.getElementById('cEscrow').textContent = fmt(escrow);
-  document.getElementById('cTotal').textContent = fmt(totalClose);
-  document.getElementById('totInterest').textContent = fmt(piMo * n - loan);
-  document.getElementById('totPayments').textContent = fmt(piMo * n);
-  document.getElementById('loanAmt').textContent = fmt(loan);
+  const show = {
+    totalMo: piMo + miMo + taxInsMo, piMo: piMo, tiMo: taxInsMo, miMo: miMo,
+    cDown: down, cMrt: recording, cMansion: mansion, cTitle: title, cAtty: fees[0][1], cLender: fees[1][1], cFees: other,
+    cMip: upfront, cEscrow: advance,
+    cTotal: down + recording + mansion + title + T.feeTotal(loan, place, 'house') + upfront + advance,
+    totInterest: piMo * n - loan, totPayments: piMo * n, loanAmt: loan
+  };
+  const ready = price > 0 && el('rate').value !== '';
+  Object.keys(show).forEach(id => { el(id).textContent = ready ? fmt(show[id]) : '—'; });
+
+  // Say so when a number is missing or the loan type does not fit the down payment.
+  const least = fha ? 3.5 : loanType === 'conv' ? 3 : 0;
+  el('note').textContent = !price ? 'Type a home price to see the answer.' : !ready ? 'Type an interest rate to see the answer.'
+    : downPct < least ? (fha ? 'An FHA loan needs' : 'A conventional loan needs') + ' at least ' + least + '% down. Type a higher down payment.' : '';
 }
 
-document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+// Read the two totals aloud one second after the last key press, not at every key press.
+let wait;
+document.querySelectorAll('input,select').forEach(box => box.addEventListener('input', () => {
+  calc();
+  clearTimeout(wait);
+  wait = setTimeout(() => { el('said').textContent = el('note').textContent || 'Total monthly ' + el('totalMo').textContent + '. Total cash to close ' + el('cTotal').textContent + '.'; }, 1000);
+}));
 calc();
 </script>
 

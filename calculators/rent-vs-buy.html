@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd;--red:#cc2936}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd;--red:#cc2936}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.6;background:#fff}
   a{color:var(--navy);text-decoration:none} a:hover{color:var(--green)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:100}
@@ -30,8 +30,8 @@
   .calc{background:#fff;border-radius:10px;padding:32px;margin:36px 0;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
   .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
   label{display:block;font-size:13px;color:#555;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-  input,select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:15px;font-family:inherit}
-  input:focus,select:focus{outline:none;border-color:var(--green)}
+  input,select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit}
+  input:focus,select:focus{outline:3px solid var(--navy);outline-offset:2px;border-color:var(--navy)}
   .verdict{background:linear-gradient(135deg,var(--navy),var(--dark-navy));color:#fff;border-radius:10px;padding:28px;margin:32px 0;text-align:center}
   .verdict h2{font-family:Montserrat;font-size:28px;margin-bottom:6px}
   .verdict .answer{font-family:Montserrat;font-size:42px;font-weight:700;margin:14px 0;color:#FFD700}
@@ -125,71 +125,88 @@
 
 <section class="hero">
   <div class="container">
-    <h1>NYC Rent vs Buy — 5-Year Break-Even</h1>
-    <p>Includes the line items NY-Times-style calculators miss: mansion tax, RPTT, mortgage recording tax, NY 6–8% sell-side closing costs, opportunity cost of down payment.</p>
+    <h1>NYC Rent vs Buy Calculator</h1>
+    <p>Compare the full cost of renting and buying in New York. The page counts the closing taxes, the cost of selling, and what your down payment could earn if you kept it.</p>
   </div>
 </section>
 
 <div class="container">
 
 <div class="calc">
-  <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:14px">Your Numbers</h2>
+  <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:6px">Your Numbers</h2>
+  <p style="color:#555;font-size:14px">The numbers below are only an example. Type your own and the answer changes right away.</p>
   <div class="calc-grid">
     <div>
-      <label>Home Price ($)</label>
-      <input type="number" id="price" value="725000" step="1000">
+      <label for="price">Home Price ($)</label>
+      <input type="number" id="price" value="725000" step="1000" min="0">
     </div>
     <div>
-      <label>Comparable Monthly Rent ($)</label>
-      <input type="number" id="rent" value="2700" step="50">
+      <label for="rent">Monthly Rent for a Similar Home ($)</label>
+      <input type="number" id="rent" value="3500" step="50" min="0">
     </div>
     <div>
-      <label>Down Payment (%)</label>
-      <input type="number" id="downPct" value="10" step="1">
+      <label for="type">Type of Home</label>
+      <select id="type">
+        <option value="house" selected>House or condo</option>
+        <option value="coop">Co-op</option>
+      </select>
     </div>
     <div>
-      <label>Interest Rate (%)</label>
-      <input type="number" id="rate" value="7.25" step="0.05">
+      <label for="loc">Where Is the Home?</label>
+      <select id="loc">
+        <option value="nyc" selected>New York City</option>
+        <option value="li">Nassau or Suffolk</option>
+      </select>
     </div>
     <div>
-      <label>Years to Hold</label>
-      <input type="number" id="years" value="5" step="1">
+      <label for="downPct">Down Payment (%)</label>
+      <input type="number" id="downPct" value="10" step="1" min="0" max="100">
     </div>
     <div>
-      <label>Annual Appreciation (%)</label>
+      <label for="rate">Interest Rate (%)</label>
+      <input type="number" id="rate" value="7.25" step="0.05" min="0">
+    </div>
+    <div>
+      <label for="years">Years You Will Stay</label>
+      <input type="number" id="years" value="5" step="1" min="1" max="30">
+    </div>
+    <div>
+      <label for="taxPct">Property Tax (% of price a year)</label>
+      <input type="number" id="taxPct" value="1.0" step="0.05" min="0">
+    </div>
+    <div>
+      <label for="ins">Home Insurance ($ a year)</label>
+      <input type="number" id="ins" value="1800" step="100" min="0">
+    </div>
+    <div>
+      <label for="hoa">Common Charges or Repairs ($ a year)</label>
+      <input type="number" id="hoa" value="3000" step="100" min="0">
+    </div>
+    <div>
+      <label for="commission">Commission When You Sell (%)</label>
+      <input type="number" id="commission" value="5" step="0.25" min="0">
+    </div>
+    <div>
+      <label for="appr">Your Guess: Home Price Change (% a year)</label>
       <input type="number" id="appr" value="3.0" step="0.25">
     </div>
     <div>
-      <label>Annual Rent Increase (%)</label>
-      <input type="number" id="rentGrowth" value="4.0" step="0.25">
+      <label for="rentGrowth">Your Guess: Rise in Rent and Home Bills (% a year)</label>
+      <input type="number" id="rentGrowth" value="3.0" step="0.25" min="0">
     </div>
     <div>
-      <label>Annual Property Tax (%)</label>
-      <input type="number" id="taxPct" value="1.0" step="0.05">
-    </div>
-    <div>
-      <label>Annual HOA / Maintenance ($)</label>
-      <input type="number" id="hoa" value="3000" step="100">
-    </div>
-    <div>
-      <label>Investment Return on Down (%)</label>
-      <input type="number" id="oppRate" value="6.0" step="0.25">
-    </div>
-    <div>
-      <label>NYC or LI?</label>
-      <select id="loc">
-        <option value="nyc" selected>NYC (RPTT)</option>
-        <option value="li">Long Island</option>
-      </select>
+      <label for="oppRate">Your Guess: What Your Savings Would Earn (% a year)</label>
+      <input type="number" id="oppRate" value="6.0" step="0.25" min="0">
     </div>
   </div>
 </div>
 
+<p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 <div id="verdict" class="verdict">
-  <div style="font-size:14px;text-transform:uppercase;letter-spacing:2px;opacity:.9">After <span id="vYears">5</span> years</div>
+  <div style="font-size:14px;text-transform:uppercase;letter-spacing:2px;opacity:.9">After <span id="vYears">5 years</span></div>
   <h2 id="vAnswer">Calculating...</h2>
   <div class="answer" id="vDelta">—</div>
-  <div class="delta" id="vBreak">Break-even: <span id="vBreakYear">—</span></div>
+  <div class="delta" id="vBreak"></div>
 </div>
 
 <div class="breakdown" id="breakdownContainer">
@@ -202,6 +219,14 @@
     <table id="buyTable"></table>
   </div>
 </div>
+
+<section style="margin:8px 0 24px">
+  <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:8px">How the Math Works</h2>
+  <p>Both sides start with the same savings and spend the same money each month. If owning costs more than renting, the renter saves the difference. If renting costs more, the renter takes the difference out of those savings. "Growth" is what the savings could earn. Rent, property tax, insurance and upkeep all rise each year by your rent guess. The loan payment stays the same.</p>
+  <p style="margin-top:10px">Buying costs include the mortgage recording tax, the mansion tax from $1 million, and the same estimates the <a href="/calculators/closing-costs.html" style="text-decoration:underline">closing costs calculator</a> uses for title insurance, the attorney, lender fees, inspection, appraisal and recording. Selling costs include your commission, the transfer taxes and $2,500 for an attorney. With less than 20% down, the page adds mortgage insurance at 0.6% a year until the loan falls to 78% of the price.</p>
+  <p style="margin-top:10px">Nobody can promise the three guesses. Try lower and higher numbers before you decide. Income tax effects, co-op flip taxes and the Peconic Bay tax in five East End towns of Suffolk are not counted.</p>
+  <p style="margin-top:10px">Tax rates: <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="text-decoration:underline">Form MT-15</a>, the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="text-decoration:underline">New York State Tax Department</a> and the <a href="https://www.nyc.gov/site/finance/property/property-real-property-transfer-tax-rptt.page" rel="noopener" style="text-decoration:underline">New York City Department of Finance</a>. Checked December 11, 2026.</p>
+</section>
 
 <div class="cta">
   <h3 style="font-family:Montserrat;color:var(--navy);margin-bottom:8px">Want this run for a specific home?</h3>
@@ -217,142 +242,85 @@
   </div>
 </footer>
 
+<script src="/js/closing-taxes.js"></script>
 <script>
-function fmt(n){ if(isNaN(n)||!isFinite(n)) n=0; return '$' + Math.round(n).toLocaleString('en-US'); }
+const T = window.NYClosingTaxes;
+const el = (id) => document.getElementById(id);
+const num = (id) => T.amount(el(id).value);
+function fmt(n){ return (n < -0.5 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
+function plural(n){ return n + (n === 1 ? ' year' : ' years'); }
 
-function calc(){
-  const price = +document.getElementById('price').value || 0;
-  const rent0 = +document.getElementById('rent').value || 0;
-  const downPct = (+document.getElementById('downPct').value || 0) / 100;
-  const rate = (+document.getElementById('rate').value || 0) / 100;
-  const years = +document.getElementById('years').value || 5;
-  const apprRate = (+document.getElementById('appr').value || 0) / 100;
-  const rentGrowth = (+document.getElementById('rentGrowth').value || 0) / 100;
-  const taxPct = (+document.getElementById('taxPct').value || 0) / 100;
-  const hoa = +document.getElementById('hoa').value || 0;
-  const oppRate = (+document.getElementById('oppRate').value || 0) / 100;
-  const loc = document.getElementById('loc').value;
+// Cost of renting and of buying after each year, 1 to 30. The answer, the tables and the
+// break-even year all read this list, so they can never disagree.
+function compare(home){
+  const down = home.price * home.downPct / 100, loan = home.price - down;
+  const buying = loan * T.recordingRate(loan, home.place, home.type) + home.price * T.mansionRate(home.price, home.place)
+    + T.titleEstimate(home.price, loan, home.type) + T.feeTotal(loan, home.place, home.type);
+  const r = home.rate / 1200, n = 360;
+  const payment = !loan ? 0 : r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n;
 
-  const down = price * downPct;
-  const loan = price - down;
-
-  // Buy-side closing costs (NY)
-  const mrtRate = loan > 500000 ? 0.01925 : 0.018;
-  const buyMrt = loan * mrtRate;
-  let mansion = 0;
-  if (price >= 1000000) mansion = price * 0.01;  // simplified — first tier
-  const buyTitle = price * 0.005;
-  const buyAtty = 2500;
-  const buyLender = 3500;
-  const buyClose = down + buyMrt + mansion + buyTitle + buyAtty + buyLender;
-
-  // Mortgage P&I
-  const r = rate / 12;
-  const n = 360;
-  const piMo = r > 0 ? (loan * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) : loan / n;
-
-  let totalRent = 0;
-  let totalBuyMonthly = 0;
-  let crossoverYear = null;
-
-  let rentNow = rent0;
-  let cumulativeRent = 0;
-  let cumulativeBuy = buyClose - down; // closing costs minus down (down is recoverable in equity)
-  let breakdownByYear = [];
-
-  for (let y = 1; y <= years; y++) {
-    cumulativeRent += rentNow * 12;
-    const taxMo = (price * Math.pow(1 + apprRate, y - 1)) * taxPct / 12;
-    const hoaMo = hoa / 12;
-    const insMo = 150;
-    const buyMonthly = piMo + taxMo + hoaMo + insMo;
-    cumulativeBuy += buyMonthly * 12;
-    rentNow *= 1 + rentGrowth;
-  }
-
-  totalRent = cumulativeRent;
-  // Opportunity cost: down payment invested at oppRate
-  const oppGrowth = down * (Math.pow(1 + oppRate, years) - 1);
-  totalRent += oppGrowth; // renter would have earned this on the down payment
-
-  // Buyer-side: equity built + appreciation
-  const futurePrice = price * Math.pow(1 + apprRate, years);
-  // Sell-side closing costs ~6-8%
-  const sellClose = futurePrice * 0.07;
-  // Remaining loan balance after 5 years
-  const monthsPaid = years * 12;
-  let balance = loan;
-  for (let i = 0; i < monthsPaid; i++) {
-    const interest = balance * r;
-    const principal = piMo - interest;
-    balance -= principal;
-  }
-  const equity = futurePrice - balance - sellClose;
-
-  totalBuyMonthly = cumulativeBuy;
-  // Net buyer cost = total payments - equity recovered
-  const netBuyerCost = cumulativeBuy - equity + down; // add back down (it's now in equity recovered)
-  const netRenterCost = cumulativeRent - oppGrowth + down; // renter keeps down + investment growth
-
-  // Hmm, simpler comparison: total out-of-pocket vs equity
-  const buyCost = buyClose + cumulativeBuy - (equity + down); // closing + payments - equity recovered
-  const rentCost = cumulativeRent - oppGrowth; // payments minus what down would have earned
-
-  const delta = rentCost - buyCost;
-  const winner = delta > 0 ? 'Buy' : 'Rent';
-
-  document.getElementById('vYears').textContent = years;
-  document.getElementById('vAnswer').textContent = winner === 'Buy' ? 'Buying wins' : 'Renting wins';
-  document.getElementById('vDelta').textContent = fmt(Math.abs(delta));
-  document.getElementById('vDelta').style.color = winner === 'Buy' ? '#90EE90' : '#FFD700';
-
-  // Break-even year (find when buy cost crosses rent cost)
-  let cumR = 0, cumB = buyClose;
-  let r2Now = rent0;
-  let bal2 = loan;
-  let cross = null;
-  for (let y = 1; y <= 30; y++) {
-    cumR += r2Now * 12;
-    const taxMo = (price * Math.pow(1 + apprRate, y - 1)) * taxPct / 12;
-    const buyMo = piMo + taxMo + hoa/12 + 150;
-    cumB += buyMo * 12;
-    // Pay down loan
-    for (let i = 0; i < 12; i++) {
-      const intP = bal2 * r;
-      bal2 -= (piMo - intP);
+  let balance = loan, paidToOwn = 0, rentPaid = 0;
+  let savings = down + buying, putIn = savings;
+  const list = [];
+  for (let year = 1; year <= 30; year++) {
+    const rise = Math.pow(1 + home.rise, year - 1);
+    const rent = home.rent * rise, bills = (home.price * home.taxPct / 100 + home.ins + home.hoa) / 12 * rise;
+    for (let m = 0; m < 12; m++) {
+      const insurance = home.downPct < 20 && balance > home.price * 0.78 ? loan * 0.006 / 12 : 0;
+      balance = Math.max(0, balance - (payment - balance * r));
+      const own = payment + bills + insurance;
+      paidToOwn += own; rentPaid += rent;
+      savings = savings * Math.pow(1 + home.earn, 1 / 12) + own - rent; putIn += own - rent;   // the yearly guess, earned monthly
     }
-    const fp = price * Math.pow(1 + apprRate, y);
-    const eq = fp - bal2 - fp * 0.07;
-    const buyNet = cumB - eq;
-    const rentNet = cumR - down * (Math.pow(1+oppRate, y) - 1);
-    if (buyNet < rentNet && cross === null) cross = y;
+    const value = home.price * Math.pow(1 + home.change, year);
+    const selling = value * (home.commission / 100 + T.stateTransferRate(value, home.place) + T.cityTransferRate(value, home.place)) + 2500;
+    const growth = savings - putIn, back = value - selling - balance;
+    list.push({down, buying, paidToOwn, rentPaid, growth, value, selling, balance, back,
+      renting: rentPaid - growth, owning: down + buying + paidToOwn - back});
   }
-  document.getElementById('vBreakYear').textContent = cross ? `Year ${cross}` : 'never within 30 years';
-
-  // Render tables
-  document.getElementById('rentTable').innerHTML = `
-    <tr><td>Total rent paid (${years} yrs)</td><td>${fmt(cumulativeRent)}</td></tr>
-    <tr><td>Down-payment investment growth</td><td>+${fmt(oppGrowth)}</td></tr>
-    <tr><td>Renter's insurance (avg)</td><td>${fmt(150 * 12 * years)}</td></tr>
-    <tr class="total"><td>Net cost of renting</td><td>${fmt(rentCost)}</td></tr>
-  `;
-  document.getElementById('buyTable').innerHTML = `
-    <tr><td>Total mortgage payments</td><td>${fmt(piMo * 12 * years)}</td></tr>
-    <tr><td>Property tax + HOA + ins</td><td>${fmt(cumulativeBuy - piMo * 12 * years)}</td></tr>
-    <tr><td>Buy-side closing costs</td><td>${fmt(buyClose - down)}</td></tr>
-    <tr><td>Future home value</td><td>${fmt(futurePrice)}</td></tr>
-    <tr><td>Less: sell-side closing (~7%)</td><td>-${fmt(sellClose)}</td></tr>
-    <tr><td>Less: remaining loan balance</td><td>-${fmt(balance)}</td></tr>
-    <tr class="total"><td>Net cost of buying</td><td>${fmt(buyCost)}</td></tr>
-  `;
-
-  // Highlight winner
-  document.getElementById('rentScenario').classList.toggle('win', winner === 'Rent');
-  document.getElementById('buyScenario').classList.toggle('win', winner === 'Buy');
+  return list;
 }
 
-document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
-calc();
+function run(){
+  const missing = !num('price') ? 'a home price' : !num('rent') ? 'a monthly rent' : el('rate').value === '' ? 'an interest rate' : '';
+  if (missing) {
+    el('vAnswer').textContent = 'Type ' + missing; el('vDelta').textContent = '—'; el('vBreak').textContent = 'Then the answer shows here.';
+    el('rentTable').innerHTML = ''; el('buyTable').innerHTML = '';
+    el('rentScenario').classList.remove('win'); el('buyScenario').classList.remove('win');
+    return;
+  }
+  const years = Math.min(30, Math.max(1, Math.round(num('years')) || 1));
+  const list = compare({
+    price: num('price'), rent: num('rent'), type: el('type').value, place: el('loc').value,
+    downPct: Math.min(100, num('downPct')), rate: num('rate'), taxPct: num('taxPct'), ins: num('ins'), hoa: num('hoa'),
+    commission: num('commission'), change: (parseFloat(el('appr').value) || 0) / 100, rise: num('rentGrowth') / 100, earn: num('oppRate') / 100
+  });
+  const now = list[years - 1], ahead = now.renting - now.owning, buyWins = ahead >= 0;
+  const wins = list.map(y => y.renting >= y.owning), first = wins.indexOf(true) + 1, stop = first ? wins.indexOf(false, first) : -1;
+
+  el('vYears').textContent = plural(years);
+  el('vAnswer').textContent = buyWins ? 'Buying costs less' : 'Renting costs less';
+  el('vDelta').textContent = fmt(Math.abs(ahead)) + ' less';
+  el('vBreak').textContent = !first ? 'With these numbers, buying does not cost less at any point in 30 years.'
+    : stop < 0 ? 'With these numbers, buying starts to cost less in year ' + first + '.'
+    : 'With these numbers, buying costs less ' + (stop === first ? 'only in year ' + first : 'from year ' + first + ' to year ' + stop) + '. After that, renting costs less.';
+  el('rentScenario').classList.toggle('win', !buyWins);
+  el('buyScenario').classList.toggle('win', buyWins);
+
+  const row = (name, value, last) => '<tr' + (last ? ' class="total"' : '') + '><td>' + name + '</td><td>' + fmt(value) + '</td></tr>';
+  el('rentTable').innerHTML = row('Rent you pay', now.rentPaid) + row(now.growth < 0 ? 'Growth you miss because rent costs more' : 'Growth on the money you keep', -now.growth) + row('Cost of renting', now.renting, true);
+  el('buyTable').innerHTML = row('Down payment', now.down) + row('Buying costs', now.buying) + row('Loan payments, taxes, insurance and upkeep', now.paidToOwn)
+    + row('Sale price', -now.value) + row('Selling costs', now.selling) + row('Loan left to pay off', now.balance) + row('Cost of buying', now.owning, true);
+}
+
+// Read the answer aloud one second after the last key press, not at every key press.
+let wait;
+document.querySelectorAll('input,select').forEach(box => box.addEventListener('input', () => {
+  run();
+  clearTimeout(wait);
+  wait = setTimeout(() => { el('said').textContent = el('vAnswer').textContent + ': ' + el('vDelta').textContent + '. ' + el('vBreak').textContent; }, 1000);
+}));
+run();
 </script>
 
 <!-- Floating Mobile CTA -->

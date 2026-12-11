@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd;--red:#cc0000;--amber:#f59e0b}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd;--red:#cc0000;--amber:#f59e0b}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.7;background:#fff}
   a{color:var(--navy)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0}
@@ -34,8 +34,7 @@
   .hero h1{font-family:Montserrat;font-size:30px;margin-bottom:10px}
   .calc-card{background:var(--light);padding:28px;border-radius:10px;margin:32px 0;border-left:4px solid var(--green)}
   label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}
-  input[type=date]{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit}
-  button{background:var(--green);color:#fff;padding:12px 24px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;width:100%;margin-top:18px}
+  .calc-card input,.calc-card select{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit}
   .result{display:none;margin-top:24px}
   .result.show{display:block}
   .deadline{padding:18px;border-radius:8px;margin-bottom:14px;border-left:5px solid;background:#fff}
@@ -45,10 +44,12 @@
   .deadline h3{font-family:Montserrat;color:var(--navy);font-size:18px;margin-bottom:6px}
   .deadline .date{font-size:22px;font-weight:700;color:var(--navy)}
   .deadline .days{font-size:14px;color:#555;margin-top:6px}
+  article p{margin-bottom:14px}
   article h2{font-family:Montserrat;color:var(--navy);font-size:22px;margin:32px 0 12px}
   .cta{background:linear-gradient(135deg,#fff,var(--light));border:2px solid var(--green);padding:24px;border-radius:10px;margin:32px 0;text-align:center}
   .btn{display:inline-block;background:var(--green);color:#fff;padding:12px 24px;border-radius:6px;font-weight:600;text-decoration:none}
   footer{background:var(--dark);color:rgba(255,255,255,.85);padding:32px 0;font-size:13px;text-align:center;margin-top:48px}
+  footer a{color:rgba(255,255,255,.85)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"1031 Exchange Timeline Calculator","description":"Calculates the 45-day identification deadline and 180-day exchange close deadline for a 1031 like-kind exchange.","url":"https://gadurarealestate.com/calculators/1031-timeline.html","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0"}}
@@ -101,51 +102,54 @@
 <body>
 <header><div class="container header-inner"><a href="/" class="logo">Gadura Real Estate</a><nav><a href="/calculators/">All Calculators</a><a href="tel:+17188500010">📞 (718) 850-0010</a></nav></div></header>
 <nav data-gre-breadcrumb aria-label="Breadcrumb" style="max-width:1200px;margin:0 auto;padding:10px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:.82rem;line-height:1.6;color:#5b6675;word-break:break-word;"><a href="/" style="color:#1b2a6b;text-decoration:none;">Home</a><span aria-hidden="true" style="margin:0 7px;color:#9aa4b2;">&rsaquo;</span><a href="/calculators" style="color:#1b2a6b;text-decoration:none;">Calculators</a><span aria-hidden="true" style="margin:0 7px;color:#9aa4b2;">&rsaquo;</span><span style="color:#5b6675;">1031 Timeline</span></nav>
-<section class="hero"><div class="container"><h1>1031 Exchange Timeline Calculator</h1><p style="opacity:.95">Enter your relinquished closing date. We'll calculate your 45-day identification deadline and 180-day close deadline.</p></div></section>
+<section class="hero"><div class="container"><h1>1031 Exchange Timeline Calculator</h1><p style="opacity:.95">Enter the day you close on the property you are selling. The page shows your 45-day and 180-day deadlines, and warns you when your tax return can cut the time short.</p></div></section>
 <div class="container">
 <div class="calc-card">
-  <label>Relinquished Property Closing Date</label>
+  <label for="close">Closing Date of the Property You Are Selling</label>
   <input type="date" id="close">
-  <button onclick="calc()">Calculate Deadlines</button>
-  <div class="result" id="result">
+  <p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  <div class="result show" id="result">
     <div class="deadline" id="d45">
-      <h3>Day 45 — Identification Deadline</h3>
+      <h2 style="font-family:Montserrat;color:var(--navy);font-size:18px;margin:0 0 6px">Day 45: Name the Replacement Property</h2>
       <div class="date" id="date45"></div>
       <div class="days" id="days45"></div>
-      <p style="font-size:13px;margin-top:10px">Written identification of replacement property must be delivered to your QI by this date. Three options: 3-Property Rule, 200% Rule, or 95% Rule.</p>
+      <p style="font-size:14px;margin-top:10px">Give your qualified intermediary a signed, written list by midnight on this day. Telling your real estate agent, lawyer or accountant does not count.</p>
     </div>
     <div class="deadline" id="d180">
-      <h3>Day 180 — Exchange Close Deadline</h3>
+      <h2 style="font-family:Montserrat;color:var(--navy);font-size:18px;margin:0 0 6px">Day 180: Own the Replacement Property</h2>
       <div class="date" id="date180"></div>
       <div class="days" id="days180"></div>
-      <p style="font-size:13px;margin-top:10px">Replacement property must close by this date. NO extensions allowed. If you miss it by 1 day, exchange fails and full capital gains owed.</p>
+      <p style="font-size:14px;margin-top:10px">You must receive the new property by this day, or by the day your tax return is due, whichever comes first.</p>
     </div>
     <div class="deadline" id="dtax">
-      <h3>Tax Filing Reminder</h3>
+      <h2 style="font-family:Montserrat;color:var(--navy);font-size:18px;margin:0 0 6px">Your Tax Return</h2>
       <div class="date" id="dateTax"></div>
-      <p style="font-size:13px;margin-top:10px">If your tax return is due before Day 180, you must either file an extension or close earlier. Otherwise the exchange may be considered abandoned.</p>
+      <p style="font-size:14px;margin-top:10px" id="taxNote"></p>
     </div>
   </div>
 </div>
 
 <article>
-<h2>The Two Hard Deadlines</h2>
-<p>IRS Section 1031 like-kind exchange has two non-negotiable deadlines, both starting from the day your relinquished property closes.</p>
+<h2>The Two Deadlines</h2>
+<p>A 1031 exchange lets you sell business or investment real estate and put off the tax on the gain by buying other real estate of that kind, if you meet two deadlines. A qualified intermediary, a company that holds the sale money for you, handles the exchange.</p>
+<p>Both clocks start on the day the property you are selling changes hands. Weekends and holidays count.</p>
+<p><strong>45 days</strong> to name the replacement property in writing. You may name up to three properties of any value. You may name more if their total value is no more than twice the value of what you sold.</p>
+<p><strong>180 days</strong> to receive the replacement property. If your tax return is due sooner, that earlier date is the deadline. Filing an extension gives you back the full 180 days.</p>
 
-<p><strong>45 calendar days</strong> to identify replacement property in writing to your Qualified Intermediary. Weekends and holidays count. No extensions.</p>
+<h2>Can a Deadline Move?</h2>
+<p>You cannot ask for more time because a deal is slow. The IRS can postpone both deadlines for people affected by a federally declared disaster. Its notices say who qualifies and for how long.</p>
 
-<p><strong>180 calendar days</strong> to close on replacement property. No extensions. If your tax return is due before day 180, you must file an extension or you forfeit the remaining time.</p>
+<h2>What If You Miss a Deadline?</h2>
+<p>The exchange fails, and the sale is generally taxed like any other sale. Ask your tax adviser in which year the tax is due.</p>
 
-<h2>What Happens if You Miss a Deadline?</h2>
-<p>The exchange fails. The full capital gains tax becomes due in the year of the relinquished sale. There are no exceptions, no force-majeure relief, and no IRS appeals process for missing deadlines.</p>
-
-<h2>Best Practices</h2>
-<p>Identify backup replacement properties at the 30-day mark. Engage a Qualified Intermediary BEFORE closing the relinquished property — you cannot touch the sale proceeds. Plan for inspection and financing on the replacement to fit in 90–120 days, not 180.</p>
+<h2>Before You Close</h2>
+<p>Hire a qualified intermediary before the first closing. If you receive or control the sale money, the exchange can be lost. Section 1031 covers business and investment real estate, not the home you live in.</p>
+<p>This page is general information, not tax advice. Sources: <a href="https://www.irs.gov/pub/irs-news/fs-08-18.pdf" rel="noopener">IRS fact sheet FS-2008-18</a> for the deadlines, <a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFRbf83dcc4bd89326/section-1.1031(k)-1" rel="noopener">26 CFR 1.1031(k)-1</a> for the written list and the limits on it, and <a href="https://www.irs.gov/pub/irs-drop/rp-18-58.pdf" rel="noopener">Revenue Procedure 2018-58</a> for disasters. Checked December 11, 2026.</p>
 </article>
 
 <div class="cta">
   <h3 style="font-family:Montserrat;color:var(--navy);margin-bottom:10px">Coordinating a 1031 in NY?</h3>
-  <p style="margin-bottom:14px">Nitin Gadura coordinates 1031 exchanges with Queens-experienced QIs.</p>
+  <p style="margin-bottom:14px">Nitin Gadura can help you look for a replacement property. Your qualified intermediary and tax adviser handle the exchange itself.</p>
   <a class="btn" href="tel:+19177050132">📞 (917) 705-0132</a>
 </div>
 </div>
@@ -156,33 +160,46 @@
   </div>
 </footer>
 <script>
-function fmtDate(d){return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
-function calc(){
-  var v=document.getElementById('close').value;
-  if(!v){alert('Please enter a closing date');return;}
-  var d=new Date(v+'T12:00:00');
-  var d45=new Date(d);d45.setDate(d.getDate()+45);
-  var d180=new Date(d);d180.setDate(d.getDate()+180);
-  var taxYear=d.getFullYear();
-  var dTax=new Date(taxYear+1+'-04-15T12:00:00');
-  var today=new Date();
-  var daysUntil45=Math.ceil((d45-today)/(1000*60*60*24));
-  var daysUntil180=Math.ceil((d180-today)/(1000*60*60*24));
-  function status(days){return days<0?'urgent':days<14?'urgent':days<30?'warning':'safe';}
-  document.getElementById('d45').className='deadline '+status(daysUntil45);
-  document.getElementById('d180').className='deadline '+status(daysUntil180);
-  document.getElementById('date45').textContent=fmtDate(d45);
-  document.getElementById('date180').textContent=fmtDate(d180);
-  document.getElementById('dateTax').textContent=fmtDate(dTax)+' (your '+taxYear+' tax filing date)';
-  document.getElementById('days45').textContent=daysUntil45<0?Math.abs(daysUntil45)+' days PAST DUE':daysUntil45+' days from today';
-  document.getElementById('days180').textContent=daysUntil180<0?Math.abs(daysUntil180)+' days PAST DUE':daysUntil180+' days from today';
-  if(dTax<d180){
-    document.getElementById('dtax').className='deadline warning';
-  } else {
-    document.getElementById('dtax').className='deadline safe';
-  }
-  document.getElementById('result').classList.add('show');
+const el = (id) => document.getElementById(id);
+const DAY = 86400000;
+// Every date here is a calendar day kept at 00:00 UTC, so clock changes cannot move a deadline.
+const now = new Date();
+const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+function longDate(day){ return new Date(day).toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric', timeZone:'UTC'}); }
+function left(day){
+  const days = Math.round((day - today) / DAY);
+  if (days === 0) return 'This is today';
+  return days > 0 ? days + (days === 1 ? ' day' : ' days') + ' from today' : 'This date has passed';
 }
+function colour(day){ const days = (day - today) / DAY; return 'deadline ' + (days < 14 ? 'urgent' : days < 30 ? 'warning' : 'safe'); }
+
+function calc(){
+  const sale = el('close').valueAsNumber;
+  const ready = sale >= Date.UTC(2000, 0, 1);   // wait until the whole year is typed
+  el('result').classList.toggle('show', ready);
+  if (!ready) return;
+  const day45 = sale + 45 * DAY, day180 = sale + 180 * DAY;
+  const year = new Date(sale).getUTCFullYear(), taxDay = Date.UTC(year + 1, 3, 15);
+
+  el('date45').textContent = longDate(day45);   el('days45').textContent = left(day45);   el('d45').className = colour(day45);
+  el('date180').textContent = longDate(day180); el('days180').textContent = left(day180); el('d180').className = colour(day180);
+
+  const early = taxDay < day180;
+  el('dateTax').textContent = 'Usually due April 15, ' + (year + 1);
+  el('taxNote').textContent = early
+    ? 'For most people this comes before day 180. File an extension before you send the ' + year + ' return, or your time to close ends on the day the return is due.'
+    : 'For most people this is day 180 or later, so it does not shorten your time.';
+  el('dtax').className = 'deadline ' + (early ? 'warning' : 'safe');
+}
+
+if (!el('close').value) el('close').value = new Date(today).toISOString().slice(0, 10);
+let wait;
+el('close').addEventListener('input', () => {
+  calc();
+  clearTimeout(wait);
+  wait = setTimeout(() => { el('said').textContent = el('result').classList.contains('show') ? 'Day 45 is ' + el('date45').textContent + '. Day 180 is ' + el('date180').textContent + '.' : ''; }, 1000);
+});
+calc();
 </script>
 <!-- Floating Mobile CTA -->
 <div class="floating-cta" role="complementary" aria-label="Contact">
