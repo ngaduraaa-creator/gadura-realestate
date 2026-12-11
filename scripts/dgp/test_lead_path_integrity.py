@@ -171,7 +171,6 @@ L3_BASELINE: dict[str, int] = {
 # (home-equity calculator page). Known items, tracked separately.
 L6_BASELINE: dict[str, int] = {
     "home-value/free-cma-queens.html -> home-value/home-equity-calculator.html": 1,
-    "services/index.html -> home-value/home-equity-calculator.html": 1,
 }
 
 # sms: anchors that show one business line and text the other. Keep it empty.
