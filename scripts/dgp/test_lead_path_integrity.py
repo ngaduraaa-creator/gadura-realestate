@@ -127,8 +127,6 @@ L1_EXEMPT: dict[str, str] = {
 L3_BASELINE: dict[str, int] = {
     # Policy page wording.
     "accessibility.html": 1,
-    # Service page wording.
-    "services/property-management.html": 1,
     # Listing-alert wording. Counts for for-sale/, jeevanpreet-singh/ and
     # index.html include "first to know" / "notified immediately" wording,
     # first measured 2026-11-18.
@@ -176,13 +174,8 @@ L6_BASELINE: dict[str, int] = {
     "services/index.html -> home-value/home-equity-calculator.html": 1,
 }
 
-# sms: anchors that show one business line and text the other. Known items,
-# tracked separately. First measured 2026-11-17.
-SMS_BASELINE: dict[str, int] = {
-    "market-reports/queens/ozone-park-11416/2024/index.html": 1,
-    "market-reports/queens/ozone-park-11416/2026-04/index.html": 1,
-    "market-reports/queens/richmond-hill-11418/2026-04/index.html": 1,
-}
+# sms: anchors that show one business line and text the other. Keep it empty.
+SMS_BASELINE: dict[str, int] = {}
 
 # ---------------------------------------------------------------- patterns
 LEAD_NAME = re.compile(
@@ -235,7 +228,6 @@ SCRIPT_BLOCK = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 STYLE_BLOCK = re.compile(r"<style\b.*?</style>", re.S | re.I)
 TAG = re.compile(r"<[^>]+>")
 COMMENT = re.compile(r"<!--.*?-->", re.S)
-SMS_ANCHOR = re.compile(r'<a\b[^>]*href=["\']sms:([^"\'?&]*)[^"\']*["\'][^>]*>(.*?)</a>', re.I | re.S)
 ANCHOR = re.compile(r'<a\b([^>]*)>(.*?)</a>', re.I | re.S)
 HREF = re.compile(r'href=["\']([^"\']*)["\']', re.I)
 
@@ -563,19 +555,17 @@ def check_l3(site: Site) -> dict[str, list[str]]:
 
 
 def check_l4(site: Site) -> tuple[dict[str, list[tuple[str, str]]], dict[str, list[tuple[str, str]]]]:
-    tel: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    sms: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    """Display/dial mismatches, using the same detector as test_phone_consistency.py."""
+    found: dict[str, dict[str, list[tuple[str, str]]]] = {"tel": defaultdict(list), "sms": defaultdict(list)}
     for rel, html in site.html.items():
-        for rx, bucket in ((phone_gate.ANCHOR, tel), (SMS_ANCHOR, sms)):
-            for href, inner in rx.findall(html):
-                shown = phone_gate.PHONE_IN_TEXT.search(TAG.sub(" ", inner))
-                if not shown:
-                    continue
-                displayed = phone_gate.digits("".join(shown.groups()))
-                dialed = phone_gate.digits(href)
-                if displayed != dialed:
-                    bucket[rel].append((displayed, dialed))
-    return dict(tel), dict(sms)
+        for attrs, inner in phone_gate.ANCHOR.findall(html):
+            href = phone_gate.phone_href(attrs)
+            if href is None:
+                continue
+            scheme, _, hits = phone_gate.inspect_anchor(href, attrs, inner)
+            if hits and scheme in found:
+                found[scheme][rel].extend((displayed, dialed) for _, _, displayed, dialed in hits)
+    return dict(found["tel"]), dict(found["sms"])
 
 
 def check_l5(site: Site) -> dict[str, list[str]]:
