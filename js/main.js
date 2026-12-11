@@ -82,6 +82,24 @@
 var greForm = (function(){
   var TIMEOUT_MS = 15000;
   var PHONE_RE = /\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/;
+  /* Wording: Spanish on pages marked lang="es", English everywhere else. */
+  var T = /^es\b/i.test(document.documentElement.getAttribute('lang') || '') ? {
+    sending: 'Enviando\u2026',
+    ok: 'Su solicitud fue enviada a nuestro servicio de formularios.',
+    okNote: 'Esto no confirma que haya llegado a nuestra oficina.',
+    okAlt: 'Si prefiere hablar ahora, o si no recibe respuesta,',
+    fail: 'No pudimos confirmar que su solicitud se haya enviado.',
+    failAlt: 'Int\u00e9ntelo de nuevo, o',
+    call: 'llame al ', or: ' o ', email: 'escriba a ', use: 'use nuestra ', page: 'p\u00e1gina de contacto'
+  } : {
+    sending: 'Sending\u2026',
+    ok: 'Your request was submitted to our form service.',
+    okNote: 'This does not confirm that it has reached our office.',
+    okAlt: 'If you would rather talk now, or you do not hear back,',
+    fail: 'We could not confirm that your request was submitted.',
+    failAlt: 'Please try again, or',
+    call: 'call ', or: ' or ', email: 'email ', use: 'use our ', page: 'contact page'
+  };
   function pageContacts(form){
     var out = {}, i, a, m, addr;
     var tels = document.querySelectorAll('a[href^="tel:"]');
@@ -109,10 +127,10 @@ var greForm = (function(){
   function altLine(c, lead){
     var p = document.createElement('p');
     p.appendChild(text(lead + ' '));
-    if (c.tel) { p.appendChild(text('call ')); p.appendChild(link(c.tel.href, c.tel.text)); }
-    if (c.tel && c.mail) p.appendChild(text(' or '));
-    if (c.mail) { p.appendChild(text('email ')); p.appendChild(link(c.mail.href, c.mail.text)); }
-    if (!c.tel && !c.mail) { p.appendChild(text('use our ')); p.appendChild(link('/contact.html', 'contact page')); }
+    if (c.tel) { p.appendChild(text(T.call)); p.appendChild(link(c.tel.href, c.tel.text)); }
+    if (c.tel && c.mail) p.appendChild(text(T.or));
+    if (c.mail) { p.appendChild(text(T.email)); p.appendChild(link(c.mail.href, c.mail.text)); }
+    if (!c.tel && !c.mail) { p.appendChild(text(T.use)); p.appendChild(link('/contact.html', T.page)); }
     p.appendChild(text('.'));
     return p;
   }
@@ -125,16 +143,16 @@ var greForm = (function(){
     var h = document.createElement('p');
     h.style.cssText = 'font-weight:700;margin:0 0 6px;';
     if (ok) {
-      h.textContent = 'Your request was submitted to our form service.';
+      h.textContent = T.ok;
       d.appendChild(h);
       var n = document.createElement('p');
-      n.textContent = 'This does not confirm that it has reached our office.';
+      n.textContent = T.okNote;
       d.appendChild(n);
-      d.appendChild(altLine(c, 'If you would rather talk now, or you do not hear back,'));
+      d.appendChild(altLine(c, T.okAlt));
     } else {
-      h.textContent = 'We could not confirm that your request was submitted.';
+      h.textContent = T.fail;
       d.appendChild(h);
-      d.appendChild(altLine(c, 'Please try again, or'));
+      d.appendChild(altLine(c, T.failAlt));
     }
     var ps = d.getElementsByTagName('p');
     for (var i = 1; i < ps.length; i++) ps[i].style.margin = '0 0 6px';
@@ -149,7 +167,7 @@ var greForm = (function(){
     var prior = form.querySelector('.form-outcome-fail');
     if (prior) prior.parentNode.removeChild(prior);
     var orig = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending…'; }
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = T.sending; }
     var done = false;
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); fail(); }, TIMEOUT_MS);

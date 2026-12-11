@@ -16,7 +16,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSS = (ROOT / "css" / "style.css").read_text(encoding="utf-8")
-LIGHT_CONTAINERS = {".lead-card": r'class="[^"]*\blead-card\b', ".ref-form": r'class="[^"]*\bref-form\b', "#valuation-form-es": r'id="valuation-form-es"'}
+LIGHT_CONTAINERS = {".lead-card": r'class="[^"]*\blead-card\b', ".ref-form": r'class="[^"]*\bref-form\b', "#valuation-form-es": r'id="valuation-form-es"', "#mortgage-calc": r'id="mortgage-calc"'}
 DARK_TEXT = re.compile(r"color:\s*#(1a2744|4a5568)\b", re.I)
 
 def rule_for(sel: str) -> str:
