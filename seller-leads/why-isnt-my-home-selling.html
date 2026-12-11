@@ -375,30 +375,35 @@
         <div class="container">
             <h2>Request Your Free Home Assessment</h2>
             <p>Tell me about your listing. I'll come back to you with a diagnosis and a plan — no obligation.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Home Not Selling, Queens">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="wh-first-name">First Name *</label><input type="text" placeholder="First Name" id="wh-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="wh-last-name">Last Name</label><input type="text" placeholder="Last Name" id="wh-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="wh-phone">Phone *</label><input type="tel" placeholder="(917) 000-0000" id="wh-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="wh-email">Email</label><input type="email" placeholder="your@email.com" id="wh-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address</label>
-                <input type="text" placeholder="Address, Queens NY">
-                <label>How many days has your home been on the market?</label>
-                <select>
+                <label for="wh-address">Property Address</label>
+                <input type="text" placeholder="Address, Queens NY" id="wh-address" name="address" autocomplete="address-line1">
+                <label for="wh-time-on-market">How many days has your home been on the market?</label>
+                <select id="wh-time-on-market" name="time_on_market">
                     <option value="">Select...</option>
                     <option>30–60 days</option>
                     <option>60–90 days</option>
                     <option>90–180 days</option>
                     <option>Over 180 days</option>
                 </select>
-                <label>What feedback have you received from showings?</label>
-                <textarea rows="3" placeholder="e.g., buyers say it's priced too high, no showings at all, lots of showings but no offers..."></textarea>
-                <button class="form-submit">Send My Free Assessment Request</button>
+                <label for="wh-showing-feedback">What feedback have you received from showings?</label>
+                <textarea id="wh-showing-feedback" name="showing_feedback" rows="3" placeholder="e.g., buyers say it's priced too high, no showings at all, lots of showings but no offers..."></textarea>
+                <button type="submit" class="form-submit">Send My Free Assessment Request</button>
                 <p class="form-note">Nitin will review your listing and call you back with honest findings.</p>
-            </div>
+            </form>
         </div>
     </section>
 

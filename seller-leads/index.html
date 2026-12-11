@@ -248,34 +248,36 @@
         <div class="container">
             <h2>Get Your Free Home Selling Consultation</h2>
             <p>Tell me about your situation. I'll call you back with honest answers — no pressure, no obligation.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Consultation Request">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="sl-first-name">First Name *</label><input type="text" placeholder="First Name" id="sl-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="sl-last-name">Last Name</label><input type="text" placeholder="Last Name" id="sl-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone Number</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="sl-phone">Phone Number *</label><input type="tel" placeholder="(917) 000-0000" id="sl-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="sl-email">Email Address</label><input type="email" placeholder="your@email.com" id="sl-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address</label>
-                <input type="text" placeholder="Street address, Queens or Long Island">
-                <label>What's your situation?</label>
-                <select>
+                <label for="sl-address">Property Address</label>
+                <input type="text" placeholder="Street address, Queens or Long Island" id="sl-address" name="address" autocomplete="address-line1">
+                <label for="sl-situation">What's your situation?</label>
+                <select id="sl-situation" name="situation">
                     <option value="">Select one...</option>
                     <option>My listing expired — I need a new agent</option>
                     <option>I'm trying to sell FSBO but struggling</option>
                     <option>My home isn't selling — not sure why</option>
                     <option>I need to sell fast</option>
                     <option>I inherited a property</option>
-                    <option>I'm going through a divorce</option>
-                    <option>I'm facing foreclosure</option>
-                    <option>I want a cash offer</option>
                     <option>Other — I'll explain below</option>
                 </select>
-                <label>Anything else you'd like to share?</label>
-                <textarea rows="3" placeholder="Optional — tell me more about your situation or timeline..."></textarea>
-                <button class="form-submit">Send My Free Consultation Request</button>
-            </div>
+                <label for="sl-message">Anything else you'd like to share?</label>
+                <textarea id="sl-message" name="message" rows="3" placeholder="Optional — tell me more about your situation or timeline..."></textarea>
+                <button type="submit" class="form-submit">Send My Free Consultation Request</button>
+            </form>
         </div>
     </section>
 

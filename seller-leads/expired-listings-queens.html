@@ -410,32 +410,37 @@
         <div class="container">
             <h2>Get Your Free Expired Listing Consultation</h2>
             <p>Fill out the form below and I'll call you back with a straight-talking assessment — no obligation.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Expired Listing, Queens">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="ex-first-name">First Name *</label><input type="text" placeholder="First Name" id="ex-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="ex-last-name">Last Name</label><input type="text" placeholder="Last Name" id="ex-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone Number</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="ex-phone">Phone Number *</label><input type="tel" placeholder="(917) 000-0000" id="ex-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="ex-email">Email Address</label><input type="email" placeholder="your@email.com" id="ex-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address (Expired Listing)</label>
-                <input type="text" placeholder="Address, Queens NY">
-                <label>How long was your home on the market?</label>
-                <select>
+                <label for="ex-address">Property Address (Expired Listing)</label>
+                <input type="text" placeholder="Address, Queens NY" id="ex-address" name="address" autocomplete="address-line1">
+                <label for="ex-time-on-market">How long was your home on the market?</label>
+                <select id="ex-time-on-market" name="time_on_market">
                     <option value="">Select...</option>
                     <option>Less than 3 months</option>
                     <option>3–6 months</option>
                     <option>6–12 months</option>
                     <option>Over 12 months</option>
                 </select>
-                <label>What was the asking price?</label>
-                <input type="text" placeholder="e.g., $750,000">
-                <label>What's your biggest concern right now?</label>
-                <textarea rows="3" placeholder="Tell me what happened and what you're looking for now..."></textarea>
-                <button class="form-submit">Send My Free Expired Listing Request</button>
+                <label for="ex-last-asking-price">What was the asking price?</label>
+                <input type="text" placeholder="e.g., $750,000" id="ex-last-asking-price" name="last_asking_price">
+                <label for="ex-message">What's your biggest concern right now?</label>
+                <textarea id="ex-message" name="message" rows="3" placeholder="Tell me what happened and what you're looking for now..."></textarea>
+                <button type="submit" class="form-submit">Send My Free Expired Listing Request</button>
                 <p class="form-note">Nitin will contact you directly.</p>
-            </div>
+            </form>
         </div>
     </section>
 
