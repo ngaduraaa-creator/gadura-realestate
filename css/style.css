@@ -338,6 +338,22 @@ h4 { font-size: 1rem; }
 .form-group input::placeholder { color: rgba(255,255,255,.3); }
 .form-group input:focus, .form-group select:focus { border-color: var(--blue); outline: none; }
 .form-group select option { background: #222; }
+/* Light form cards: readable fields. The .form-group rules above are tuned for the dark .val-form-box;
+   inside white/light cards they rendered typed text, labels and placeholders white-on-white (unreadable).
+   Scoped to the light containers that use .form-group: .lead-card (sell-my-house, home-value), .ref-form
+   (referral) and #valuation-form-es (Spanish homepage). Dark containers are unaffected. */
+.lead-card .form-group label, .ref-form .form-group label, #valuation-form-es .form-group label { color: #4a5568; }
+.lead-card .form-group input, .lead-card .form-group select, .lead-card .form-group textarea,
+.ref-form .form-group input, .ref-form .form-group select, .ref-form .form-group textarea,
+#valuation-form-es .form-group input, #valuation-form-es .form-group select, #valuation-form-es .form-group textarea { background: #fff; color: #1a2744; }
+/* Border only on unfocused fields, so each page's own :focus border (or the base rule above) still shows. */
+.lead-card .form-group input:not(:focus), .lead-card .form-group select:not(:focus), .lead-card .form-group textarea:not(:focus),
+.ref-form .form-group input:not(:focus), .ref-form .form-group select:not(:focus), .ref-form .form-group textarea:not(:focus),
+#valuation-form-es .form-group input:not(:focus), #valuation-form-es .form-group select:not(:focus), #valuation-form-es .form-group textarea:not(:focus) { border-color: #c9d1dc; }
+.lead-card .form-group input::placeholder, .lead-card .form-group textarea::placeholder,
+.ref-form .form-group input::placeholder, .ref-form .form-group textarea::placeholder,
+#valuation-form-es .form-group input::placeholder, #valuation-form-es .form-group textarea::placeholder { color: #6b7587; }
+.lead-card .form-group select option, .ref-form .form-group select option, #valuation-form-es .form-group select option { background: #fff; color: #1a2744; }
 .form-submit { width: 100%; }
 
 /* CONCIERGE SECTION */
