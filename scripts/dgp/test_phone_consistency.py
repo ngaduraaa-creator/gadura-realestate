@@ -3,26 +3,13 @@
 
 WHY THIS EXISTS
 ---------------
-Two separate phone failures have reached production on this site.
-
-1. A DIGIT TRANSPOSITION.  Three indexed market-report pages published
-   (718) 750-0010 -- a transposition of the real office line (718) 850-0010 --
-   in both the visible text and the tel: href, across 8 CTA buttons. It was
-   live from 2026-06-08 until PR #102 merged on 2026-09-15. Two of the three
-   were Ozone Park pages, the core farm area. Nothing detected it for three
-   months; it was found by hand.
-
-2. A DISPLAY/DIAL SPLIT.  115 anchors across 110 files show one number and
-   dial the other. A visitor reads (718) 850-0010, taps, and reaches
-   (917) 705-0132 -- or the reverse. On mobile, where the tap is the whole
-   interaction, the displayed number is decorative and the href is what runs.
-
-Neither is visible to the existing guards. check_schema_policy.py validates
-schema shape, test_compliance_gates.py checks claim language, and
-test_ai_surface_claims.py scans non-HTML surfaces. None compares what a phone
-link SAYS against what it DOES.
-
-This gate closes that gap. It is the regression test PR #102 never got.
+A phone link has two numbers: the one it SHOWS (visible text, aria-label,
+title) and the one it DIALS (the href). On a phone the tap is the whole
+interaction, so if the two differ the visitor reaches a line they did not
+choose. This gate requires them to agree, and it rejects numbers known to be
+typos. check_schema_policy.py validates schema shape and
+test_compliance_gates.py checks claim language; neither compares what a phone
+link says against what it does.
 
 THE TWO CHECKS
 --------------
@@ -33,12 +20,15 @@ TRANSPOSED (hard failure, never baselineable)
     baseline escape hatch, because the only correct count is zero, and because
     a stale branch reintroducing it is exactly how it would come back.
 
-MISMATCH (baselined)
-    An anchor whose visible text contains a phone number different from the
-    one in its tel: href. 115 exist today. Fixing them requires first deciding
-    WHICH line is the public brokerage number -- a business decision for the
-    broker, not an engineering change -- so this gate does not pick a winner.
-    It records the known count per file in BASELINE and fails on:
+MISMATCH (baselined; baseline now EMPTY)
+    A tel:, sms: or WhatsApp anchor whose visible text, aria-label or title
+    contains a phone number different from the one the link dials. Every
+    number in the label is checked, not just the first.
+
+    The gate does not pick a winner between two business lines; it only
+    requires each link to state the number it dials. When a routing change is
+    made, apply it to the href and the label together.
+    It records any known count per file in BASELINE and fails on:
       - a mismatch in a file not in BASELINE      (a NEW regression)
       - MORE mismatches in a baselined file       (an existing file getting worse)
     It passes, while printing the outstanding debt, when findings are exactly
@@ -53,6 +43,14 @@ WHY THE BASELINE WILL NOT SILENTLY ROT
 Entries that stop firing are reported as CLEARED so the baseline gets trimmed
 rather than quietly outliving the problem it described.
 
+WHY THE GATE CHECKS ITSELF
+--------------------------
+A pattern that silently stops matching reports a clean site. Before scanning,
+the gate runs its detector over CANARIES -- one known-bad snippet per link
+type and label surface, plus markup shapes that blinded earlier versions
+(whatsapp:// links, a '>' inside an attribute value before href, an unquoted
+href) -- and fails if any of them is not caught.
+
 Run:  python3 scripts/dgp/test_phone_consistency.py      (exit 0 pass / 1 fail)
       python3 scripts/dgp/test_phone_consistency.py --emit-baseline
       python3 scripts/dgp/test_phone_consistency.py --list   (full finding list)
@@ -61,6 +59,7 @@ Reads the working tree and writes nothing.
 """
 from __future__ import annotations
 
+import html
 import pathlib
 import re
 import sys
@@ -79,8 +78,7 @@ TEXT_SUFFIXES = {".html", ".htm", ".js", ".py", ".json", ".txt", ".xml", ".md"}
 # Numbers this business has never owned, as bare digits (no country code).
 # Keep the reason attached -- a bare number list rots into folklore.
 KNOWN_WRONG: dict[str, str] = {
-    "7187500010": "digit transposition of the office line (718) 850-0010; "
-                  "live 2026-06-08 to 2026-09-15, fixed by PR #102",
+    "7187500010": "digit transposition of the office line (718) 850-0010",
 }
 
 # Generators must read data/business-contact.json, not carry their own copy of
@@ -105,127 +103,41 @@ PHONE_LITERAL = re.compile(
     r"|\+1\d{10}"                  # +19177050132
 )
 
-ANCHOR = re.compile(r'<a\b[^>]*href=["\']tel:([^"\']*)["\'][^>]*>(.*?)</a>', re.I | re.S)
+# Phone-like links: tel:, sms:/smsto:, and WhatsApp (wa.me, api.whatsapp.com,
+# whatsapp://). The opening tag is captured whole so aria-label and title can be
+# checked as well as the visible text -- a screen reader announces the
+# aria-label, not the text. Attribute values are consumed as quoted strings, so
+# a '>' inside one (onclick="if(a>b)...") cannot end the tag early and hide the
+# link; which anchors are phone links is decided from the href afterwards.
+ANCHOR = re.compile(r'<a\b((?:[^>"\']|"[^"]*"|\'[^\']*\')*)>(.*?)</a>', re.I | re.S)
+HREF = re.compile(
+    r'(?<![\w:-])href\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))', re.I)
+PHONE_SCHEME = re.compile(
+    r'\s*(?:tel:|sms:|smsto:|whatsapp:|https?://(?:wa\.me|api\.whatsapp\.com)/)', re.I)
+LABEL_ATTR = re.compile(r'\b(aria-label|title)\s*=\s*(["\'])(.*?)\2', re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
 PHONE_IN_TEXT = re.compile(
-    r"(?:\+?1[\s.\-]?)?\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})"
+    r"(?<!\d)(?:\+?1[\s.\-]?)?\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})(?!\d)"
 )
 
-# Known mismatch counts per file, recorded 2026-09-22 against origin/main
-# merged into guard/ai-surface-compliance. Blocked on the broker deciding
-# which line is the public brokerage number -- see the module docstring.
-BASELINE: dict[str, int] = {
-    'best-listing-agent-queens.html': 1,
-    'blog/bay-ridge-market-report-2026.html': 1,
-    'blog/flatbush-market-report-2026.html': 1,
-    'blog/how-to-choose-real-estate-agent-queens.html': 1,
-    'blog/investment-property-queens-brooklyn.html': 1,
-    'blog/jamaica-market-report-2026.html': 1,
-    'blog/nassau-county-real-estate-guide.html': 1,
-    'blog/new-construction-homes-queens-li.html': 1,
-    'blog/nyc-closing-costs-explained.html': 1,
-    'blog/queens-ny-relocation-guide.html': 1,
-    'blog/real-estate-investment-queens.html': 1,
-    'blog/rent-vs-buy-queens-ny.html': 1,
-    'blog/richmond-hill-market-report-2026.html': 1,
-    'blog/short-sale-guide-queens-ny.html': 1,
-    'blog/south-asian-multigenerational-homes.html': 1,
-    'blog/south-ozone-park-market-report-2026.html': 1,
-    'blog/woodhaven-market-report-2026.html': 1,
-    'calculators/1031-timeline.html': 1,
-    'calculators/fha-self-sufficiency.html': 1,
-    'calculators/mortgage.html': 1,
-    'faq/buying-home-brooklyn.html': 1,
-    'faq/buying-home-long-island.html': 1,
-    'faq/buying-home-queens.html': 1,
-    'faq/coop-vs-condo.html': 1,
-    'faq/first-time-buyers-nyc.html': 1,
-    'faq/real-estate-investing-nyc.html': 1,
-    'faq/renting-vs-buying.html': 1,
-    'hindi-speaking-real-estate-agent-queens.html': 1,
-    'home-value/hollis-home-value.html': 1,
-    'home-value/index.html': 1,
-    'home-value/ozone-park-home-value.html': 1,
-    'home-value/south-jamaica-home-value.html': 1,
-    'home-value/south-ozone-park-home-value.html': 1,
-    'market-reports/index.html': 1,
-    'market-reports/queens-market-report-q1-2026.html': 1,
-    'market-reports/queens/index.html': 1,
-    'market-reports/queens/ozone-park-11416/2024/index.html': 1,
-    'market-reports/queens/ozone-park-11416/2026-04/index.html': 2,
-    'market-reports/queens/richmond-hill-11418/2026-04/index.html': 2,
-    'market-reports/queens/richmond-hill-11418/index.html': 1,
-    'neighborhoods/astoria.html': 1,
-    'neighborhoods/bayside.html': 1,
-    'neighborhoods/bethpage.html': 1,
-    'neighborhoods/brooklyn/windsor-terrace.html': 1,
-    'neighborhoods/corona.html': 1,
-    'neighborhoods/douglaston.html': 1,
-    'neighborhoods/elmhurst.html': 1,
-    'neighborhoods/elmont.html': 1,
-    'neighborhoods/farmingdale.html': 1,
-    'neighborhoods/floral-park.html': 1,
-    'neighborhoods/flushing.html': 1,
-    'neighborhoods/forest-hills.html': 1,
-    'neighborhoods/franklin-square.html': 1,
-    'neighborhoods/garden-city.html': 1,
-    'neighborhoods/glendale.html': 1,
-    'neighborhoods/great-neck.html': 1,
-    'neighborhoods/hempstead.html': 1,
-    'neighborhoods/hicksville.html': 1,
-    'neighborhoods/jericho.html': 1,
-    'neighborhoods/levittown.html': 1,
-    'neighborhoods/little-neck.html': 1,
-    'neighborhoods/long-beach.html': 1,
-    'neighborhoods/lynbrook.html': 1,
-    'neighborhoods/maspeth.html': 1,
-    'neighborhoods/massapequa.html': 1,
-    'neighborhoods/middle-village.html': 1,
-    'neighborhoods/mineola.html': 1,
-    'neighborhoods/oceanside.html': 1,
-    'neighborhoods/port-washington.html': 1,
-    'neighborhoods/rego-park.html': 1,
-    'neighborhoods/ridgewood.html': 1,
-    'neighborhoods/rockaway-beach.html': 1,
-    'neighborhoods/rockville-centre.html': 1,
-    'neighborhoods/roslyn.html': 1,
-    'neighborhoods/sunnyside.html': 1,
-    'neighborhoods/syosset.html': 1,
-    'neighborhoods/westbury.html': 1,
-    'neighborhoods/whitestone.html': 1,
-    'neighborhoods/woodside.html': 1,
-    'nitin-gadura/index.html': 1,
-    'press/index.html': 1,
-    'punjabi-speaking-real-estate-agent-queens.html': 1,
-    'rentals/apartments-for-rent-astoria.html': 1,
-    'rentals/apartments-for-rent-flushing.html': 1,
-    'rentals/apartments-for-rent-howard-beach.html': 1,
-    'rentals/apartments-for-rent-jamaica-queens.html': 1,
-    'rentals/apartments-for-rent-ozone-park.html': 1,
-    'rentals/apartments-for-rent-richmond-hill.html': 1,
-    'rentals/index.html': 1,
-    'resources/index.html': 1,
-    'sell-home-richmond-hill.html': 1,
-    'sell/index.html': 2,
-    'seller-leads/index.html': 1,
-    'seller-leads/sell-home-fast-long-island.html': 1,
-    'services/buy-home-queens-long-island.html': 1,
-    'services/commercial-real-estate.html': 1,
-    'services/luxury-homes.html': 1,
-    'services/multi-family-homes.html': 2,
-    'services/rent-queens-long-island.html': 1,
-    'v2/index.html': 1,
-    'v2/neighborhoods/ozone-park.html': 1,
-    'v2/sell-bn.html': 1,
-    'v2/sell-es.html': 1,
-    'v2/sell-pa.html': 1,
-    'v2/sell-ur.html': 1,
-    'v2/situations/sell-my-house-fast-ozone-park.html': 1,
-    'v2/situations/selling-before-foreclosure-queens.html': 1,
-    'v2/situations/selling-house-during-divorce-ny.html': 1,
-    'v2/situations/selling-house-in-probate-ny.html': 2,
-    'v2/situations/selling-tenant-occupied-property-ny.html': 1,
-}
+# Known mismatch counts per file. Keep it empty.
+BASELINE: dict[str, int] = {}
+
+# One known-bad snippet per link type and label surface. If the detector stops
+# catching any of these, the gate is blind and must not report a clean site.
+CANARIES: list[tuple[str, str]] = [
+    ('<a href="tel:+19177050132">Call (718) 850-0010</a>', "tel text"),
+    ('<a class="x" href="tel:7188500010"><span>Office</span> 917-705-0132</a>', "tel nested text"),
+    ('<a href="tel:+19177050132">Cell (917) 705-0132 | Office (718) 850-0010</a>', "tel second number"),
+    ('<a href="tel:+19177050132" aria-label="Call (718) 850-0010">Call</a>', "tel aria-label"),
+    ('<a href="sms:+19177050132">Text (718) 850-0010</a>', "sms text"),
+    ('<a href="https://wa.me/19177050132?text=hi">WhatsApp (718) 850-0010</a>', "whatsapp text"),
+    ('<a href="tel:+19177050132" title="Call (718) 850-0010">Call</a>', "tel title"),
+    ('<a href="whatsapp://send?phone=19177050132">WhatsApp (718) 850-0010</a>', "whatsapp app scheme"),
+    ('<a onclick="if(a>b){x()}" href="tel:+19177050132">Call (718) 850-0010</a>',
+     "'>' inside an earlier attribute"),
+    ("<a href=tel:+19177050132>Call (718) 850-0010</a>", "unquoted href"),
+]
 
 
 def digits(raw: str) -> str:
@@ -251,11 +163,67 @@ def walk() -> list[pathlib.Path]:
     return out
 
 
-def scan() -> tuple[dict[str, list[str]], dict[str, list[tuple[str, str]]], Counter]:
-    """Return (transposed, mismatches, href_distribution), all keyed by relpath."""
+def dial_target(href: str) -> tuple[str, str]:
+    """(scheme, bare dialled number) for a phone-like href."""
+    h = html.unescape(href).strip()
+    low = h.lower()
+    if low.startswith("tel:"):
+        return "tel", digits(re.split(r"[?;]", h[4:])[0])
+    if low.startswith(("sms:", "smsto:")):
+        return "sms", digits(re.split(r"[?&;]", h.split(":", 1)[1])[0])
+    m = re.search(r"wa\.me/\+?(\d+)|[?&]phone=\+?(\d+)", h)
+    return "whatsapp", (digits(m.group(1) or m.group(2)) if m else "")
+
+
+Finding = tuple[str, str, str, str]  # (scheme, surface, displayed, dialed)
+
+
+def phone_href(attrs: str) -> str | None:
+    """The href of a phone-like link, or None for any other anchor."""
+    m = HREF.search(attrs)
+    if not m:
+        return None
+    href = next(g for g in m.groups() if g is not None)
+    return href if PHONE_SCHEME.match(href) else None
+
+
+def inspect_anchor(href: str, attrs: str, inner: str) -> tuple[str, str, list[Finding]]:
+    """Every number the link SAYS (text, aria-label, title) vs the one it DOES."""
+    scheme, dialed = dial_target(href)
+    if not dialed:
+        # wa.me/?text= share links name no number; nothing can contradict.
+        return scheme, dialed, []
+    surfaces = [("text", TAG.sub(" ", inner))]
+    surfaces += [(name.lower(), value) for name, _, value in LABEL_ATTR.findall(attrs)]
+    found: list[Finding] = []
+    for surface, label in surfaces:
+        # A "Call Now" button with no number in the label cannot contradict
+        # itself; only labels that state a number are compared.
+        for shown in PHONE_IN_TEXT.finditer(html.unescape(label)):
+            displayed = digits("".join(shown.groups()))
+            if displayed != dialed:
+                found.append((scheme, surface, displayed, dialed))
+    return scheme, dialed, found
+
+
+def check_canaries() -> list[str]:
+    """Labels of canaries the detector failed to flag (empty means it can see)."""
+    blind = []
+    for snippet, label in CANARIES:
+        hits = [f for attrs, inner in ANCHOR.findall(snippet)
+                if (href := phone_href(attrs)) is not None
+                for f in inspect_anchor(href, attrs, inner)[2]]
+        if not hits:
+            blind.append(label)
+    return blind
+
+
+def scan() -> tuple[dict[str, list[str]], dict[str, list[Finding]], Counter, Counter]:
+    """Return (transposed, mismatches, tel_href_distribution, scheme_counts)."""
     transposed: dict[str, list[str]] = defaultdict(list)
-    mismatches: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    mismatches: dict[str, list[Finding]] = defaultdict(list)
     href_dist: Counter = Counter()
+    scheme_counts: Counter = Counter()
 
     for path in walk():
         rel = str(path.relative_to(ROOT))
@@ -274,26 +242,31 @@ def scan() -> tuple[dict[str, list[str]], dict[str, list[tuple[str, str]]], Coun
         if path.suffix.lower() not in {".html", ".htm"}:
             continue
 
-        for href, inner in ANCHOR.findall(text):
-            dialed = digits(href)
-            href_dist[dialed] += 1
-            shown = PHONE_IN_TEXT.search(TAG.sub(" ", inner))
-            if not shown:
-                # A "Call Now" button with no number in the label cannot
-                # contradict itself. Nothing to check.
+        for attrs, inner in ANCHOR.findall(text):
+            href = phone_href(attrs)
+            if href is None:
                 continue
-            displayed = digits("".join(shown.groups()))
-            if displayed != dialed:
-                mismatches[rel].append((displayed, dialed))
+            scheme, dialed, found = inspect_anchor(href, attrs, inner)
+            scheme_counts[scheme] += 1
+            if scheme == "tel":
+                href_dist[dialed] += 1
+            mismatches[rel].extend(found)
 
-    return dict(transposed), dict(mismatches), href_dist
+    mismatches = {rel: found for rel, found in mismatches.items() if found}
+    return dict(transposed), mismatches, href_dist, scheme_counts
 
 
 def main() -> int:
     emit = "--emit-baseline" in sys.argv
     verbose = "--list" in sys.argv
 
-    transposed, mismatches, href_dist = scan()
+    blind = check_canaries()
+    if blind:
+        print("FAIL: detector missed known-bad canaries: " + ", ".join(blind))
+        print("  The gate cannot see this kind of mismatch; a clean result would be false.")
+        return 1
+
+    transposed, mismatches, href_dist, scheme_counts = scan()
 
     if emit:
         print("BASELINE: dict[str, int] = {")
@@ -303,8 +276,10 @@ def main() -> int:
         return 0
 
     print("=== phone consistency gate ===")
-    print(f"tel: anchors scanned : {sum(href_dist.values())}")
-    print("dialed number distribution:")
+    print(f"ok  detector catches all {len(CANARIES)} known-bad canaries")
+    print(f"tel: anchors scanned : {sum(href_dist.values())}"
+          f"   (sms: {scheme_counts['sms']}, WhatsApp: {scheme_counts['whatsapp']})")
+    print("dialed number distribution (tel:):")
     for num, count in href_dist.most_common(6):
         print(f"    {pretty(num):<18} {count}")
 
@@ -360,12 +335,17 @@ def main() -> int:
     cleared = [rel for rel in BASELINE if rel not in mismatches]
 
     if new_files:
-        print(f"\nFAIL: display/dial mismatch in {len(new_files)} un-baselined file(s)")
-        for rel in new_files[:20]:
-            for displayed, dialed in mismatches[rel][:3]:
-                print(f"    shows {pretty(displayed)}  dials {pretty(dialed)}  {rel}")
-        if len(new_files) > 20:
+        shown_files = new_files if verbose else new_files[:20]
+        print(f"\nFAIL: display/dial mismatch in {len(new_files)} un-baselined file(s), "
+              f"{sum(len(mismatches[r]) for r in new_files)} finding(s)")
+        for rel in shown_files:
+            for scheme, surface, displayed, dialed in mismatches[rel][: None if verbose else 3]:
+                print(f"    {scheme} {surface} shows {pretty(displayed)}  "
+                      f"dials {pretty(dialed)}  {rel}")
+        if len(new_files) > len(shown_files):
             print(f"    ... and {len(new_files) - 20} more (--list for all)")
+        print("    Make the label state the number the link dials. Do not change the")
+        print("    dialled number to fix a label -- which line a page uses is a separate decision.")
         failures.append(f"{len(new_files)} file(s) with new mismatches")
 
     if worsened:
@@ -378,7 +358,7 @@ def main() -> int:
         direction: Counter = Counter()
         for rel in mismatches:
             if rel in BASELINE:
-                for displayed, dialed in mismatches[rel]:
+                for _scheme, _surface, displayed, dialed in mismatches[rel]:
                     direction[(displayed, dialed)] += 1
         print(f"\nOUTSTANDING (baselined — AWAITING BROKER DECISION ON PUBLIC LINE):")
         print(f"    {outstanding} mismatch(es) across "
