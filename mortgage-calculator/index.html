@@ -1478,12 +1478,20 @@ var greForm = (function(){
       if (done) return; done = true; clearTimeout(timer);
       form.removeAttribute('data-sending');
       if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = orig; }
-      form.appendChild(outcome(contacts, false));
+      var box = outcome(contacts, false);
+      form.appendChild(box);
+      if (btn) btn.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center' });
     }
     function accepted(){
       if (done) return; done = true; clearTimeout(timer);
       while (form.firstChild) form.removeChild(form.firstChild);
-      form.appendChild(outcome(contacts, true));
+      var box = outcome(contacts, true);
+      form.appendChild(box);
+      box.setAttribute('tabindex', '-1');
+      box.style.outline = 'none';
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center' });
       if (onAccepted) onAccepted();
     }
     var opts = { method: 'POST', body: body, headers: { 'Accept': 'application/json' } };

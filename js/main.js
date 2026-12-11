@@ -157,12 +157,24 @@ var greForm = (function(){
       if (done) return; done = true; clearTimeout(timer);
       form.removeAttribute('data-sending');
       if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = orig; }
-      form.appendChild(outcome(contacts, false));
+      var box = outcome(contacts, false);
+      form.appendChild(box);
+      /* Disabling the button dropped keyboard focus, so put it back. The message
+         goes below the button, which may be at the bottom of the screen. */
+      if (btn) btn.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center' });
     }
     function accepted(){
       if (done) return; done = true; clearTimeout(timer);
       while (form.firstChild) form.removeChild(form.firstChild);
-      form.appendChild(outcome(contacts, true));
+      /* The message is much shorter than the form it replaces, so on a phone it
+         can end up above the visible screen. Focus it and bring it into view. */
+      var box = outcome(contacts, true);
+      form.appendChild(box);
+      box.setAttribute('tabindex', '-1');
+      box.style.outline = 'none';
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center' });
       if (onAccepted) onAccepted();
     }
     var opts = { method: 'POST', body: body, headers: { 'Accept': 'application/json' } };
@@ -221,9 +233,12 @@ greForm.check = function(form){
 /* ---- HOME VALUATION FORM ---- */
 (function(){
   const form = document.getElementById('valuation-form');
-  if(!form) return;
+  if(!form || form.tagName !== 'FORM') return;
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    /* The browser shows its own message, in the visitor's language, for an
+       empty required field; nothing is sent until the fields are filled in. */
+    if (form.reportValidity && !form.reportValidity()) return;
     var formData = new FormData(form);
     formData.append('_subject', 'Free Home Valuation Request \u2014 Gadura RE');
     formData.append('_template', 'table');
@@ -245,6 +260,8 @@ greForm.check = function(form){
      sent=true is tested; nothing from the address is read into the page. */
   if (/(?:^|[?&])sent=true(?:&|$)/.test(location.search)) {
     var note = greForm.notice(form);
+    /* Anyone can open this address, so the first line says "if". */
+    note.firstChild.textContent = 'If you just sent us a message, it was submitted to our form service.';
     var host = document.querySelector('#main .page-hero .container');
     note.style.maxWidth = '560px';
     /* The header's ".page-hero p" colour rules (near-white text) would beat
@@ -253,6 +270,7 @@ greForm.check = function(form){
        links already inherit from their line. */
     Array.prototype.forEach.call(note.getElementsByTagName('p'), function(p){ p.style.color = 'inherit'; });
     if (host) host.appendChild(note); else form.parentNode.insertBefore(note, form);
+    note.scrollIntoView({ block: 'center' });
   }
   form.addEventListener('submit', function(e){
     e.preventDefault();

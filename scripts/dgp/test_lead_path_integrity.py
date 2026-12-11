@@ -104,8 +104,8 @@ MEASURED_SOURCES: dict[str, dict[str, str]] = {
     #                               "period": "YYYY-MM-DD..YYYY-MM-DD"},
 }
 
-# L1. Baseline: lead fields outside a working form, per file. Seller pages,
-# pending owner decision. Recorded 2026-11-17.
+# L1. Baseline: lead fields outside a working form, per file. Known items,
+# tracked separately. Recorded 2026-11-17.
 L1_BASELINE: dict[str, int] = {
     "sell/index.html": 3,
     "seller-leads/expired-listings-queens.html": 3,
@@ -123,7 +123,7 @@ L1_EXEMPT: dict[str, str] = {
 }
 
 # L3. Baseline: wording with no measured source, per file, outside this
-# change set. Each group is pending owner decision.
+# change set. Known items, tracked separately.
 L3_BASELINE: dict[str, int] = {
     # Policy page wording.
     "accessibility.html": 1,
@@ -170,14 +170,14 @@ L3_BASELINE: dict[str, int] = {
 
 
 # L6. Baseline: calculator links to redirect pages outside this change set
-# (home-equity calculator page; pending follow-up).
+# (home-equity calculator page). Known items, tracked separately.
 L6_BASELINE: dict[str, int] = {
     "home-value/free-cma-queens.html -> home-value/home-equity-calculator.html": 1,
     "services/index.html -> home-value/home-equity-calculator.html": 1,
 }
 
-# sms: anchors that show one business line and text the other; pending the
-# same decision as the tel: baseline. First measured 2026-11-17.
+# sms: anchors that show one business line and text the other. Known items,
+# tracked separately. First measured 2026-11-17.
 SMS_BASELINE: dict[str, int] = {
     "market-reports/queens/ozone-park-11416/2024/index.html": 1,
     "market-reports/queens/ozone-park-11416/2026-04/index.html": 1,
@@ -680,19 +680,19 @@ def run(site: Site, verbose: bool = False, emit: bool = False) -> int:
           f"lead fields: {sum(len(site.scan(r).fields) for r in site.html)}")
     failures: list[str] = []
     section("L1 lead field outside a working form", l1, L1_BASELINE, failures, verbose,
-            "seller pages, pending owner decision")
+            "known items, see L1_BASELINE")
     section("L2 success copy without a submission path", l2, None, failures, verbose)
     section("L3 response/immediacy promise without a measured source", l3, L3_BASELINE, failures, verbose,
-            "pending owner decision; see L3_BASELINE")
+            "known items, see L3_BASELINE")
     tel_fmt = {r: [f"shows {phone_gate.pretty(a)} dials {phone_gate.pretty(b)}" for a, b in v] for r, v in tel.items()}
     sms_fmt = {r: [f"shows {phone_gate.pretty(a)} texts {phone_gate.pretty(b)}" for a, b in v] for r, v in sms.items()}
     section("L4 tel: display/dial mismatch", tel_fmt, phone_gate.BASELINE, failures, verbose,
-            "same baseline as test_phone_consistency.py, pending owner decision")
+            "same baseline as test_phone_consistency.py")
     section("L4 sms: display/text mismatch", sms_fmt, SMS_BASELINE, failures, verbose,
-            "pending owner decision, as tel:")
+            "known items, see SMS_BASELINE")
     section("L5 link to a dead IDX account URL", l5, None, failures, verbose)
     section("L6 calculator link to a redirect stub", l6, L6_BASELINE, failures, verbose,
-            "home-equity calculator redirect page, pending follow-up")
+            "known items, see L6_BASELINE")
     section("G  generator carries a promise or dead path", {"scripts/": gen} if gen else {}, None, failures, verbose)
     if failures:
         print("\nFAILED: " + "; ".join(failures))
