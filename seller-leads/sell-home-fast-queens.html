@@ -248,32 +248,37 @@
         <div class="container">
             <h2>Tell Me About Your Queens Home</h2>
             <p>I'll follow up with a fast-sale strategy tailored to your property and timeline.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Selling Soon, Queens">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="sq-first-name">First Name *</label><input type="text" placeholder="First Name" id="sq-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="sq-last-name">Last Name</label><input type="text" placeholder="Last Name" id="sq-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="sq-phone">Phone *</label><input type="tel" placeholder="(917) 000-0000" id="sq-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="sq-email">Email</label><input type="email" placeholder="your@email.com" id="sq-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address</label>
-                <input type="text" placeholder="Address, Queens NY">
-                <label>What's your timeline to sell?</label>
-                <select>
+                <label for="sq-address">Property Address</label>
+                <input type="text" placeholder="Address, Queens NY" id="sq-address" name="address" autocomplete="address-line1">
+                <label for="sq-timeline">What's your timeline to sell?</label>
+                <select id="sq-timeline" name="timeline">
                     <option value="">Select...</option>
                     <option>Immediately — within 30 days</option>
                     <option>Within 60 days</option>
                     <option>Within 90 days</option>
                     <option>Flexible but want to move fast</option>
                 </select>
-                <label>What price are you hoping for?</label>
-                <input type="text" placeholder="e.g., $650,000 or 'not sure — need valuation'">
-                <label>Any additional details about your situation?</label>
-                <textarea rows="3" placeholder="Tell me anything helpful — why you're selling, condition of the property, etc."></textarea>
-                <button class="form-submit">Get My Fast Sale Consultation</button>
+                <label for="sq-price-hoped-for">What price are you hoping for?</label>
+                <input type="text" placeholder="e.g., $650,000 or 'not sure — need valuation'" id="sq-price-hoped-for" name="price_hoped_for">
+                <label for="sq-message">Any additional details about your situation?</label>
+                <textarea id="sq-message" name="message" rows="3" placeholder="Tell me anything helpful — why you're selling, condition of the property, etc."></textarea>
+                <button type="submit" class="form-submit">Get My Fast Sale Consultation</button>
                 <p class="form-note">100% free and confidential.</p>
-            </div>
+            </form>
         </div>
     </section>
 

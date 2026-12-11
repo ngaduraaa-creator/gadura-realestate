@@ -270,7 +270,7 @@ greForm.check = function(form){
 /* ---- CONTACT FORM ---- */
 (function(){
   const form = document.getElementById('contact-form');
-  if(!form) return;
+  if(!form || form.tagName !== 'FORM') return; // some pages use this id on the section around the form
   /* A submit the handler below did not catch (for example, one sent before
      this script ran) posts natively, and the form service returns the
      visitor here as contact.html?sent=true, the form's _next. Show the same

@@ -246,19 +246,24 @@
         <div class="container">
             <h2>Tell Me About Your Brooklyn Home</h2>
             <p>I'll follow up with a fast-sale plan tailored to your property, neighborhood, and timeline.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Selling Soon, Brooklyn">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="sb-first-name">First Name *</label><input type="text" placeholder="First Name" id="sb-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="sb-last-name">Last Name</label><input type="text" placeholder="Last Name" id="sb-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="sb-phone">Phone *</label><input type="tel" placeholder="(917) 000-0000" id="sb-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="sb-email">Email</label><input type="email" placeholder="your@email.com" id="sb-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address (Brooklyn)</label>
-                <input type="text" placeholder="Address, Brooklyn NY">
-                <label>Property Type</label>
-                <select>
+                <label for="sb-address">Property Address (Brooklyn)</label>
+                <input type="text" placeholder="Address, Brooklyn NY" id="sb-address" name="address" autocomplete="address-line1">
+                <label for="sb-property-type">Property Type</label>
+                <select id="sb-property-type" name="property_type">
                     <option value="">Select...</option>
                     <option>Single-Family Home</option>
                     <option>Multi-Family (2-4 units)</option>
@@ -266,19 +271,19 @@
                     <option>Co-op</option>
                     <option>Townhouse / Brownstone</option>
                 </select>
-                <label>Timeline to sell?</label>
-                <select>
+                <label for="sb-timeline">Timeline to sell?</label>
+                <select id="sb-timeline" name="timeline">
                     <option value="">Select...</option>
                     <option>Within 30 days</option>
                     <option>Within 60 days</option>
                     <option>Within 90 days</option>
                     <option>Flexible — just want to move quickly</option>
                 </select>
-                <label>Anything else? (optional)</label>
-                <textarea rows="3" placeholder="Tell me about your situation, condition of home, or any questions..."></textarea>
-                <button class="form-submit">Get My Brooklyn Fast Sale Plan</button>
+                <label for="sb-message">Anything else? (optional)</label>
+                <textarea id="sb-message" name="message" rows="3" placeholder="Tell me about your situation, condition of home, or any questions..."></textarea>
+                <button type="submit" class="form-submit">Get My Brooklyn Fast Sale Plan</button>
                 <p class="form-note">Free, confidential, and no obligation.</p>
-            </div>
+            </form>
         </div>
     </section>
 

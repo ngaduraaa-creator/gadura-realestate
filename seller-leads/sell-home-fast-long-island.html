@@ -260,36 +260,41 @@
         <div class="container">
             <h2>Tell Me About Your Long Island Home</h2>
             <p>I'll follow up with a personalized fast-sale strategy for your specific property and community.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Selling Soon, Long Island">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="li-first-name">First Name *</label><input type="text" placeholder="First Name" id="li-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="li-last-name">Last Name</label><input type="text" placeholder="Last Name" id="li-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="li-phone">Phone *</label><input type="tel" placeholder="(917) 000-0000" id="li-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="li-email">Email</label><input type="email" placeholder="your@email.com" id="li-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address</label>
-                <input type="text" placeholder="Address, Long Island NY">
-                <label>County</label>
-                <select>
+                <label for="li-address">Property Address</label>
+                <input type="text" placeholder="Address, Long Island NY" id="li-address" name="address" autocomplete="address-line1">
+                <label for="li-county">County</label>
+                <select id="li-county" name="county">
                     <option value="">Select...</option>
                     <option>Nassau County</option>
                     <option>Suffolk County</option>
                 </select>
-                <label>Timeline to sell?</label>
-                <select>
+                <label for="li-timeline">Timeline to sell?</label>
+                <select id="li-timeline" name="timeline">
                     <option value="">Select...</option>
                     <option>Within 30 days</option>
                     <option>Within 60 days</option>
                     <option>Within 90 days</option>
                     <option>Flexible — want to move efficiently</option>
                 </select>
-                <label>Anything else? (optional)</label>
-                <textarea rows="3" placeholder="Property type, condition, reason for selling, or any other details..."></textarea>
-                <button class="form-submit">Get My Long Island Fast Sale Plan</button>
+                <label for="li-message">Anything else? (optional)</label>
+                <textarea id="li-message" name="message" rows="3" placeholder="Property type, condition, reason for selling, or any other details..."></textarea>
+                <button type="submit" class="form-submit">Get My Long Island Fast Sale Plan</button>
                 <p class="form-note">Free, private, and no obligation.</p>
-            </div>
+            </form>
         </div>
     </section>
 

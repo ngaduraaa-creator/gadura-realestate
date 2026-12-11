@@ -104,18 +104,9 @@ MEASURED_SOURCES: dict[str, dict[str, str]] = {
     #                               "period": "YYYY-MM-DD..YYYY-MM-DD"},
 }
 
-# L1. Baseline: lead fields outside a working form, per file. Known items,
-# tracked separately. Recorded 2026-11-17.
-L1_BASELINE: dict[str, int] = {
-    "sell/index.html": 3,
-    "seller-leads/expired-listings-queens.html": 3,
-    "seller-leads/fsbo-queens.html": 2,
-    "seller-leads/index.html": 3,
-    "seller-leads/sell-home-fast-brooklyn.html": 3,
-    "seller-leads/sell-home-fast-long-island.html": 3,
-    "seller-leads/sell-home-fast-queens.html": 3,
-    "seller-leads/why-isnt-my-home-selling.html": 3,
-}
+# L1. Baseline: lead fields outside a working form, per file. Keep it empty:
+# a visitor who fills in such a field is never heard from.
+L1_BASELINE: dict[str, int] = {}
 # Operator tools that are noindex and not a visitor lead path. The exemption
 # lapses automatically if the page loses its noindex.
 L1_EXEMPT: dict[str, str] = {
