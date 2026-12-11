@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NYC Closing Costs Calculator 2026 — Buyer + Seller Breakdown</title>
-<meta name="description" content="Full buyer + seller closing costs for NYC purchases.">
+<meta name="description" content="See what the buyer and the seller pay at closing in New York City, Nassau and Suffolk: recording tax, mansion tax, transfer taxes and the usual fees. Free.">
 <link rel="canonical" href="https://gadurarealestate.com/calculators/closing-costs.html">
 <meta property="og:title" content="NYC Closing Costs Calculator 2026">
-<meta property="og:description" content="Full buyer + seller closing costs for NYC purchases.">
+<meta property="og:description" content="What the buyer and the seller pay at closing in New York City, Nassau and Suffolk.">
 <meta property="og:url" content="https://gadurarealestate.com/calculators/closing-costs.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NYC Closing Costs Calculator">
-<meta name="twitter:description" content="Free NYC closing-costs breakdown for buyers + sellers.">
+<meta name="twitter:description" content="What the buyer and the seller pay at closing in New York City, Nassau and Suffolk.">
 <meta name="twitter:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="/images/logo-icon.png">
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.7;background:#fff}
   a{color:var(--navy)} a:hover{color:var(--green)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0}
@@ -34,18 +34,19 @@
   .hero h1{font-family:Montserrat;font-size:30px;margin-bottom:10px}
   .calc-card{background:var(--light);padding:28px;border-radius:10px;margin:32px 0;border-left:4px solid var(--green)}
   label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}
-  input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:16px;margin-bottom:14px;font-family:inherit}
-  button{background:var(--green);color:#fff;padding:12px 24px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
-  button:hover{background:#008a44}
+  .calc-card input,.calc-card select{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:16px;margin-bottom:14px;font-family:inherit}
+  .calc-card button{background:var(--green);color:#fff;padding:12px 24px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+  .calc-card button:hover{background:#00602f}
   .results{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
   @media(max-width:640px){.results{grid-template-columns:1fr}}
   .result-card{background:#fff;border:2px solid var(--green);padding:20px;border-radius:8px;display:none}
   .result-card.show{display:block}
   .result-card h3{font-family:Montserrat;color:var(--navy);font-size:18px;margin-bottom:10px}
   .total{font-family:Montserrat;color:var(--navy);font-size:24px;font-weight:700;margin:8px 0}
-  .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px}
   .row span:first-child{color:#555}
   .row span:last-child{color:var(--navy);font-weight:600}
+  article p{margin-bottom:14px}
   article h2{font-family:Montserrat;color:var(--navy);font-size:22px;margin:32px 0 12px}
   table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
   th,td{padding:8px;text-align:left;border-bottom:1px solid var(--border)}
@@ -53,9 +54,10 @@
   .cta{background:linear-gradient(135deg,#fff,var(--light));border:2px solid var(--green);padding:24px;border-radius:10px;margin:32px 0;text-align:center}
   .btn{display:inline-block;background:var(--green);color:#fff;padding:12px 24px;border-radius:6px;font-weight:600;text-decoration:none}
   footer{background:var(--dark);color:rgba(255,255,255,.85);padding:32px 0;font-size:13px;text-align:center;margin-top:48px}
+  footer a{color:rgba(255,255,255,.85)}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Closing Costs Calculator","description":"Calculates buyer + seller closing costs for NYC residential purchases.","url":"https://gadurarealestate.com/calculators/closing-costs.html","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Closing Costs Calculator","description":"Estimates what the buyer and the seller pay at closing in New York City, Nassau and Suffolk.","url":"https://gadurarealestate.com/calculators/closing-costs.html","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0"}}
 </script>
 <script type="application/ld+json" id="ai-breadcrumb-schema">
 {
@@ -105,18 +107,25 @@
 <body>
 <header><div class="container header-inner"><a href="/" class="logo">Gadura Real Estate</a><nav><a href="/calculators/">All Calculators</a><a href="tel:+17188500010">📞 (718) 850-0010</a></nav></div></header>
 <nav data-gre-breadcrumb aria-label="Breadcrumb" style="max-width:1200px;margin:0 auto;padding:10px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:.82rem;line-height:1.6;color:#5b6675;word-break:break-word;"><a href="/" style="color:#1b2a6b;text-decoration:none;">Home</a><span aria-hidden="true" style="margin:0 7px;color:#9aa4b2;">&rsaquo;</span><a href="/calculators" style="color:#1b2a6b;text-decoration:none;">Calculators</a><span aria-hidden="true" style="margin:0 7px;color:#9aa4b2;">&rsaquo;</span><span style="color:#5b6675;">Closing Costs</span></nav>
-<section class="hero"><div class="container"><h1>NYC Closing Costs Calculator</h1><p style="opacity:.95">Buyer + Seller breakdown. Mortgage recording tax, RPTT, mansion tax, attorney fees.</p></div></section>
+<section class="hero"><div class="container"><h1>NYC Closing Costs Calculator</h1><p style="opacity:.95">See what the buyer and the seller pay at closing in New York City, Nassau or Suffolk: mortgage recording tax, mansion tax, transfer taxes and the usual fees.</p></div></section>
 <div class="container">
 <div class="calc-card">
-  <label>Purchase Price ($)</label>
-  <input type="number" id="price" placeholder="e.g. 800000" step="10000">
-  <label>Property Type</label>
-  <select id="type"><option value="condo">Condo</option><option value="coop">Co-op</option><option value="house">Single-family / Multi-family</option></select>
-  <label>Mortgage Amount ($, 0 if cash)</label>
-  <input type="number" id="loan" placeholder="e.g. 600000" step="10000">
-  <label>Location</label>
-  <select id="loc"><option value="nyc">NYC (5 boroughs)</option><option value="li">Long Island</option></select>
-  <button onclick="calc()">Calculate Closing Costs</button>
+  <label for="price">Purchase price</label>
+  <input type="text" inputmode="numeric" id="price" placeholder="$800,000" autocomplete="off">
+  <label for="type">Type of home</label>
+  <select id="type"><option value="condo">Condo</option><option value="coop">Co-op</option><option value="house">House for one to three families</option></select>
+  <label for="loan">Loan amount (leave empty if you pay cash)</label>
+  <input type="text" inputmode="numeric" id="loan" placeholder="$600,000" autocomplete="off">
+  <label for="loc">Where is the home?</label>
+  <select id="loc"><option value="nyc">New York City (five boroughs)</option><option value="li">Nassau or Suffolk County</option></select>
+  <label for="commission">Commission in the seller's agreement, in percent (negotiable; 5 is only an example)</label>
+  <input type="text" inputmode="decimal" id="commission" value="5" autocomplete="off">
+  <div id="flip-box" hidden>
+    <label for="flip">Co-op flip tax, in percent (ask the building)</label>
+    <input type="text" inputmode="decimal" id="flip" placeholder="0" autocomplete="off">
+  </div>
+  <button type="button" onclick="calc()">Calculate Closing Costs</button>
+  <p id="said" role="status" style="margin-top:12px;font-weight:600;color:var(--navy)"></p>
   <div class="results">
     <div class="result-card" id="buyer-card">
       <h3>Buyer-Side Costs</h3>
@@ -132,37 +141,49 @@
 </div>
 
 <article>
-<h2>NYC Closing Cost Components</h2>
-<p>NYC closing costs are higher than most US markets — typically 4–6% buyer-side and 8–10% seller-side. Here's what goes into each.</p>
+<p>The taxes follow the official rates. Every other amount on this page is our own planning estimate, not a quote. The totals leave out the down payment, the property tax and insurance your lender collects in advance, and fees that a co-op or condo building charges.</p>
 
-<h2>Buyer Closing Costs (NYC)</h2>
+<h2>What the Buyer Pays</h2>
 <table>
-  <tr><th>Item</th><th>Typical Range</th></tr>
-  <tr><td>Mortgage Recording Tax (NY)</td><td>1.8% under $500K loan / 1.925% on $500K+</td></tr>
-  <tr><td>Mansion Tax</td><td>1–3.9% on $1M+ purchases (tiered)</td></tr>
-  <tr><td>Title Insurance (lender + owner)</td><td>~0.5–0.8% of purchase price</td></tr>
-  <tr><td>Buyer's Attorney</td><td>$1,500–$3,500</td></tr>
-  <tr><td>Lender Fees (origination, points, application)</td><td>0.5–1.5% of loan</td></tr>
+  <tr><th>Item</th><th>What to expect</th></tr>
+  <tr><td>Mortgage recording tax, New York City</td><td>1.8% of a loan under $500,000, or 1.925% of a loan of $500,000 or more</td></tr>
+  <tr><td>Mortgage recording tax, Nassau and Suffolk</td><td>0.8% of the loan</td></tr>
+  <tr><td>Mortgage recording tax, co-op</td><td>None. A co-op loan is not a mortgage on real property.</td></tr>
+  <tr><td>Mansion tax, from a price of $1 million</td><td>New York City: 1% to 3.9% of the price. Nassau and Suffolk: 1%. <a href="/calculators/mansion-tax.html">See the steps</a></td></tr>
+  <tr><td>Title insurance (house or condo)</td><td>Estimate: 0.5% of the price with a loan, 0.4% without</td></tr>
+  <tr><td>Buyer's attorney</td><td>$1,500–$3,500</td></tr>
+  <tr><td>Lender fees</td><td>0.5–1.5% of the loan</td></tr>
   <tr><td>Inspection</td><td>$500–$1,000</td></tr>
   <tr><td>Appraisal</td><td>$400–$800</td></tr>
-  <tr><td>Recording Fees</td><td>$300–$500</td></tr>
-  <tr><td>Property Tax / Insurance Escrow</td><td>2–6 months prepaid</td></tr>
+  <tr><td>Recording fees</td><td>About $350 to $600 in New York City, and $800 to $1,500 in Nassau or Suffolk, where the counties charge more</td></tr>
+  <tr><td>Property tax and insurance paid in advance</td><td>Your lender sets the amount</td></tr>
 </table>
+<p>The recording tax above is your share. On a home with six units or fewer, the lender pays another 0.25% of the loan. One- and two-family homes pay $30 less.</p>
 
-<h2>Seller Closing Costs (NYC)</h2>
+<h2>What the Seller Pays</h2>
 <table>
-  <tr><th>Item</th><th>Typical Range</th></tr>
-  <tr><td>NYC Real Property Transfer Tax (RPTT)</td><td>1% at $500K or less / 1.425% of the full price above $500K</td></tr>
-  <tr><td>NY State Transfer Tax</td><td>0.4% of sale price</td></tr>
-  <tr><td>Real Estate Commission</td><td>Negotiable; commonly 4–6% (split buyer + seller side)</td></tr>
-  <tr><td>Seller's Attorney</td><td>$1,500–$3,500</td></tr>
-  <tr><td>NYC Equalization Fee (some condos)</td><td>~$200</td></tr>
-  <tr><td>Co-op Flip Tax (if applicable)</td><td>1–3% of sale (varies by building)</td></tr>
-  <tr><td>Pickup / Payoff Fee</td><td>$200–$300</td></tr>
+  <tr><th>Item</th><th>What to expect</th></tr>
+  <tr><td>New York City transfer tax (RPTT)</td><td>1% of the whole price if it is $500,000 or less. 1.425% of the whole price if it is more than $500,000. Not charged in Nassau or Suffolk.</td></tr>
+  <tr><td>New York State transfer tax</td><td>0.4% of the price, or 0.65% for a New York City home at $3 million or more</td></tr>
+  <tr><td>Commission</td><td>Negotiable. You agree on it in writing when you list.</td></tr>
+  <tr><td>Seller's attorney</td><td>$1,500–$3,500</td></tr>
+  <tr><td>Co-op flip tax</td><td>Set by the building, if it has one. Ask the managing agent.</td></tr>
+  <tr><td>Paying off your loan</td><td>The balance, plus small payoff and recording fees</td></tr>
 </table>
 
-<h2>Long Island vs NYC</h2>
-<p>Long Island purchases skip NYC RPTT but still owe NY State transfer tax + mortgage recording tax. Total LI closing costs typically run 1–2% lower than NYC equivalent.</p>
+<h2>Long Island and the City Compared</h2>
+<p>A seller in Nassau or Suffolk does not pay the city transfer tax. A buyer there pays a lower mortgage recording tax, and the mansion tax stays at 1% at any price of $1 million or more. The state transfer tax is 0.4% in both counties.</p>
+<p>In the Suffolk towns of East Hampton, Riverhead, Shelter Island, Southampton and Southold, the buyer also pays the Peconic Bay tax, a town tax on most purchases above an exempt amount. This calculator does not count it, so ask your attorney for the amount. <a href="https://www.southamptontownny.gov/faq.aspx?TID=28" rel="noopener">Southampton Town</a> explains how it works there.</p>
+<p>For example, on a one-family house sold for $800,000 with a $640,000 loan, the buyer's recording tax is about $12,300 in Queens and about $5,100 in Nassau. The seller's transfer taxes are $14,600 in Queens and $3,200 in Nassau.</p>
+
+<h2>Where the Tax Rates Come From</h2>
+<ul style="margin-left:22px">
+  <li>Mortgage recording tax: <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener">New York State Form MT-15</a> and <a href="https://www.nysenate.gov/legislation/laws/TAX/253" rel="noopener">Tax Law section 253</a></li>
+  <li>Co-op loans: <a href="https://www.nyc.gov/assets/finance/downloads/pdf/reports/reports_mrt/2024-mrt-report.pdf" rel="noopener">New York City Department of Finance report</a></li>
+  <li>Mansion tax and state transfer tax: <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener">New York State Tax Department</a></li>
+  <li>City transfer tax: <a href="https://www.nyc.gov/site/finance/property/property-real-property-transfer-tax-rptt.page" rel="noopener">New York City Department of Finance</a></li>
+</ul>
+<p>Checked December 11, 2026. This is general information, not tax or legal advice. Your attorney confirms the amounts for your sale.</p>
 </article>
 
 <div class="cta">
@@ -177,58 +198,50 @@
     <p>Estimates only. Actual costs vary by lender, attorney, and building. Consult attorney + CPA.</p>
   </div>
 </footer>
+<script src="/js/closing-taxes.js"></script>
 <script>
-function fmt(n){return '$'+Math.round(n).toLocaleString();}
-function row(label,val){return '<div class="row"><span>'+label+'</span><span>'+fmt(val)+'</span></div>';}
+var T=window.NYClosingTaxes;
+function el(id){return document.getElementById(id);}
+function fmt(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function sum(rows){return rows.reduce(function(total,r){return total+r[1];},0);}
+// Taxes always get a line, so "$0" is visible. Other lines appear only when they cost something.
+function list(rows){return rows.filter(function(r){return r[1]>0||/tax/i.test(r[0]);}).map(function(r){return '<div class="row"><span>'+r[0]+'</span><span>'+fmt(r[1])+'</span></div>';}).join('');}
+function showFlip(){el('flip-box').hidden=el('type').value!=='coop';}
 function calc(){
-  var p=parseFloat(document.getElementById('price').value)||0;
-  var t=document.getElementById('type').value;
-  var l=parseFloat(document.getElementById('loan').value)||0;
-  var loc=document.getElementById('loc').value;
+  var p=T.amount(el('price').value),l=T.amount(el('loan').value);
+  var type=el('type').value,loc=el('loc').value,coop=type==='coop';
+  var pct=T.amount(el('commission').value),flip=coop?T.amount(el('flip').value):0;
+  var typed=el('loan').value.trim(),unread=typed&&!l&&!/^(\$?0*|none)$/i.test(typed);
+  var problem=!p?'Please type the purchase price as a number, for example 800,000.':unread?'Please type the loan as a number, for example 600,000. Leave it empty if you pay cash.':l>p?'The loan is larger than the price. Please check both numbers.':'';
+  el('buyer-card').classList.toggle('show',!problem);
+  el('seller-card').classList.toggle('show',!problem);
+  el('said').textContent=problem;
+  if(problem)return;
 
-  // Buyer side
-  var mrtRate=l<500000?0.018:0.01925;
-  var mrt=l>0?l*mrtRate:0;
-  var mansion=p<1000000?0:p<2000000?p*0.01:p<3000000?p*0.0125:p<5000000?p*0.015:p<10000000?p*0.0225:p<15000000?p*0.0325:p*0.039;
-  var title=l>0?p*0.0065:p*0.004;
-  var atty=2500;
-  var lender=l>0?l*0.01:0;
-  var inspect=p>0?700:0;
-  var appraise=l>0?600:0;
-  var recording=400;
-  var escrow=p*0.012;
-  var buyerTot=mrt+mansion+title+atty+lender+inspect+appraise+recording+escrow;
+  var buyer=[
+    ['Mortgage recording tax (your share)',l*T.recordingRate(l,loc,type)],
+    ['Mansion tax',p*T.mansionRate(p,loc)],
+    ['Title insurance (estimate)',T.titleEstimate(p,l,type)]
+  ].concat(T.feeEstimates(l,loc,type));
+  var seller=[
+    ['State transfer tax',p*T.stateTransferRate(p,loc)],
+    ['Commission at '+pct+'% (negotiable)',p*pct/100],
+    ['Attorney (estimate)',2500]
+  ];
+  if(loc==='nyc')seller.unshift(['City transfer tax',p*T.cityTransferRate(p,loc)]);
+  if(flip)seller.push(['Co-op flip tax at '+flip+'%',p*flip/100]);
 
-  document.getElementById('buyer-total').textContent=fmt(buyerTot);
-  document.getElementById('buyer-rows').innerHTML=
-    row('Mortgage Recording Tax',mrt)+
-    row('Mansion Tax',mansion)+
-    row('Title Insurance',title)+
-    row('Attorney',atty)+
-    row('Lender Fees',lender)+
-    row('Inspection',inspect)+
-    row('Appraisal',appraise)+
-    row('Recording Fees',recording)+
-    row('Tax/Ins Escrow (~2 mo)',escrow);
-  document.getElementById('buyer-card').classList.add('show');
-
-  // Seller side
-  var rptt=loc==='nyc'?(p<=500000?p*0.01:p*0.01425):0;
-  var stateTransfer=p*0.004;
-  var commission=p*0.05;
-  var sellerAtty=2500;
-  var flipTax=t==='coop'?p*0.02:0;
-  var sellerTot=rptt+stateTransfer+commission+sellerAtty+flipTax;
-
-  document.getElementById('seller-total').textContent=fmt(sellerTot);
-  document.getElementById('seller-rows').innerHTML=
-    (loc==='nyc'?row('NYC RPTT',rptt):'')+
-    row('NY State Transfer Tax',stateTransfer)+
-    row('Commission (5% est, negotiable)',commission)+
-    row('Seller Attorney',sellerAtty)+
-    (t==='coop'?row('Co-op Flip Tax (~2%)',flipTax):'');
-  document.getElementById('seller-card').classList.add('show');
+  el('buyer-total').textContent=fmt(sum(buyer));
+  el('buyer-rows').innerHTML=list(buyer);
+  el('seller-total').textContent=fmt(sum(seller));
+  el('seller-rows').innerHTML=list(seller);
+  el('said').textContent='Estimate: the buyer pays about '+fmt(sum(buyer))+' and the seller about '+fmt(sum(seller))+'.';
 }
+el('type').addEventListener('change',showFlip);
+showFlip();
+// Once an answer is on the screen, keep it in step with the fields.
+document.querySelectorAll('.calc-card input,.calc-card select').forEach(function(box){box.addEventListener('change',function(){if(el('said').textContent)calc();});});
+document.querySelectorAll('.calc-card input').forEach(function(box){box.addEventListener('keydown',function(e){if(e.key==='Enter')calc();});});
 </script>
 <!-- Floating Mobile CTA -->
 <div class="floating-cta" role="complementary" aria-label="Contact">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NY Mansion Tax Calculator 2026 — Tiered Rates $1M+</title>
-<meta name="description" content="Free NY mansion tax calculator. Calculates the buyer-side tiered rates from 1% at $1M to 3.9% at $25M+. NYC purchase example included.">
+<meta name="description" content="Free NY mansion tax calculator. New York City rates rise from 1% at $1 million to 3.9% at $25 million. The rest of the state stays at 1%.">
 <link rel="canonical" href="https://gadurarealestate.com/calculators/mansion-tax.html">
 <meta property="og:title" content="NY Mansion Tax Calculator 2026">
-<meta property="og:description" content="Tiered rates from 1% at $1M to 3.9% at $25M+. NYC purchase example.">
+<meta property="og:description" content="The buyer's tax on homes of $1 million or more, in New York City and the rest of the state.">
 <meta property="og:url" content="https://gadurarealestate.com/calculators/mansion-tax.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NY Mansion Tax Calculator">
-<meta name="twitter:description" content="Free NY mansion tax calculator with tiered rates.">
+<meta name="twitter:description" content="The buyer's tax on homes of $1 million or more, in New York City and the rest of the state.">
 <meta name="twitter:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="/images/logo-icon.png">
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.7;background:#fff}
   a{color:var(--navy)} a:hover{color:var(--green)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0}
@@ -34,9 +34,9 @@
   .hero h1{font-family:Montserrat;font-size:30px;line-height:1.25;margin-bottom:10px}
   .calc-card{background:var(--light);padding:28px;border-radius:10px;margin:32px 0;border-left:4px solid var(--green)}
   label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}
-  input[type=number]{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:18px;margin-bottom:14px}
-  button{background:var(--green);color:#fff;padding:12px 24px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
-  button:hover{background:#008a44}
+  .calc-card input,.calc-card select{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit;margin-bottom:14px}
+  .calc-card button{background:var(--green);color:#fff;padding:12px 24px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+  .calc-card button:hover{background:#00602f}
   .result{background:#fff;border:2px solid var(--green);padding:24px;border-radius:8px;margin-top:18px;display:none}
   .result.show{display:block}
   .result .total{font-family:Montserrat;color:var(--navy);font-size:28px;font-weight:700;margin-bottom:8px}
@@ -56,7 +56,7 @@
 {
   "@context":"https://schema.org","@type":"WebApplication",
   "name":"NY Mansion Tax Calculator",
-  "description":"Calculates NY State mansion tax for residential purchases at $1M+, with tiered rates.",
+  "description":"Calculates New York's mansion tax on homes of $1 million or more, in New York City and in the rest of the state.",
   "url":"https://gadurarealestate.com/calculators/mansion-tax.html",
   "applicationCategory":"FinanceApplication","operatingSystem":"All",
   "offers":{"@type":"Offer","price":"0"},
@@ -129,41 +129,49 @@
 <section class="hero">
   <div class="container">
     <h1>NY Mansion Tax Calculator</h1>
-    <p style="opacity:.95">Tiered NY State tax on residential sales over $1M. Buyer-paid.</p>
+    <p style="opacity:.95">The buyer pays this tax on a home priced at $1 million or more. The rate goes higher in New York City.</p>
   </div>
 </section>
 <div class="container">
 <div class="calc-card">
-  <label for="price">Purchase Price ($)</label>
-  <input type="number" id="price" placeholder="e.g. 1500000" min="0" step="50000">
-  <button onclick="calc()">Calculate Mansion Tax</button>
-  <div class="result" id="result">
-    <div class="total" id="total"></div>
-    <div class="breakdown" id="breakdown"></div>
+  <label for="price">Purchase price</label>
+  <input type="text" inputmode="numeric" id="price" placeholder="$1,500,000" autocomplete="off">
+  <label for="loc">Where is the home?</label>
+  <select id="loc"><option value="nyc">New York City</option><option value="li">Outside New York City</option></select>
+  <button type="button" onclick="calc()">Calculate Mansion Tax</button>
+  <div role="status">
+    <div class="result" id="result">
+      <div class="total" id="total"></div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
   </div>
 </div>
 
 <article>
-<h2>How NY Mansion Tax Works</h2>
-<p>The New York State mansion tax applies to residential real estate purchases at $1 million or more. The buyer (not the seller) pays this tax at closing. Rates increase with price, and EACH tier applies only to the portion of the price within that tier — but for residential purchases, the entire price is taxed at the rate of its highest tier.</p>
+<h2>How the Mansion Tax Works</h2>
+<p>New York State charges the buyer 1% of the price when a home sells for $1 million or more. In New York City, a second tax is added from $2 million, so the total rises in steps to 3.9%.</p>
+<p>The rate applies to the whole price, not only to the part above the line. That makes the steps matter: a home at $999,999 owes nothing, and a home at $1,000,000 owes $10,000.</p>
+<p>The law names houses for one to three families, condo units and co-op units. For a building with more units, ask your attorney.</p>
 
-<h2>2026 Mansion Tax Tiers</h2>
+<h2>Rates by Price</h2>
 <table>
-  <tr><th>Purchase Price</th><th>Tax Rate</th><th>Tax on $1M / $5M / $10M</th></tr>
-  <tr><td>Under $1,000,000</td><td>0%</td><td>$0</td></tr>
-  <tr><td>$1,000,000 – $1,999,999</td><td>1.00%</td><td>$10,000 (on $1M)</td></tr>
-  <tr><td>$2,000,000 – $2,999,999</td><td>1.25%</td><td>—</td></tr>
-  <tr><td>$3,000,000 – $4,999,999</td><td>1.50%</td><td>—</td></tr>
-  <tr><td>$5,000,000 – $9,999,999</td><td>2.25%</td><td>$112,500 (on $5M)</td></tr>
-  <tr><td>$10,000,000 – $14,999,999</td><td>3.25%</td><td>$325,000 (on $10M)</td></tr>
-  <tr><td>$15,000,000 – $19,999,999</td><td>3.50%</td><td>—</td></tr>
-  <tr><td>$20,000,000 – $24,999,999</td><td>3.75%</td><td>—</td></tr>
-  <tr><td>$25,000,000 +</td><td>3.90%</td><td>—</td></tr>
+  <tr><th>Price of the home</th><th>New York City</th><th>Rest of the state</th><th>New York City tax at the start of the step</th></tr>
+  <tr><td>Under $1,000,000</td><td>None</td><td>None</td><td>$0</td></tr>
+  <tr><td>$1,000,000 – $1,999,999</td><td>1.00%</td><td>1%</td><td>$10,000 on $1 million</td></tr>
+  <tr><td>$2,000,000 – $2,999,999</td><td>1.25%</td><td>1%</td><td>$25,000 on $2 million</td></tr>
+  <tr><td>$3,000,000 – $4,999,999</td><td>1.50%</td><td>1%</td><td>$45,000 on $3 million</td></tr>
+  <tr><td>$5,000,000 – $9,999,999</td><td>2.25%</td><td>1%</td><td>$112,500 on $5 million</td></tr>
+  <tr><td>$10,000,000 – $14,999,999</td><td>3.25%</td><td>1%</td><td>$325,000 on $10 million</td></tr>
+  <tr><td>$15,000,000 – $19,999,999</td><td>3.50%</td><td>1%</td><td>$525,000 on $15 million</td></tr>
+  <tr><td>$20,000,000 – $24,999,999</td><td>3.75%</td><td>1%</td><td>$750,000 on $20 million</td></tr>
+  <tr><td>$25,000,000 or more</td><td>3.90%</td><td>1%</td><td>$975,000 on $25 million</td></tr>
 </table>
 
-<h2>Important Notes</h2>
-<p>This tax is in addition to the standard NY State transfer tax (0.4%) and any NYC RPTT (1–1.425%). For NYC purchases, all three apply at closing.</p>
-<p>The mansion tax cannot be financed into a mortgage — it must be paid in cash at closing. Plan for this in your cash budget if buying a $1M+ property.</p>
+<h2>Good to Know</h2>
+<p>The mansion tax is due at closing. Plan to bring it in addition to your down payment.</p>
+<p>The transfer taxes are separate. The seller pays them unless the contract says otherwise: 0.4% to the state (0.65% on a New York City home at $3 million or more) and, to the city, 1% of the whole price if it is $500,000 or less, or 1.425% of the whole price if it is more.</p>
+<p>Want every cost in one place? Use the <a href="/calculators/closing-costs.html">closing costs calculator</a>.</p>
+<p>Sources: <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener">New York State Tax Department</a>, <a href="https://www.tax.ny.gov/pdf/current_forms/property/tp584nyci.pdf" rel="noopener">Form TP-584-NYC instructions</a> and <a href="https://www.nysenate.gov/legislation/laws/TAX/1402-A" rel="noopener">Tax Law section 1402-a</a>. Checked December 11, 2026.</p>
 </article>
 
 <div class="cta">
@@ -178,29 +186,25 @@
     <p>This calculator provides estimates for informational purposes only. Consult an attorney for tax advice.</p>
   </div>
 </footer>
+<script src="/js/closing-taxes.js"></script>
 <script>
+var T=window.NYClosingTaxes;
+function el(id){return document.getElementById(id);}
+function fmt(n){return '$'+Math.round(n).toLocaleString('en-US');}
 function calc(){
-  var p=parseFloat(document.getElementById('price').value)||0;
-  var rate=0,tier='';
-  if(p<1000000){rate=0;tier='No mansion tax (under $1M threshold)';}
-  else if(p<2000000){rate=0.01;tier='Tier 1: 1.00%';}
-  else if(p<3000000){rate=0.0125;tier='Tier 2: 1.25%';}
-  else if(p<5000000){rate=0.015;tier='Tier 3: 1.50%';}
-  else if(p<10000000){rate=0.0225;tier='Tier 4: 2.25%';}
-  else if(p<15000000){rate=0.0325;tier='Tier 5: 3.25%';}
-  else if(p<20000000){rate=0.035;tier='Tier 6: 3.50%';}
-  else if(p<25000000){rate=0.0375;tier='Tier 7: 3.75%';}
-  else{rate=0.039;tier='Tier 8: 3.90%';}
-  var tax=p*rate;
-  document.getElementById('total').textContent='$'+tax.toLocaleString('en-US',{maximumFractionDigits:0})+' Mansion Tax';
-  document.getElementById('breakdown').innerHTML=
-    '<div>Purchase price: $'+p.toLocaleString()+'</div>'+
-    '<div>Tier: '+tier+'</div>'+
-    '<div>Effective rate: '+(rate*100).toFixed(2)+'%</div>'+
-    '<div>You will also owe NY State transfer tax (paid by seller; check contract): $'+(p*0.004).toLocaleString('en-US',{maximumFractionDigits:0})+'</div>'+
-    (p>=1000000?'<div style="color:#cc0000;font-weight:600;margin-top:8px">⚠ Mansion tax must be paid in CASH at closing — cannot be financed.</div>':'');
-  document.getElementById('result').classList.add('show');
+  var p=T.amount(el('price').value),loc=el('loc').value,rate=T.mansionRate(p,loc);
+  el('result').classList.add('show');
+  if(!p){el('total').textContent='Please type the purchase price as a number, for example 1,500,000.';el('breakdown').innerHTML='';return;}
+  el('total').textContent=rate?fmt(p*rate)+' mansion tax':'No mansion tax';
+  el('breakdown').innerHTML=
+    '<div>Purchase price: '+fmt(p)+'</div>'+
+    '<div>'+(rate?'Rate: '+(rate*100).toFixed(2)+'% of the whole price':'The price is under $1 million.')+'</div>'+
+    '<div>The seller usually pays the transfer taxes, about '+fmt(p*(T.stateTransferRate(p,loc)+T.cityTransferRate(p,loc)))+'.</div>'+
+    (rate?'<div style="font-weight:600;margin-top:8px">The tax is due at closing. Plan to bring it in addition to your down payment.</div>':'');
 }
+el('price').addEventListener('keydown',function(e){if(e.key==='Enter')calc();});
+// Once an answer is on the screen, keep it in step with the fields.
+['price','loc'].forEach(function(id){el(id).addEventListener('change',function(){if(el('result').classList.contains('show'))calc();});});
 </script>
 <!-- Floating Mobile CTA -->
 <div class="floating-cta" role="complementary" aria-label="Contact">

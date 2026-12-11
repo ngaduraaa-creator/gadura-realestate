@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.6;background:#fff}
   a{color:var(--navy);text-decoration:none} a:hover{color:var(--green)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:100}
@@ -30,8 +30,8 @@
   .calc{background:#fff;border-radius:10px;padding:32px;margin:36px 0;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
   .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
   label{display:block;font-size:13px;color:#555;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-  input,select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:15px;font-family:inherit}
-  input:focus,select:focus{outline:none;border-color:var(--green)}
+  input,select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:16px;font-family:inherit}
+  input:focus,select:focus{outline:3px solid var(--navy);outline-offset:2px;border-color:var(--navy)}
   .scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:32px 0}
   .scenario{background:linear-gradient(135deg,var(--navy),var(--dark-navy));color:#fff;border-radius:10px;padding:24px}
   .scenario h3{font-family:Montserrat;font-size:18px;margin-bottom:12px}
@@ -121,7 +121,7 @@
 <section class="hero">
   <div class="container">
     <h1>How Much Home Can You Afford?</h1>
-    <p>NY-specific. Outputs FHA, conventional, and SONYMA scenarios side-by-side so you see which loan type unlocks the most house.</p>
+    <p>Type your income, debts and savings. The page compares several kinds of loans side by side, with New York's closing taxes counted in. SONYMA is the State of New York Mortgage Agency. It helps some first-time buyers with the down payment.</p>
   </div>
 </section>
 
@@ -131,38 +131,45 @@
   <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:6px">Your Numbers</h2>
   <div class="calc-grid">
     <div>
-      <label>Annual Household Income ($)</label>
-      <input type="number" id="income" value="120000" step="1000">
+      <label for="income">Yearly Income Before Tax, All Buyers Together ($)</label>
+      <input type="number" id="income" value="120000" step="1000" min="0">
     </div>
     <div>
-      <label>Monthly Debt Payments ($)</label>
-      <input type="number" id="debt" value="600" step="50">
+      <label for="debt">Monthly Debt Payments, Not Your Rent ($)</label>
+      <input type="number" id="debt" value="600" step="50" min="0">
     </div>
     <div>
-      <label>Cash Available for Down + Closing ($)</label>
-      <input type="number" id="cash" value="60000" step="1000">
+      <label for="cash">Cash for Down Payment + Closing ($)</label>
+      <input type="number" id="cash" value="60000" step="1000" min="0">
     </div>
     <div>
-      <label>Estimated Interest Rate (%)</label>
-      <input type="number" id="rate" value="7.25" step="0.05">
+      <label for="rate">Interest Rate (%)</label>
+      <input type="number" id="rate" value="7.25" step="0.05" min="0">
     </div>
     <div>
-      <label>Annual Property Tax (% of price)</label>
-      <input type="number" id="taxPct" value="1.0" step="0.05">
+      <label for="taxPct">Property Tax (% of price a year)</label>
+      <input type="number" id="taxPct" value="1.0" step="0.05" min="0">
     </div>
     <div>
-      <label>Annual Insurance ($)</label>
-      <input type="number" id="ins" value="1800" step="100">
+      <label for="ins">Home Insurance ($ a year)</label>
+      <input type="number" id="ins" value="1800" step="100" min="0">
     </div>
     <div>
-      <label>First-time Buyer? (SONYMA eligible)</label>
+      <label for="loc">Where Will You Buy?</label>
+      <select id="loc">
+        <option value="nyc" selected>New York City</option>
+        <option value="li">Nassau or Suffolk</option>
+      </select>
+    </div>
+    <div>
+      <label for="ftb">First-time Buyer?</label>
       <select id="ftb">
         <option value="1" selected>Yes</option>
         <option value="0">No</option>
       </select>
     </div>
     <div>
-      <label>Veteran? (VA eligible)</label>
+      <label for="vet">Can You Use a VA Loan?</label>
       <select id="vet">
         <option value="0" selected>No</option>
         <option value="1">Yes</option>
@@ -172,10 +179,15 @@
 </div>
 
 <div id="scenariosContainer" class="scenarios"></div>
+<p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+<p style="font-size:14px;color:#555">These are planning estimates, not a loan offer. The page assumes a house or condo. Housing costs can take up to 31% of income before tax, and housing and all other debts together up to 43% (FHA, with or without SONYMA) or 45% (other loans). A lender may use other limits.</p>
+<p style="font-size:14px;color:#555">Closing costs include the mortgage recording tax, the mansion tax from $1 million, title insurance at 0.5%, lender fees at 1% of the loan, and our estimate for the attorney, inspection, appraisal and recording (about $4,400 in the city and $5,300 on Long Island). For FHA loans they also include the 1.75% upfront insurance, paid in cash. A lender can add it to the loan instead, so you need less cash and pay a little more each month. The page leaves out the property tax and insurance a lender collects in advance, and the Peconic Bay tax in five East End towns of Suffolk. Mortgage insurance is our estimate: 0.6% of the loan a year for the conventional loan and 0.5% for HomeReady. FHA and the other programs also have a top loan amount, set each year by county, which this page does not check.</p>
+<p style="font-size:14px;color:#555">The FHA + SONYMA card adds 0.40 of a point to the rate you type, because SONYMA charges more on the first mortgage when you use its down payment loan. SONYMA has income and price limits: see <a href="https://hcr.ny.gov/down-payment-assistant-loan-dpal" rel="noopener" style="text-decoration:underline">SONYMA's down payment loan</a> and the <a href="https://hcr.ny.gov/lirp-income-and-purchase-price-limits" rel="noopener" style="text-decoration:underline">limits for its Low Interest Rate program</a>. Its FHA program may use other limits, so ask the lender. Other sources: <a href="https://www.hud.gov/hud-partners/single-family-handbook-4000-1" rel="noopener" style="text-decoration:underline">HUD Handbook 4000.1</a> for FHA, <a href="https://singlefamily.fanniemae.com/media/document/pdf/homeready-fact-sheet" rel="noopener" style="text-decoration:underline">Fannie Mae</a> for HomeReady, <a href="https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/" rel="noopener" style="text-decoration:underline">VA</a> for VA loans, and <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="text-decoration:underline">Form MT-15</a> and the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="text-decoration:underline">New York State Tax Department</a> for the taxes. Checked December 11, 2026.</p>
 
 <div class="cta">
   <h3 style="font-family:Montserrat;color:var(--navy);margin-bottom:8px">Want a real pre-approval letter?</h3>
-  <p style="margin-bottom:14px;color:#555">We refer you to FHA-experienced lenders who actually compete on rate. Free.</p>
+  <p style="margin-bottom:14px;color:#555">A lender writes it. We can introduce you to lenders who make FHA loans, and we suggest you compare more than one.</p>
   <a class="btn" href="tel:+17188500010">📞 (718) 850-0010</a>
 </div>
 
@@ -187,108 +199,99 @@
   </div>
 </footer>
 
+<script src="/js/closing-taxes.js"></script>
 <script>
-function fmt(n){ if(isNaN(n)||!isFinite(n)) n=0; return '$' + Math.round(n).toLocaleString('en-US'); }
+const T = window.NYClosingTaxes;
+const el = (id) => document.getElementById(id);
+const num = (id) => T.amount(el(id).value);
+function fmt(n){ return '$' + Math.round(isFinite(n) ? n : 0).toLocaleString('en-US'); }
 
-function calcMaxPriceForScenario(income, debt, cash, rate, taxPct, ins, scenario){
-  // 28/36 + DTI rules
-  const maxFrontEnd = (income / 12) * 0.31; // FHA allows higher; use 31% as conservative default
-  const maxBackEnd = (income / 12) * scenario.dti - debt;
-  const maxHousing = Math.min(maxFrontEnd, maxBackEnd);
-
-  // We need to find the home price P where monthly payment <= maxHousing.
-  // Closed-form is messy due to MI; iterate.
-  const r = rate / 12 / 100;
-  let lo = 50000, hi = 5000000;
-  for (let i = 0; i < 50; i++) {
-    const mid = (lo + hi) / 2;
-    const downPct = scenario.downPct;
-    const down = mid * downPct;
-    const loan = mid - down;
-    const n = 360;
-    const pi = r > 0 ? (loan * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) : loan / n;
-    const mi = scenario.miRate * loan / 12;
-    const tax = mid * taxPct / 100 / 12;
-    const insMo = ins / 12;
-    const housing = pi + mi + tax + insMo;
-    if (housing > maxHousing) hi = mid;
-    else lo = mid;
+// Highest price, up to $10 million, for which test(price) is still true.
+function highest(test){
+  let low = 0, high = 10000000;
+  for (let i = 0; i < 60; i++) {
+    const mid = (low + high) / 2;
+    if (test(mid)) low = mid; else high = mid;
   }
-  const maxPrice = lo;
+  return Math.floor(low); // whole dollars, rounded down, so $999,999.99 never shows as $1,000,000
+}
 
-  // Also check cash constraint
-  let down = maxPrice * scenario.downPct;
-  const loan = maxPrice - down;
-  const mrtRate = loan > 500000 ? 0.01925 : 0.018;
-  const mrt = loan * mrtRate;
-  const upfrontMip = scenario.fhaUpfront ? loan * 0.0175 : 0;
-  const closingCash = down + mrt + upfrontMip + (maxPrice * 0.005) + 6000; // title + atty + lender
-  // SONYMA grant
-  const sonyma = scenario.sonyma && maxPrice <= 827000 ? 15000 : 0;
-  const cashNeeded = closingCash - sonyma;
+function plan(you, kind){
+  const loanOf = (price) => price * (1 - kind.downPct);
+  const monthly = (price) => {
+    // SONYMA charges 0.40 of a point more on the first mortgage when you use its down payment loan.
+    const loan = loanOf(price), r = (you.rate + (kind.sonyma ? 0.4 : 0)) / 100 / 12;
+    const payment = r > 0 ? loan * r / (1 - Math.pow(1 + r, -360)) : loan / 360;
+    const insurance = kind.fha ? T.fhaAnnualRate(loan, 1 - kind.downPct, 30) : kind.miRate;
+    return payment + loan * insurance / 12 + (price * you.taxPct / 100 + you.ins) / 12;
+  };
+  // SONYMA lends 3% of the price (at least $3,000, at most $15,000) toward the cash you need.
+  const help = (price) => kind.sonyma ? Math.min(15000, Math.max(3000, price * 0.03)) : 0;
+  const cashNeeded = (price) => {
+    const loan = loanOf(price);
+    return price * kind.downPct + loan * T.recordingRate(loan, you.place, 'house') + price * T.mansionRate(price, you.place)
+      + (kind.fha ? loan * T.FHA_UPFRONT_RATE : 0) + T.titleEstimate(price, loan, 'house') + T.feeTotal(loan, you.place, 'house') - help(price);
+  };
 
-  // Constrain by available cash
-  let constrained = maxPrice;
-  if (cashNeeded > cash) {
-    // Reduce price proportionally
-    constrained = maxPrice * (cash / cashNeeded);
-  }
-
+  const limit = Math.min(you.income / 12 * 0.31, you.income / 12 * kind.dti - you.debt);
+  const byIncome = highest((price) => monthly(price) <= limit);
+  const byCash = highest((price) => cashNeeded(price) <= you.cash);
+  const price = Math.min(byIncome, byCash);
   return {
-    price: constrained,
-    down: constrained * scenario.downPct,
-    monthly: maxHousing,
-    sonyma: sonyma,
-    label: scenario.label,
-    downPct: scenario.downPct,
-    note: scenario.note
+    price: price, down: price * kind.downPct, monthly: price ? monthly(price) : 0,
+    cash: price ? cashNeeded(price) : 0, help: price ? help(price) : 0,
+    reason: !price ? '' : byCash < byIncome ? 'Your cash sets this limit' : 'Your income and debts set this limit'
   };
 }
 
 function render(){
-  const income = +document.getElementById('income').value || 0;
-  const debt = +document.getElementById('debt').value || 0;
-  const cash = +document.getElementById('cash').value || 0;
-  const rate = +document.getElementById('rate').value || 7;
-  const taxPct = +document.getElementById('taxPct').value || 1;
-  const ins = +document.getElementById('ins').value || 1800;
-  const ftb = document.getElementById('ftb').value === '1';
-  const vet = document.getElementById('vet').value === '1';
-
-  const scenarios = [
-    {label: 'FHA', downPct: 0.035, dti: 0.43, miRate: 0.0055, fhaUpfront: true, sonyma: false, note: '3.5% down · 580+ credit · MIP for life'},
-    {label: 'Conventional', downPct: 0.05, dti: 0.45, miRate: 0.006, fhaUpfront: false, sonyma: false, note: '5% down · PMI drops at 78% LTV'},
+  const you = {
+    income: num('income'), debt: num('debt'), cash: num('cash'), rate: num('rate'),
+    taxPct: num('taxPct'), ins: num('ins'), place: el('loc').value
+  };
+  const missing = !you.income ? 'your income' : !you.cash ? 'the cash you have' : el('rate').value === '' ? 'an interest rate' : '';
+  if (missing) { el('scenariosContainer').innerHTML = '<p style="font-weight:600">Type ' + missing + ' to see the answer.</p>'; return; }
+  const kinds = [
+    {label: 'FHA', downPct: 0.035, dti: 0.43, fha: true, note: '3.5% down · credit score 580 or more'},
+    {label: 'Conventional', downPct: 0.05, dti: 0.45, miRate: 0.006, note: '5% down · mortgage insurance'}
   ];
-  if (ftb) {
-    scenarios.push({label: 'FHA + SONYMA', downPct: 0.035, dti: 0.45, miRate: 0.0055, fhaUpfront: true, sonyma: true, note: '$15K DPA grant · first-time buyers · price ≤ $827K'});
-    scenarios.push({label: 'HomeReady', downPct: 0.03, dti: 0.45, miRate: 0.005, fhaUpfront: false, sonyma: false, note: '3% down · low MI · income limits apply'});
+  if (el('ftb').value === '1') {
+    kinds.push({label: 'FHA + SONYMA', downPct: 0.035, dti: 0.43, fha: true, sonyma: true, note: 'Up to $15,000 loan, forgiven after 10 years · rate 0.40 higher · income and price limits apply'});
   }
-  if (vet) {
-    scenarios.push({label: 'VA', downPct: 0, dti: 0.45, miRate: 0, fhaUpfront: false, sonyma: false, note: '0% down · no MI · funding fee 1.4-3.6%'});
+  // HomeReady has an income limit but is not only for first-time buyers.
+  kinds.push({label: 'HomeReady', downPct: 0.03, dti: 0.45, miRate: 0.005, note: 'Fannie Mae loan · 3% down · income up to 80% of the area median'});
+  if (el('vet').value === '1') {
+    kinds.push({label: 'VA', downPct: 0, dti: 0.45, miRate: 0, note: '0% down · VA funding fee not counted'});
   }
 
-  const container = document.getElementById('scenariosContainer');
-  container.innerHTML = '';
-  scenarios.forEach(s => {
-    const r = calcMaxPriceForScenario(income, debt, cash, rate, taxPct, ins, s);
-    const div = document.createElement('div');
-    div.className = 'scenario';
-    div.innerHTML = `
-      <h3>${r.label}</h3>
-      <div class="max-label">Max Affordable Price</div>
-      <div class="max">${fmt(r.price)}</div>
-      <span class="badge">${r.note}</span>
+  el('scenariosContainer').innerHTML = kinds.map(kind => {
+    const p = plan(you, kind);
+    return `<div class="scenario">
+      <h3>${kind.label}</h3>
+      <div class="max-label">Highest price</div>
+      <div class="max">${fmt(p.price)}</div>
+      <span class="badge">${kind.note}</span>
       <table>
-        <tr><td>Down Payment</td><td>${fmt(r.down)}</td></tr>
-        <tr><td>Monthly Housing</td><td>${fmt(r.monthly)}</td></tr>
-        ${r.sonyma > 0 ? `<tr><td>SONYMA Grant</td><td>${fmt(r.sonyma)}</td></tr>` : ''}
+        <tr><td>Down payment</td><td>${fmt(p.down)}</td></tr>
+        ${p.help ? `<tr><td>SONYMA down payment loan</td><td>${fmt(p.help)}</td></tr>` : ''}
+        <tr><td>Your cash at closing</td><td>${fmt(p.cash)}</td></tr>
+        <tr><td>Monthly housing cost</td><td>${fmt(p.monthly)}</td></tr>
       </table>
-    `;
-    container.appendChild(div);
-  });
+      <p style="font-size:13px;margin-top:10px">${p.reason || 'These numbers do not support a purchase yet.'}</p>
+    </div>`;
+  }).join('');
 }
 
-document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', render));
+// Read the prices aloud one second after the last key press, not at every key press.
+let wait;
+document.querySelectorAll('input,select').forEach(box => box.addEventListener('input', () => {
+  render();
+  clearTimeout(wait);
+  wait = setTimeout(() => {
+    const cards = [...document.querySelectorAll('.scenario')].map(c => c.querySelector('h3').textContent + ' ' + c.querySelector('.max').textContent);
+    el('said').textContent = cards.length ? 'Highest price: ' + cards.join(', ') : el('scenariosContainer').textContent;
+  }, 1000);
+}));
 render();
 </script>
 

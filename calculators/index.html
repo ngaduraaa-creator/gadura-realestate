@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free NYC Real Estate Calculators</title>
-<meta name="description" content="Free real estate calculators for NYC + Long Island: mortgage payment with NY closing costs + mansion tax, affordability, rent vs buy, FHA + SONYMA stack.">
+<meta name="description" content="Seven free calculators for New York City and Long Island: mortgage, affordability, rent vs buy, closing costs, mansion tax, FHA rent test and 1031 deadlines.">
 <link rel="canonical" href="https://gadurarealestate.com/calculators/">
 <meta property="og:title" content="Free NYC Real Estate Calculators">
-<meta property="og:description" content="Free mortgage, affordability, rent-vs-buy calculators. NY-specific (mansion tax, RPTT, mortgage recording tax).">
+<meta property="og:description" content="Seven free calculators that count New York's own taxes and fees.">
 <meta property="og:url" content="https://gadurarealestate.com/calculators/">
 <meta property="og:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/css/mobile-cta.css">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--green:#00A651;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
+  :root{--green:#007A3D;--navy:#1B2A6B;--dark-navy:#0F1A40;--light:#f5f5f5;--text:#222;--border:#ddd}
   body{font-family:'Open Sans',sans-serif;color:var(--text);line-height:1.6;background:#fff}
   a{color:var(--navy);text-decoration:none} a:hover{color:var(--green)}
   header{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:100}
@@ -27,12 +27,12 @@
   .hero{background:linear-gradient(135deg,var(--navy),var(--dark-navy));color:#fff;padding:60px 0 40px}
   .hero h1{font-family:Montserrat;font-size:36px;line-height:1.3;margin-bottom:14px}
   .hero p{font-size:18px;max-width:820px;opacity:.95}
-  .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:48px 0}
+  .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin:48px 0}
   .calc-card{background:var(--light);border-radius:10px;padding:28px;border-top:4px solid var(--green)}
   .calc-card h2{font-family:Montserrat;font-size:22px;color:var(--navy);margin-bottom:12px}
   .calc-card p{font-size:14px;color:#555;margin-bottom:18px}
   .calc-card a{display:inline-block;padding:11px 22px;background:var(--green);color:#fff;border-radius:6px;font-weight:600;font-size:14px}
-  .calc-card a:hover{background:#008a44;color:#fff}
+  .calc-card a:hover{background:#00602f;color:#fff}
   section{padding:42px 0;border-bottom:1px solid var(--border)}
   section h2{font-family:Montserrat;color:var(--navy);font-size:26px;margin-bottom:18px}
   footer{background:var(--dark-navy);color:rgba(255,255,255,.85);padding:32px 0;text-align:center;font-size:13px}
@@ -76,7 +76,7 @@
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="NYC + Long Island Real Estate Calculators | Mortgage, Affordability, Rent vs Buy | Gadura Real Estate" />
-<meta name="twitter:description" content="Free real estate calculators for NYC + Long Island: mortgage payment with NY closing costs + mansion tax, affordability, rent vs buy, FHA + SONYMA stack. Built by Nitin Gadura, NYS Salesperson." />
+<meta name="twitter:description" content="Seven free calculators that count New York's own taxes and fees." />
 <meta name="twitter:image" content="https://gadurarealestate.com/images/nitin-gadura-headshot.jpg" />
   <link rel="stylesheet" href="../css/conversion-widgets.css">
   <link rel="stylesheet" href="/css/senior-friendly.css">
@@ -115,7 +115,7 @@
 <section class="hero">
   <div class="container">
     <h1>NYC + Long Island Real Estate Calculators</h1>
-    <p>Free, NY-specific calculators that include mansion tax, RPTT, mortgage recording tax, FHA + SONYMA stack — the line items most generic calculators miss.</p>
+    <p>Seven free calculators that count New York's own taxes and fees, so there are fewer surprises at closing.</p>
   </div>
 </section>
 
@@ -124,43 +124,64 @@
 <div class="calc-grid">
   <div class="calc-card">
     <h2>🏠 Mortgage Payment Calculator</h2>
-    <p>Monthly P&I, taxes, insurance, FHA MIP/PMI. NY-specific defaults. Output includes total interest paid + payoff date.</p>
-    <a href="/calculators/mortgage.html">Open calculator →</a>
+    <p>See your monthly payment with taxes, home insurance and mortgage insurance, and the cash you need at closing.</p>
+    <a href="/calculators/mortgage.html" aria-label="Open calculator: mortgage payment">Open calculator →</a>
   </div>
   <div class="calc-card">
     <h2>💵 Affordability Calculator</h2>
-    <p>How much home can you actually afford? Inputs your income, debts, savings. Outputs FHA / conventional / SONYMA scenarios.</p>
-    <a href="/calculators/affordability.html">Open calculator →</a>
+    <p>How much home fits your income, debts and savings? Compare FHA, conventional, SONYMA and VA loans side by side.</p>
+    <a href="/calculators/affordability.html" aria-label="Open calculator: affordability">Open calculator →</a>
   </div>
   <div class="calc-card">
     <h2>⚖️ Rent vs Buy Calculator</h2>
-    <p>5-year break-even analysis with full NY closing costs (6–8% sell-side), opportunity cost, and appreciation modeling.</p>
-    <a href="/calculators/rent-vs-buy.html">Open calculator →</a>
+    <p>Compare the full cost of renting and buying for as many years as you plan to stay, with the cost of selling counted in.</p>
+    <a href="/calculators/rent-vs-buy.html" aria-label="Open calculator: rent vs buy">Open calculator →</a>
+  </div>
+  <div class="calc-card">
+    <h2>🧾 Closing Costs Calculator</h2>
+    <p>What the buyer pays and what the seller pays, for a house, condo or co-op in the city or on Long Island.</p>
+    <a href="/calculators/closing-costs.html" aria-label="Open calculator: closing costs">Open calculator →</a>
+  </div>
+  <div class="calc-card">
+    <h2>🏛️ Mansion Tax Calculator</h2>
+    <p>The buyer's tax on homes of $1 million or more, with the New York City steps and the flat Long Island rate.</p>
+    <a href="/calculators/mansion-tax.html" aria-label="Open calculator: mansion tax">Open calculator →</a>
+  </div>
+  <div class="calc-card">
+    <h2>🏘️ FHA Rent Test Calculator</h2>
+    <p>Buying a three- or four-family home with an FHA loan? Check whether the rent covers the payment the way HUD asks.</p>
+    <a href="/calculators/fha-self-sufficiency.html" aria-label="Open calculator: FHA rent test">Open calculator →</a>
+  </div>
+  <div class="calc-card">
+    <h2>📅 1031 Exchange Timeline</h2>
+    <p>Your 45-day and 180-day deadlines, worked out from the day you close on the property you are selling.</p>
+    <a href="/calculators/1031-timeline.html" aria-label="Open calculator: 1031 exchange timeline">Open calculator →</a>
   </div>
 </div>
 
 <section>
-  <h2>Why NY-specific matters</h2>
-  <p>Generic mortgage calculators don't include the line items that move the math significantly in New York:</p>
+  <h2>What Makes New York Different</h2>
+  <p>These items can change the cost of a home by thousands of dollars:</p>
   <ul style="margin-left:24px">
-    <li><strong>Mansion tax</strong> — kicks in at $1M sale price (1%); climbs to 3.9% at $25M+. Buyer-paid in NY.</li>
-    <li><strong>RPTT (Real Property Transfer Tax)</strong> — NYC adds 1% under $500K and 1.425% above; seller-paid.</li>
-    <li><strong>Mortgage recording tax</strong> — 1.8% (under $500K) to 1.925% on the loan amount; buyer-paid.</li>
-    <li><strong>NYS transfer tax</strong> — $2 per $500 of price (0.4%); seller-paid.</li>
-    <li><strong>SONYMA $15K Down-Payment Assistance</strong> — first-time-buyer grant, NY-specific.</li>
-    <li><strong>FHA MIP for life of loan</strong> when down payment under 10% — many calcs assume MIP drops at 78% LTV (it doesn't on FHA).</li>
+    <li><strong>Mansion tax:</strong> the buyer pays it on the whole price from $1 million. It is 1% on Long Island. In New York City it rises in steps to 3.9% at $25 million.</li>
+    <li><strong>Mortgage recording tax:</strong> the buyer pays it on the loan. In the city it is 1.8% of a loan under $500,000, or 1.925% of the whole loan from $500,000. In Nassau and Suffolk it is 0.8%. A co-op loan has none.</li>
+    <li><strong>New York City transfer tax:</strong> the seller pays 1% of the whole price if it is $500,000 or less, or 1.425% of the whole price if it is more. There is no city tax on Long Island.</li>
+    <li><strong>New York State transfer tax:</strong> the seller pays 0.4%, or 0.65% on a city home of $3 million or more.</li>
+    <li><strong>SONYMA down payment loan:</strong> from the State of New York Mortgage Agency, up to $15,000 for buyers within the income and price limits. It has no interest and no monthly payments, and it is forgiven after 10 years in the home. If you sell or refinance sooner, you may have to pay it back. It works only with a SONYMA mortgage, whose rate is then 0.40 of a point higher.</li>
+    <li><strong>FHA insurance:</strong> with less than 10% down, it stays for the whole loan.</li>
   </ul>
-  <p style="margin-top:14px">Our calculators include all of these. For a personalized net-sheet on a specific home, call <a href="tel:+17188500010">(718) 850-0010</a>.</p>
+  <p style="margin-top:14px">Rates are for condos, co-ops and one- to three-family homes. Sources: <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="text-decoration:underline">Form MT-15</a>, the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="text-decoration:underline">New York State Tax Department</a>, the <a href="https://www.nyc.gov/site/finance/property/property-real-property-transfer-tax-rptt.page" rel="noopener" style="text-decoration:underline">New York City Department of Finance</a>, <a href="https://hcr.ny.gov/down-payment-assistant-loan-dpal" rel="noopener" style="text-decoration:underline">SONYMA</a> and <a href="https://www.hud.gov/sites/dfiles/OCHCO/documents/2023-05hsgml.pdf" rel="noopener" style="text-decoration:underline">HUD</a>. Checked December 11, 2026.</p>
+  <p style="margin-top:14px">Want these numbers for one specific home? Call <a href="tel:+17188500010">(718) 850-0010</a>.</p>
 </section>
 
 <section>
-  <h2>Pair with our resources</h2>
+  <h2>Read More</h2>
   <ul style="margin-left:24px">
     <li><a href="/closing-costs-nyc-guide.html">Full NYC closing-costs breakdown</a></li>
     <li><a href="/first-time-homebuyer/">First-time homebuyer hub</a></li>
     <li><a href="/fha-loans-nyc/">FHA loans NYC hub</a></li>
     <li><a href="/multi-family-investment/">Multi-family investment hub</a></li>
-    <li><a href="/glossary/">NY real estate glossary (60+ terms)</a></li>
+    <li><a href="/glossary/">NY real estate glossary</a></li>
   </ul>
 </section>
 
