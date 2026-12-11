@@ -6,10 +6,10 @@ the owner-page scope section and the owner signposts into the pages that carry t
     python3 scripts/build_owner_path_blocks.py --apply    # write the rendered markup
 
 Inputs (nothing else):
-    data/business-contact.json     phone_display, phone_tel, legal_name, street_address,
-                                   locality, region, postal_code (the single place to change the phone)
-    data/landlord-owner-path.json  email, sms_lines, pages, evidenced_scope,
-                                   owner_services
+    data/business-contact.json     legal_name, street_address, locality, region, postal_code,
+                                   and phone_display, phone_tel when the file below sets neither
+    data/landlord-owner-path.json  phone_display, phone_tel (both or neither), email, sms_lines,
+                                   pages, evidenced_scope, owner_services
 
 Each page lists which parts it carries. The script replaces only the text between
 its own markers:
@@ -25,9 +25,9 @@ the run with exit 2 and nothing is written.
 owner_services renders as a visible list only when it has entries; an empty list
 renders nothing (no heading, no placeholder, no comment).
 
-The Text button is shown only when the public number in business-contact.json is
-one of the lines listed in sms_lines. If the list is empty, or the public number
-is switched to a line that is not listed, the block offers call and email only.
+The Text button is shown only when the block's number is one of the lines listed
+in sms_lines. If the list is empty, or the number is switched to a line that is
+not listed, the block offers call and email only.
 """
 from __future__ import annotations
 
@@ -82,6 +82,11 @@ def load() -> tuple[dict, dict]:
         cfg = json.loads(CFG_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise Stop(f"cannot read inputs: {exc}")
+    own = [k for k in ("phone_display", "phone_tel") if k in cfg]
+    if len(own) == 1:
+        raise Stop("landlord-owner-path.json needs both phone_display and phone_tel, or neither")
+    if own:
+        contact = {**contact, "phone_display": cfg["phone_display"], "phone_tel": cfg["phone_tel"]}
     need = ("phone_display", "phone_tel", "legal_name", "street_address", "locality", "region", "postal_code")
     missing = [k for k in need if not str(contact.get(k, "")).strip()]
     if missing:

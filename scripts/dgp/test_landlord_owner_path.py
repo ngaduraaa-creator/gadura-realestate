@@ -101,7 +101,7 @@ SERVICE = re.compile(r"\b(?:we|we'll|our team|nitin|gadura real estate)\s+(?:wil
                      r"|properties|showings?|vacanc\w+|apartments?|leases?|maintenance)\b", re.I)
 STATUS_COMMENT = re.compile(r"<!--(?:(?!-->).)*?\b(?:confirm\w*|pending|todo|fixme|tbd|review\w*|approv\w*|unverified"
                             r"|draft|internal)\b(?:(?!-->).)*-->", re.I | re.S)
-DATA_KEYS = {"_README", "email", "sms_lines", "hub_path", "renter_path", "pages", "evidenced_scope",
+DATA_KEYS = {"_README", "phone_display", "phone_tel", "email", "sms_lines", "hub_path", "renter_path", "pages", "evidenced_scope",
              "owner_services"}
 TEXT_MENTION = re.compile(r'\bcall, text\b|\btext or email\b|\btext and email\b|\btext us\b|href="sms:', re.I)
 PAIRED = ("a", "div", "section", "aside", "article", "nav", "header", "footer", "main", "ul", "ol", "table", "tr",
@@ -273,7 +273,7 @@ def check_pages(cfg: dict, contact_digits: str, fails: list[str]) -> int:
                         fails.append(f"{rel}: owner block lacks brokerage name or licensee title (175.25)")
                     tel = re.findall(r'href="tel:\+1(\d{10})"', r)
                     if tel != [contact_digits]:
-                        fails.append(f"{rel}: owner block call link does not dial the business-contact.json number")
+                        fails.append(f"{rel}: owner block call link does not dial the configured number")
                     if f"web ref {code}" not in html.unescape(re.sub(r"%([0-9A-F]{2})", lambda m: chr(int(m.group(1), 16)), r)):
                         fails.append(f"{rel}: owner block prefill lacks 'web ref {code}'")
                 for href in re.findall(r'href="(/[^"#?]*)', r):
@@ -362,6 +362,8 @@ def selftests(gen, fails: list[str]) -> int:
             ("owner_services not a list", lambda c: c.update({"owner_services": {"a": 1}})),
             ("malformed email", lambda c: c.update({"email": "not-an-email"})),
             ("sms_lines not a list", lambda c: c.update({"sms_lines": True})),
+            ("phone_display without phone_tel", lambda c: (c.pop("phone_tel", None), c.update({"phone_display": "(718) 555-0100"}))),
+            ("phone_display and phone_tel that disagree", lambda c: c.update({"phone_display": "(718) 555-0100", "phone_tel": "+17185550101"})),
         ):
             c = json.loads(json.dumps(base))
             mutate(c)
@@ -378,7 +380,7 @@ def selftests(gen, fails: list[str]) -> int:
             fails.append("selftest: Text button must disappear when the public number is not in sms_lines")
         # ... and appears only when the public number is listed
         c = json.loads(json.dumps(base))
-        c["sms_lines"] = [json.loads((tmp / "data" / "business-contact.json").read_text(encoding="utf-8"))["phone_tel"]]
+        c["sms_lines"] = [c.get("phone_tel") or json.loads((tmp / "data" / "business-contact.json").read_text(encoding="utf-8"))["phone_tel"]]
         st, out = attempt(c)
         ran += 1
         if st != "ok" or "sms:" not in out or "Call, text or email" not in out:
