@@ -527,7 +527,7 @@ greForm.check = function(form){
 (function(){
   if(!document.getElementById('office-map')) return;
   if(typeof L === 'undefined') return;
-  var map = L.map('office-map').setView([40.6820, -73.8452], 16);
+  var map = L.map('office-map').setView([40.6871, -73.8369], 16);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:18, attribution:'\u00a9 <a href="https://openstreetmap.org">OpenStreetMap</a>'
   }).addTo(map);
@@ -535,7 +535,7 @@ greForm.check = function(form){
     html: '<div style="background:#00A651;color:#fff;padding:6px 12px;border-radius:6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);">Gadura Real Estate</div>',
     iconAnchor:[60,30], className:''
   });
-  L.marker([40.6820, -73.8452], {icon}).addTo(map)
+  L.marker([40.6871, -73.8369], {icon}).addTo(map)
     .bindPopup('<strong>Gadura Real Estate LLC</strong><br>106-09 101st Ave<br>Ozone Park, NY 11416<br><a href="tel:+19177050132" style="color:#00A651;font-weight:700;">(917) 705-0132</a> — Nitin Gadura').openPopup();
 })();
 
