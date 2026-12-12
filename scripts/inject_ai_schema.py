@@ -105,8 +105,14 @@ SKIP_GLOBS = {
 
 def load_schema_block() -> str:
     raw = SCHEMA_FILE.read_text(encoding="utf-8")
+    # Inject only the <script> element. SCRIPT_RE below replaces only the
+    # script, so injecting the include's comment header as well added another
+    # copy of that comment to every page on every run.
+    m = re.search(r'<script type="application/ld\+json">.*?</script>', raw, re.DOTALL)
+    if not m:
+        raise SystemExit(f"ERROR: no JSON-LD <script> element in {SCHEMA_FILE}")
     # Inject id marker so we can find/replace later.
-    return raw.replace(
+    return m.group(0).replace(
         '<script type="application/ld+json">',
         f'<script type="application/ld+json" id="{MARKER_ID}">',
         1,
