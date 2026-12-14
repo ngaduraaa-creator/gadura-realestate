@@ -107,8 +107,11 @@ Where events run:
   commit.
 - `about-us/index.html` already loads GA4, so a small inline script beside its
   recruiting block sends `recruitment_phone_click` with `page_type: about-us`.
-  `about.html` and `meet-the-agents.html` do not load GA4; their link is marked
-  but not measured. Do not add an analytics tag to a page just for this.
+  `about.html` and `meet-the-agents.html` load GA4 (`G-9TM4LDZ7DD`) through
+  `js/main.js`, which sends a generic `click` event with category "Phone Call"
+  on any `tel:` tap. Those taps are not `recruitment_phone_click`, so the
+  recruiting call count does not include them. Do not add an analytics tag to
+  a page just for this.
 
 ## Tools
 
