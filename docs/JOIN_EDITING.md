@@ -59,7 +59,7 @@ Parameters are hand-written labels or values read from the URL path.
 | `recruiting_page_view` | a `/join/` page loads | `recruiting_segment` |
 | `recruiting_cta_click`, `recruiting_segment_selected`, `resource_to_recruiting_click` | a link with `data-rec-cta` is clicked | `recruiting_segment`, `cta` |
 | `recruiting_form_start`, `recruiting_form_error`, `recruiting_form_submit` | the `/join/contact/` form is used | `recruiting_segment`; on error also `invalid_count` and `invalid_fields` (field names, never values) |
-| `recruiting_explorer_ready`, `recruiting_segment_selected`, `recruiting_explorer_refined`, `recruiting_cta_click` | the Career Explorer is used | `recruiting_segment`, `cta`; refinements add `path`, `question` and `choice` (fixed option identifiers) |
+| `recruiting_explorer_ready`, `recruiting_segment_selected`, `recruiting_explorer_refined`, `recruiting_cta_click` | the Career Explorer is used | `recruiting_segment`, `cta`; refinements add `path` and `question` (fixed identifiers). The option chosen is never sent. |
 
 `cta_location` values: `top`, `sticky-bar`, `page-end`, `explorer-path-new`,
 `explorer-path-experienced`, `explorer-path-switching`, `explorer-path-team`,
@@ -71,13 +71,16 @@ What the counts mean:
   a call is not a conversation. Calls are counted by people, not by this code.
 - A callback request means a submit passed validation. The form posts natively,
   so the page cannot know whether the message was delivered.
+- `recruiting_form_submit` and `recruitment_callback_request` mark the same
+  submit. Count one of them, never both.
 
 Where events run:
 
 - GA4 is **not** loaded on `/join/contact/`, because that page collects a name,
   email address and phone number. Every event above is therefore inert on that
-  page. If GA4 is ever added there, revisit the page's privacy wording in the
-  same commit.
+  page, and a zero for its form events or phone taps in a report means "not
+  measured", not "no enquiries". If GA4 is ever added there, revisit the page's
+  privacy wording in the same commit.
 - The Career Explorer page tells visitors what it sends to analytics. If
   `career-explorer.js` changes what it sends, change that sentence in the same
   commit.

@@ -9,12 +9,9 @@
  * No name, email, phone, licence number, free-text message, form field value or
  * any other personal detail is ever passed to GA4, placed in a URL, or written to
  * the dataLayer. Events carry the SHAPE of an interaction (which page, which CTA,
- * which field failed validation) and never its CONTENT. The site's GA4 property
- * has been reported to have automatic user-provided-data collection switched on,
- * which makes this stricter than usual: anything put in a parameter here could be
- * retained. For the same reason the GA4 tag is deliberately NOT loaded on
- * /join/contact/, so every event below is inert on that page (track() returns
- * early when gtag is absent).
+ * which field failed validation) and never its CONTENT. GA4 is deliberately not
+ * loaded on /join/contact/, because that page collects contact details, so every
+ * event below is inert on that page (track() returns early when gtag is absent).
  *
  * HONESTY — on naming.
  * The form does a native POST and FormSubmit redirects to /thank-you.html, so

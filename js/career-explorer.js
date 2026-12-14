@@ -17,13 +17,15 @@
  *   - Nothing is persisted. No localStorage, no sessionStorage, no cookie.
  *     Reloading the page starts over, deliberately.
  *   - Answers are kept in a module-scoped object that dies with the page.
- *   - Analytics receive the PATH and the hand-written option VALUES only, and
- *     only because both are strings this repository wrote. They are not
- *     derived from anything the visitor supplied.
+ *   - Analytics receive the PATH chosen and the KEY of each question answered,
+ *     both strings this repository wrote. The option chosen is never sent:
+ *     the options describe the visitor's circumstances, and knowing which
+ *     question was answered is enough to measure use.
  *   - The page says so, in the hero of /join/explorer/: the guide reports which
- *     situation and which fixed option is chosen. If track() below ever sends
- *     anything else, change that sentence in the same commit -- never describe
- *     this tool as collecting nothing while it sends events.
+ *     of the four situations is picked and which question is answered, not the
+ *     answer. If track() below ever sends anything else, change that sentence
+ *     in the same commit -- never describe this tool as collecting nothing
+ *     while it sends events.
  *
  * HONESTY — what this tool must never do.
  *   - No compatibility score, match percentage, grade or ranking. There is no
@@ -133,13 +135,13 @@
         a.hidden = a.getAttribute('data-answer-for') !== key + ':' + val;
       });
 
-      /* Hand-written key and value only. Never anything the visitor typed —
-         there is no free text in this tool to send. */
+      /* The path and the question key only. The option chosen (val) is not
+         sent: it describes the visitor's circumstances, and which question
+         was answered is enough to measure use. */
       track('recruiting_explorer_refined', {
         recruiting_segment: 'explorer',
         path: answers.path || 'unknown',
-        question: key,
-        choice: val
+        question: key
       });
       return;
     }
