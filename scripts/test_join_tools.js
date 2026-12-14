@@ -5,9 +5,9 @@
    1. Calculator: every case in scripts/fixtures/join_tools_calc.json must match
       calculate() field by field; validation and status copy as specified.
    2. Planner: every case in scripts/fixtures/join_tools_planner.json must match plan().
-   3. Privacy (AT-4): the tool scripts make no network requests, use no storage,
+   3. Privacy: the tool scripts make no network requests, use no storage,
       write nothing into the URL and never use innerHTML.
-   4. Freshness (AT-6): on every /join/ page, no data-valid-to is before the build
+   4. Freshness: on every /join/ page, no data-valid-to is before the build
       date and no data-checked is in the future or more than 120 days old.
       JOIN_TOOLS_BUILD_DATE=YYYY-MM-DD sets the build date (default: today, UTC).
    When a fee schedule changes, update the page's data-* attributes, then the
@@ -41,7 +41,12 @@ function same(name, got, want) {
 }
 function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 function exists(rel) { return fs.existsSync(path.join(ROOT, rel)); }
-function fixture(name) { return JSON.parse(read(path.join('scripts', 'fixtures', name))); }
+function fixture(name) {
+  var d = JSON.parse(read(path.join('scripts', 'fixtures', name)));
+  check(name + ' says it is synthetic data, not any brokerage\'s terms', typeof d._note === 'string' &&
+    d._note.indexOf('Not the terms of Gadura Real Estate or any brokerage.') !== -1, String(d._note));
+  return Array.isArray(d.cases) ? d.cases : [];
+}
 
 /* ------------------------------------------------------------ calculator */
 
@@ -72,7 +77,7 @@ calcCases.filter(function (c) { return c.case.id.charAt(0) === 'V'; }).forEach(f
   if (errors.length) same('message ' + c.case.id, T.errorMessage(errors[0], T.feeArrangementName(c.case)), V_MESSAGES[c.case.id]);
 });
 
-// Every code/field pair in spec 14 section 5.2.
+// Every validation message, by field and error code.
 [
   ['arr1.share:negative', 'Enter 0 or more.'],
   ['arr1.share:decimals', 'Use no more than 2 decimal places, for example 72.5.'],
@@ -104,7 +109,7 @@ same('status same', T.statusText(T.calculate({ gci: '100000', count: '1', arrang
   'Arrangement 1: you would keep about $80,000 of $100,000 after brokerage costs (80.0%). ' +
   'Arrangement 2: you would keep about $80,000 of $100,000 after brokerage costs (80.0%). That is the same as Arrangement 1.');
 
-// Cap status texts (spec 14 section 7).
+// Cap status texts.
 function capOf(id, i) { return T.capText(T.calculate(byId(id)).results[i || 0]); }
 same('cap reached TC03', capOf('TC03'), 'Cap reached at about $80,000 of commission income.');
 same('cap not reached TC04', capOf('TC04'), 'Cap not reached. You would reach it at about $80,000 of commission income.');
@@ -115,7 +120,7 @@ same('cap reached exactly TC10 A2', capOf('TC10', 1), 'Cap reached at about $120
 same('notice zero cap', T.noticeText('arr1:zero_cap'), 'A cap of $0 means you pay no split at all. If there is no cap, leave the cap blank.');
 same('notice cap at 100%', T.noticeText('arr1:cap_ignored_at_100'), 'A cap has no effect when you keep 100%.');
 
-// Unit tests the spec asks for in section 7.
+// Zero transactions, notices and edge cases.
 var zero = T.calculate({ gci: '50000', count: '0', arrangements: [{ share: '70', fee: '300' }] });
 same('zero transactions with a fee: notice', zero.notices, ['gci_with_zero_transactions']);
 same('zero transactions with a fee: no fees', zero.results[0].cents.transaction_fees, 0);
@@ -148,7 +153,7 @@ var twins = T.calculate({ gci: '90000', count: '1', arrangements: [{ name: 'Offe
 same('repeated names are numbered', T.labels(twins.results), ['Arrangement 1 (Offer)', 'Arrangement 2 (Offer)']);
 same('blank name falls back', T.calculate({ gci: '1', count: '', arrangements: [{ name: '   ', share: '1' }] }).results[0].name, 'Arrangement 1');
 
-// Spec 14 section 5.1 examples.
+// Input parsing examples.
 ['85000', '85,000', '$85,000.50', '8,50,000', '150k', '92.5k', '1.25 million', '85000 USD', '85000 dollars',
   'USD 85000', '$85,000 USD', '85 000', '1,000,000', '12,34,567', '150 k'].forEach(function (s) {
   check('money accepts ' + s, T.parseMoney(s, T.LIMITS.gci).state === 'ok', JSON.stringify(T.parseMoney(s, T.LIMITS.gci)));
@@ -187,7 +192,7 @@ same('count 8', T.parseCount('8').value, 8);
   same('count rejects ' + p[0], T.parseCount(p[0]).code, p[1]);
 });
 
-// Display rules (spec 14 section 6).
+// Display rules.
 same('round half up at the cent', T.roundDiv(10001 * 5000, 10000), 5001);
 same('round half away from zero', [T.roundDiv(123450, 100), T.roundDiv(-123450, 100)], [1235, -1235]);
 same('negative dollars use U+2212', T.formatDollars(-123450), '\u2212$1,235');
@@ -197,8 +202,8 @@ same('cents to the cent', [T.formatCents(96750), T.formatCents(5), T.formatCents
 
 /* --------------------------------------------------------------- planner */
 
-/* The published figures the planner fixture was computed from (spec 13 section 4.2,
-   checked 2026-12-14). The page carries the same figures as data-* attributes. */
+/* The published figures the planner fixture was computed from (fetched
+   2026-12-14). The page carries the same figures as data-* attributes. */
 var REFERENCE_SCHEDULE = {
   exam: 1500,
   application: 6500,
@@ -263,7 +268,7 @@ same('planner message: attempts zero', T.plannerMessage('attempts', 'zero'),
 same('planner message: monthly amount too large', T.plannerMessage('amount', 'too_large', T.PLANNER_LIMITS.monthly),
   'Enter an amount up to $1,000,000.');
 
-/* ------------------------------------------------- privacy (AT-4) */
+/* ------------------------------------------------------- privacy */
 
 var SCRIPTS = ['js/join-tools.js', 'js/commission-calculator.js', 'js/first-year-planner.js'];
 var BANNED = [
@@ -280,11 +285,11 @@ SCRIPTS.forEach(function (rel) {
   if (!exists(rel)) return;
   var code = read(rel);
   var hits = BANNED.filter(function (b) { return b[1].test(code); }).map(function (b) { return b[0]; });
-  check('AT-4 privacy ' + rel, hits.length === 0, 'found: ' + hits.join(', '));
+  check('privacy ' + rel, hits.length === 0, 'found: ' + hits.join(', '));
 });
-check('AT-4 js/join-tools.js present', exists('js/join-tools.js'));
+check('privacy: js/join-tools.js present', exists('js/join-tools.js'));
 
-/* ------------------------------------------------- freshness (AT-6) */
+/* ----------------------------------------------------- freshness */
 
 var BUILD_DATE = process.env.JOIN_TOOLS_BUILD_DATE || new Date().toISOString().slice(0, 10);
 function isoDay(s) {
@@ -292,7 +297,7 @@ function isoDay(s) {
   var t = Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
   return new Date(t).toISOString().slice(0, 10) === s ? t / 86400000 : null;
 }
-check('AT-6 build date is a date', isoDay(BUILD_DATE) !== null, BUILD_DATE);
+check('freshness: build date is a date', isoDay(BUILD_DATE) !== null, BUILD_DATE);
 
 function htmlFiles(dir) {
   var out = [];
@@ -323,26 +328,26 @@ htmlFiles('join').forEach(function (rel) {
   tags.forEach(function (a, i) {
     var where = rel + ' figure ' + (i + 1) + ' (' + (a['data-fee'] || '?') + ' ' + (a['data-month'] || '') + ')';
     var checked = isoDay(a['data-checked'] || '');
-    check('AT-6 ' + where + ': data-checked is a date', checked !== null, String(a['data-checked']));
+    check('freshness ' + where + ': data-checked is a date', checked !== null, String(a['data-checked']));
     if (checked !== null && today !== null) {
-      check('AT-6 ' + where + ': checked date not in the future', checked <= today, a['data-checked'] + ' > ' + BUILD_DATE);
-      check('AT-6 ' + where + ': checked within ' + MAX_CHECK_AGE_DAYS + ' days', today - checked <= MAX_CHECK_AGE_DAYS,
+      check('freshness ' + where + ': checked date not in the future', checked <= today, a['data-checked'] + ' > ' + BUILD_DATE);
+      check('freshness ' + where + ': checked within ' + MAX_CHECK_AGE_DAYS + ' days', today - checked <= MAX_CHECK_AGE_DAYS,
         a['data-checked'] + ' is ' + (today - checked) + ' days before ' + BUILD_DATE + '; re-check the source and update data-checked');
     }
     if (a['data-valid-to'] !== undefined) {
       var until = isoDay(a['data-valid-to']);
-      check('AT-6 ' + where + ': data-valid-to is a date', until !== null, a['data-valid-to']);
-      check('AT-6 ' + where + ': data-valid-to not before the build date', until === null || today === null || until >= today,
+      check('freshness ' + where + ': data-valid-to is a date', until !== null, a['data-valid-to']);
+      check('freshness ' + where + ': data-valid-to not before the build date', until === null || today === null || until >= today,
         a['data-valid-to'] + ' < ' + BUILD_DATE + '; replace the expired schedule with the current one');
     }
     if (a['data-cents'] !== undefined) {
-      check('AT-6 ' + where + ': amount is whole cents', /^\d+$/.test(a['data-cents']), a['data-cents']);
-      check('AT-6 ' + where + ': source is an https link', /^https:\/\/\S+$/.test(a['data-source'] || ''), String(a['data-source']));
+      check('freshness ' + where + ': amount is whole cents', /^\d+$/.test(a['data-cents']), a['data-cents']);
+      check('freshness ' + where + ': source is an https link', /^https:\/\/\S+$/.test(a['data-source'] || ''), String(a['data-source']));
     }
   });
 });
 
-/* ----------------------------------------- tool pages (spec 13 section 4) */
+/* ---------------------------------------------------- tool pages */
 
 var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
   'October', 'November', 'December'];
@@ -439,7 +444,7 @@ toolPage(NEW_AGENTS, naHtml, {
   tool: 'fyp-tool', form: 'fyp-form', script: 'js/first-year-planner.js', ctas: ['planner-to-contact', 'planner-to-questions']
 });
 
-/* ---------------------------------------- calculator page (spec 14 sections 2-13) */
+/* ----------------------------------------------- calculator page */
 
 var CALC = 'join/commission-calculator/index.html';
 var calcHtml = read(CALC);
@@ -463,7 +468,7 @@ for (var own = 1; own <= 6; own++) {
   check(CALC + ': own cost line ' + own, calcHtml.indexOf(' id="calc-own-label-' + own + '"') !== -1 &&
     calcHtml.indexOf(' id="calc-own-amount-' + own + '"') !== -1);
 }
-// Exact copy: disclaimers D1-D5 (section 10), privacy note (11.2), CTA lead-in and C8 (13).
+// Exact copy: disclaimers D1-D5, the privacy note, the footnote, the call-to-action lead-in and the closing line.
 var CALC_COPY = {
   D1: 'This calculator does arithmetic on numbers you type. It is not an offer, it does not describe Gadura Real Estate&rsquo;s ' +
     'terms or any other brokerage&rsquo;s terms, and it does not predict what you will earn.',
@@ -476,7 +481,7 @@ var CALC_COPY = {
   privacy: 'What you type stays in this browser tab. Nothing is sent to us or anyone else, and nothing is saved.',
   footnote: 'Amounts are rounded to the nearest dollar and percentages to one decimal place, each on its own, so rows may not add up exactly.',
   lead: 'Comparing arrangements is easier with real numbers. We do not publish our terms on this page; ask us directly.',
-  C8: 'Questions about this guide, or about joining Gadura?'
+  closing: 'Questions about this guide, or about joining Gadura?'
 };
 Object.keys(CALC_COPY).forEach(function (k) {
   check(CALC + ': copy ' + k + ' appears once', calcHtml.split(CALC_COPY[k]).length === 2);
