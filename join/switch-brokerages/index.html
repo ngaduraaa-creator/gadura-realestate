@@ -111,6 +111,69 @@
       .jn-steps li{padding-left:40px}
     }
   </style>
+  <style>
+    /* Transition guide: on-this-page links, ground-rules and will-not boxes, timeline, questions, print button and print layout. */
+    .jn-hero .cl-checked{font-size:.97rem;color:#c3d0e8}
+    .cl-jump-t{margin:0;color:#1B2A6B}
+    .cl-jump ol{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;padding:0;margin:10px 0 0}
+    .jn-sec .cl-jump li{margin:0;max-width:none}
+    .cl-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1.5px solid #dde3ec;border-radius:999px;background:#fff;color:#1B2A6B;font-weight:600;font-size:.93rem;text-decoration:none}
+    .cl-jump a:hover{border-color:#00A651}
+    .cl-jump a:focus-visible{outline:3px solid #00A651;outline-offset:2px}
+    .sw-box{background:#f8f9fb;border:1px solid #dde3ec;border-left:5px solid #1B2A6B;border-radius:0 12px 12px 0;padding:22px 24px;margin:28px 0 0;max-width:72ch}
+    .jn-sec .sw-box h2{font-size:clamp(1.15rem,2.2vw,1.4rem);margin:0 0 12px}
+    .jn-sec .sw-box ul,.jn-sec .sw-list,.jn-sec .sw-items{list-style:disc;padding-left:1.2rem;margin:0}
+    .jn-sec .sw-q{list-style:decimal;padding-left:1.5rem;margin:0}
+    .sw-box li::marker,.sw-list li::marker,.sw-items li::marker{color:#00A651}
+    .sw-q li::marker{color:#1B2A6B;font-weight:700}
+    .jn-sec .sw-wont{border-left-color:#b42318;margin-top:0}
+    .sw-wont li::marker{color:#b42318}
+    .jn-sec .sw-stages{list-style:decimal;padding-left:1.7rem;margin:22px 0 0}
+    .jn-sec .sw-stages > li{margin:0 0 24px;max-width:72ch}
+    .sw-stages > li::marker{color:#1B2A6B;font-weight:700}
+    .jn-sec .sw-stages h3{margin:0 0 8px}
+    .jn-sec .jn-steps li strong:not(:first-child){display:inline;margin-bottom:0}
+    .sw-nudge{margin:8px 0 0;padding:16px 20px;border:1px solid #dde3ec;border-radius:12px;background:#f8f9fb;max-width:72ch}
+    .jn-sec .sw-nudge p{margin:0}
+    .jn-sec p a,.jn-sec li a,.jn-src a{color:#1B2A6B;text-decoration:underline;text-underline-offset:2px}
+    .jn-sec .cl-jump a{text-decoration:none}
+    .sw-nudge a{font-weight:600}
+    .cl-print-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:2px solid #1B2A6B;border-radius:10px;background:#fff;color:#1B2A6B;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+    .cl-print-btn:hover{background:#eef0f8}
+    .cl-print-btn:focus-visible{outline:3px solid #00A651;outline-offset:2px}
+    .cl-print-btn[hidden],.cl-print-nojs[hidden]{display:none}
+    .jn-sec .cl-src-h{font-size:1.05rem;margin:0 0 8px;color:#1B2A6B}
+    .jn-src p,.jn-src li{max-width:72ch}
+    .jn-src ul{margin:8px 0 12px}
+    @media print{
+      @page{margin:14mm 12mm}
+      html,body{background:#fff!important;color:#000!important}
+      body{padding-bottom:0!important;font-size:10.5pt}
+      #header,.jn-crumb,.cl-jump-t,.cl-jump,.cl-print,.sw-nudge,.jn-callbar,.jn-alt,.jn-explorer-nudge,.gre-lf-logos,.gre-lf-idx,.gre-lf-agency,.gre-lf-dmca,.gre-lf-wire,.gre-lf-links,.gre-lf-copy{display:none!important}
+      a{color:#000!important}
+      .jn-hero{background:none!important;color:#000!important;padding:0 0 6pt!important}
+      .jn-hero h1,.jn-hero .jn-eyebrow,.jn-hero .jn-sub,.jn-hero .jn-sub strong,.jn-hero .cl-checked{color:#000!important}
+      .jn-call,.jn-cta{background:none!important;box-shadow:none!important;border:1px solid #000!important;border-radius:0!important;color:#000!important;padding:6pt 9pt!important;margin:8pt 0!important;text-align:left!important;break-inside:avoid;page-break-inside:avoid}
+      .jn-call .jn-call-line,.jn-cta h2,.jn-cta p{color:#000!important;margin:0 0 4pt!important}
+      .jn-call .jn-call-num,.jn-btn{background:none!important;color:#000!important;padding:0!important;min-height:0!important;font-size:12pt!important;font-weight:700}
+      .jn-sec{padding:8pt 0!important;border:0!important}
+      .jn-sec h2,.jn-sec h3{break-after:avoid;page-break-after:avoid}
+      .jn-note,.sw-box{background:none!important;border:1px solid #000!important;border-radius:0!important;break-inside:avoid;page-break-inside:avoid}
+      .jn-note strong{color:#000!important}
+      .jn-steps li::before{background:none!important;color:#000!important;border:1px solid #000}
+      .jn-scroll{overflow:visible!important}
+      .jn-tbl th{background:none!important;color:#000!important}
+      .jn-tbl th,.jn-tbl td{border-bottom:1px solid #000!important}
+      .jn-tbl tr{break-inside:avoid;page-break-inside:avoid}
+      .jn-sec .sw-items{list-style:none;padding-left:0}
+      .jn-sec .sw-items > li{position:relative;padding-left:18pt;break-inside:avoid;page-break-inside:avoid}
+      .sw-items > li::before{content:"";position:absolute;left:0;top:2pt;width:10pt;height:10pt;border:1.2px solid #000}
+      .jn-src{color:#000!important;border-color:#000!important}
+      .jn-src a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
+      .gre-legal-footer{background:none!important;color:#000!important;padding:6pt 0 0!important;margin-top:8pt!important;border-top:1px solid #000}
+      .gre-legal-footer *{color:#000!important;background:none!important}
+    }
+  </style>
 <!-- GRE_GA4_START -->
 <!-- GA4 analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TM4LDZ7DD"></script>
@@ -191,8 +254,9 @@
       <p class="jn-eyebrow">New York &middot; primary sources</p>
       <h1>Changing brokerages in New York: how it actually works</h1>
       <p class="jn-sub">The single most useful thing to understand before you give notice: <strong>in New York you cannot move your own licence.</strong> Your current broker has to release you first, and only then can your next broker pick you up.</p>
-      <p class="jn-sub">Everything below is from the Department of State, the OneKey&reg; MLS rulebook, or REBNY&rsquo;s published rules. Where the real answer is &ldquo;it depends on your contract,&rdquo; we say that rather than guess.</p>
+      <p class="jn-sub">The rules on this page come from the New York State Department of State (DOS), New York regulations and statutes, the OneKey&reg; MLS rulebook, REBNY&rsquo;s published rules and the National Association of REALTORS&reg; Code of Ethics. The checklist and the questions are our own suggestions. Where the real answer is &ldquo;it depends on your contract,&rdquo; we say that rather than guess.</p>
       <p class="jn-sub" style="font-size:.97rem;color:#c3d0e8">We wrote this because we could not find a plain account of these mechanics when we looked in October 2026.</p>
+      <p class="jn-sub cl-checked">Figures checked on <time datetime="2026-12-14">14 December 2026</time>. The OneKey&reg; MLS rulebook and REBNY&rsquo;s listing-service rules were last checked in October 2026.</p>
       <div class="jn-call">
         <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
         <a class="jn-call-num" href="tel:+17188500010" data-rec-call="top" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
@@ -202,11 +266,35 @@
 
   <section class="jn-sec">
     <div class="jn-wrap">
+      <p class="cl-jump-t" id="jump-t"><strong>On this page</strong></p>
+      <nav class="cl-jump" aria-labelledby="jump-t">
+        <ol>
+          <li><a href="#ground-rules">Ground rules</a></li>
+          <li><a href="#timeline">Timeline checklist</a></li>
+          <li><a href="#current-broker">Questions for your current broker</a></li>
+          <li><a href="#new-broker">Questions for a new brokerage</a></li>
+          <li><a href="#returning">Returning after a lapse</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+      <div class="sw-box" id="ground-rules">
+        <h2>Ground rules for this guide</h2>
+        <ul>
+          <li><strong>Keep your agreement.</strong> Read your independent contractor agreement before you act, and follow its notice, pending-deal and return-of-property terms. Nothing on this page tells you to do otherwise.</li>
+          <li><strong>Leave listing information with your broker.</strong> Under 19 NYCRR 175.14, a salesperson who leaves turns over to the broker all listing information obtained during the association, including information the salesperson gathered personally. Our own advice goes one step further: do not copy or take client files, contact-database (CRM) exports or listing records unless your broker agrees in writing.</li>
+          <li><strong>Take legal questions to the right person.</strong> Questions about a specific listing or deal go to the supervising broker at your current firm. Questions about whether a clause in your agreement can be enforced go to your own lawyer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="jn-sec">
+    <div class="jn-wrap">
       <h2>The mechanics, in order</h2>
       <p class="jn-lead">This sequence is set out in the NYS Department of State salesperson licensing guidance. It is not negotiable and it is not something you can do from your side.</p>
       <ol class="jn-steps">
-        <li><strong>Your current broker terminates the association.</strong> Until that happens, nothing else can proceed. The Department of State is explicit that termination by the existing representative broker must come before a new firm can perform a change of association. There is <strong>no fee</strong> for the termination itself.</li>
-        <li><strong>Your new broker runs &ldquo;Change Associations.&rdquo;</strong> The incoming principal broker does this from their own licence menu in eAccessNY. The fee is <strong>$20</strong> per new association. You do not perform this step and neither does anyone else on your behalf.</li>
+        <li><strong>Your current broker terminates the association.</strong> Until that happens, nothing else can proceed. The Department of State is explicit that termination by the existing representative broker must come before a new firm can perform a change of association. There is <strong>no fee</strong> for the termination itself. The Department of State says it is its policy that a licensee is terminated within five days of the date they leave the broker. If that has not happened, raise it with your broker in writing first; if it stays unresolved, you can contact the Department of State, whose customer service details are in the salesperson FAQ listed under <a href="#sources">Sources</a>.</li>
+        <li><strong>Your new broker runs &ldquo;Change Associations.&rdquo;</strong> The incoming principal broker does this from their own licence menu in eAccessNY. The Department of State lists a fee of <strong>$20</strong> for each new association. You do not perform this step and neither does anyone else on your behalf.</li>
         <li><strong>Your MLS and association memberships are separate again.</strong> They do not travel automatically with the licence change. See the MLS section below.</li>
       </ol>
       <div class="jn-note">
@@ -221,6 +309,7 @@
       <p class="jn-lead">If you hold a lockbox device, a clock starts the day your affiliation ends.</p>
       <p>The OneKey&reg; MLS Rules and Procedures require an access device to be returned within the earlier of 48 hours of a request, or <strong>five working days</strong> after &mdash; in the rulebook&rsquo;s own words &mdash; <em>&ldquo;the termination of any Subscriber&rsquo;s affiliation with a Participant for any reason.&rdquo;</em> The device remains the property of the MLS or the manufacturer and may not be transferred to anyone.</p>
       <p>This obligation binds <strong>you</strong> directly, not just your broker &mdash; and it is one of very few rules in the whole rulebook that does. It is also <strong>not in the lockbox vendor&rsquo;s FAQ.</strong> It exists only in the rulebook.</p>
+      <p>We last checked this rule in October 2026, in version 2026C of the rulebook. Ask your broker or the MLS for the current version before you rely on the deadline.</p>
     </div>
   </section>
 
@@ -233,15 +322,15 @@
 
       <div class="jn-scroll">
       <table class="jn-tbl">
-        <caption>Where each question is actually decided. &ldquo;Your contract&rdquo; means your ICA with your brokerage &mdash; read it before you rely on anything here.</caption>
+        <caption>Where each question is actually decided. &ldquo;Your contract&rdquo; means your independent contractor agreement with your brokerage &mdash; read it before you rely on anything here.</caption>
         <thead><tr><th scope="col">Question</th><th scope="col">Decided by</th><th scope="col">What we can tell you</th></tr></thead>
         <tbody>
-          <tr><td>The change of association itself</td><td><strong>NY law / DOS</strong></td><td>Fully settled. Old broker terminates, new broker changes association, $20</td></tr>
-          <tr><td>Your lockbox device</td><td><strong>MLS rule</strong></td><td>Fully settled. Five working days, or 48 hours on request</td></tr>
+          <tr><td>The change of association itself</td><td><strong>NY law / DOS</strong></td><td>Set by the Department of State. Old broker terminates, new broker changes association; the listed fee is $20</td></tr>
+          <tr><td>Your lockbox device</td><td><strong>MLS rule</strong></td><td>Set by the OneKey&reg; MLS rulebook (checked October 2026). Five working days, or 48 hours on request</td></tr>
           <tr><td>Who owns an active listing</td><td>Broker, then contract</td><td>Listings sit with the brokerage. Moving one needs your broker&rsquo;s consent, the seller&rsquo;s consent, and new paperwork at the new firm</td></tr>
           <tr><td>Commission on a deal under contract but not closed</td><td><strong>Your contract</strong></td><td>No MLS or association rule we found addresses this. It is whatever your agreement says, which is why it is worth reading now rather than later</td></tr>
           <tr><td>Whether buyer or seller clients can come with you</td><td>Contract + client agreement</td><td>Exclusive agreements are with the brokerage. A release is possible but it is your broker&rsquo;s decision, and the client has to agree too</td></tr>
-          <tr><td>Your past-client database and contact list</td><td><strong>Your contract</strong> + a DOS regulation</td><td>See the note below &mdash; this one has a regulation behind it and it is stricter than many expect</td></tr>
+          <tr><td>Your past-client database and contact list</td><td><strong>Your contract</strong> + a DOS regulation</td><td>See the note below &mdash; a regulation covers the listing information in it</td></tr>
           <tr><td>Your phone number, email, website, domains</td><td><strong>Your contract</strong></td><td>No law or MLS rule found. Entirely down to what you signed &mdash; and worth settling in writing <em>before</em> you build a brand on an address you do not control</td></tr>
           <tr><td>MLS access during the gap between firms</td><td>MLS rule + its user agreement</td><td>Eligibility is conditional on being affiliated with a Participant, so it lapses by definition. The rulebook does not spell out the consequence, and the agreements that would are not public</td></tr>
           <tr><td>Signage and old-brand marketing</td><td>MLS rule (broker-level)</td><td>Only the listing broker&rsquo;s sign may be on a property. The wind-down rule for MLS-branded material applies to brokers, not to departing agents</td></tr>
@@ -251,7 +340,11 @@
       </div>
 
       <div class="jn-note">
-        <strong>On your client list, specifically.</strong> A New York regulation on brokers and salespersons &mdash; 19 NYCRR 175.14 &mdash; requires a salesperson on termination to turn over to the broker all listing information obtained during the association. As published guidance from the New York State Association of REALTORS&reg; reads it, that covers information the broker gave you, information you copied from the broker&rsquo;s records, <em>and</em> information you acquired yourself while affiliated. We are citing that regulation as quoted in NYSAR&rsquo;s own publication rather than from the regulation text, so treat it as a strong signal to get specific advice, not as our legal conclusion.
+        <strong>On your client list, specifically.</strong> A New York regulation on brokers and salespersons, 19 NYCRR 175.14, says that when a salesperson leaves a broker, the salesperson must &ldquo;forthwith turn over to such broker any and all listing information obtained during his association whether such information was originally given to him by the broker or copied from the records of such broker or acquired by the salesman during his association.&rdquo; The last part covers information you gathered yourself while affiliated. We quote the regulation from the text published by Cornell&rsquo;s Legal Information Institute. Treat it as a strong signal to get specific advice about your own records, not as our legal conclusion.
+      </div>
+
+      <div class="jn-note">
+        <strong>Pending deals and pay.</strong> Under New York&rsquo;s Real Property Law (RPL) &sect;442-a, a salesperson may not receive compensation &ldquo;from any person, other than a duly licensed real estate broker with whom they associated.&rdquo; The statute does not deal with agents who change firms, so how commission on a deal that closes after you leave reaches you depends on your agreement with the broker you are leaving. Get it in writing before you give notice, and take any dispute to your own lawyer.
       </div>
 
       <div class="jn-note">
@@ -264,26 +357,163 @@
     <div class="jn-wrap">
       <h2>The Queens MLS question</h2>
       <p class="jn-lead">Queens is unusual, and it changes the MLS question.</p>
-      <p>Queens straddles two systems: the REBNY Residential Listing Service, which dominates in the Manhattan-adjacent neighbourhoods, and OneKey&reg; MLS, which dominates further out. <strong>An agent is required to join neither.</strong> That is why Queens inventory fragments across two places, and why the question &ldquo;which MLS does your brokerage pay for&rdquo; is a question about a significant annual cost rather than an administrative detail.</p>
-      <p>Ask any brokerage you are talking to which MLS they carry, whether they cover the new-subscriber start-up fee, and what happens if your business crosses the line between the two. Also worth knowing: the Long Island Board of REALTORS&reg; covers Queens, Nassau and Suffolk, but not Brooklyn &mdash; so if you work across that boundary, ask specifically.</p>
+      <p>REBNY&rsquo;s Residential Listing Service (RLS) covers all five boroughs of New York City, Queens included. OneKey&reg; MLS is owned by the Long Island Board of REALTORS&reg; (LIBOR) and the Hudson Gateway Association of REALTORS&reg;, and LIBOR serves Queens, Nassau and Suffolk counties. To use OneKey&reg; MLS you must be a member of a REALTOR&reg; association, and your access runs through a broker who participates in it. Neither system appears on the Department of State&rsquo;s list of requirements for a salesperson licence.</p>
+      <p>Ask any brokerage you are talking to which system it participates in, who pays the start-up and annual fees, and what happens if your business crosses from one system&rsquo;s area into the other&rsquo;s. If you also work outside Queens, ask which association and which system cover that work.</p>
+    </div>
+  </section>
+
+  <section class="jn-sec" id="timeline" aria-labelledby="timeline-h">
+    <div class="jn-wrap">
+      <h2 id="timeline-h">Timeline checklist</h2>
+      <p class="jn-lead">A suggested order, from before you give notice to your first month at the new firm. Where your agreement sets different terms, follow your agreement.</p>
+      <ol class="sw-stages">
+        <li>
+          <h3>Before you give notice</h3>
+          <ul class="sw-items">
+            <li>Read your agreement: the notice period, commission on pending deals, listings, return of property, and any restriction on where you may go or whom you may contact.</li>
+            <li>List your active listings and your deals in contract by address and status only, for your own planning. Do not copy your broker&rsquo;s files.</li>
+            <li>Note your licence expiry date and your MLS and association renewal dates.</li>
+            <li>Ask the brokerage you are considering the <a href="#new-broker">transition questions below</a>, and get its terms in writing.</li>
+            <li>Do not tell clients you are moving until you know what your agreement allows and, if you are a REALTOR&reg;, what the Code of Ethics allows (Standard of Practice 16-20).</li>
+          </ul>
+        </li>
+        <li>
+          <h3>The day you give notice</h3>
+          <ul class="sw-items">
+            <li>Give notice in writing, in the way your agreement requires.</li>
+            <li>Ask your broker to confirm in writing the date your association ends and when they will process the termination with the Department of State.</li>
+            <li>Agree in writing how each listing and each pending deal will be handled. A listing moves to a new firm only if your broker decides to release it and the client agrees.</li>
+            <li>Agree in writing how commission on your pending deals will be paid (RPL &sect;442-a).</li>
+            <li>Arrange to return keys, signs, your lockbox device and any other property of the firm.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>The next five working days</h3>
+          <ul class="sw-items">
+            <li>Return your lockbox or key device. The OneKey&reg; MLS rule requires it by the earlier of five working days after your affiliation ends or 48 hours after a request (rulebook checked October 2026).</li>
+            <li>Log in to eAccessNY and check that your licence record shows the termination.</li>
+            <li>Your new broker performs the change of association; the Department of State lists a $20 fee for each new association.</li>
+            <li>Start your MLS and association transfers at the same time. They do not move with your licence.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Your first 30 days at the new firm</h3>
+          <ul class="sw-items">
+            <li>Update your business cards, email signature, website and social profiles with the new brokerage&rsquo;s name and contact details, and take the old firm&rsquo;s off. Under 19 NYCRR 175.25, a business card shows your business address, your licence type, the brokerage&rsquo;s name and the office telephone number, and an advertisement that names you must also name your broker.</li>
+            <li>Stop advertising any listing you no longer represent. Advertising another broker&rsquo;s exclusive listing needs that broker&rsquo;s permission (19 NYCRR 175.25).</li>
+            <li>Give new clients the agency disclosure form (RPL &sect;443) and the fair housing disclosure notice (19 NYCRR 175.28) under the new firm.</li>
+            <li>Read the new brokerage&rsquo;s Standardized Operating Procedures for prospective homebuyers (RPL &sect;442-h).</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="sw-nudge">
+        <p>Planning a move and want to talk through the order of steps? <a href="/join/contact/" data-rec-cta="switch-to-contact">Request a conversation in writing</a>, or take the <a href="/join/questions-to-ask-a-brokerage/" data-rec-cta="switch-to-questions">38 questions to ask any brokerage</a> to every firm you are considering, ours included.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="jn-sec" id="current-broker" aria-labelledby="current-broker-h">
+    <div class="jn-wrap">
+      <h2 id="current-broker-h">Questions for your current broker</h2>
+      <p class="jn-lead">Because most of the above turns out to be contract rather than law, these questions decide how your move goes. Ask them with your agreement in front of you.</p>
+      <ol class="sw-q">
+        <li>What date will you terminate my association, and when will you process it with the Department of State?</li>
+        <li>Which of my active listings will stay with the firm, and will you consider releasing any of them if the seller asks?</li>
+        <li>How and when will commission on my deals in contract be paid after I leave?</li>
+        <li>Do I owe anything on departure: unpaid fees, advances, chargebacks?</li>
+        <li>What property must I return, and to whom: keys, lockbox device, signs, files?</li>
+        <li>Which accounts are in the firm&rsquo;s name: phone number, email address, CRM, website, domains, social accounts?</li>
+        <li>Does my agreement restrict where I can work or whom I can contact after I leave? If the answer matters, take the clause to your own lawyer.</li>
+        <li>Can I have your answers in writing?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="jn-sec" id="new-broker" aria-labelledby="new-broker-h">
+    <div class="jn-wrap">
+      <h2 id="new-broker-h">Questions for the brokerage you are considering</h2>
+      <p class="jn-lead">Five questions about the move itself. Ask them of every firm you are talking to, ours included.</p>
+      <ol class="sw-q">
+        <li>When can you process my change of association, and what do you need from me?</li>
+        <li>Which MLS and association do you participate in, and who pays the transfer or start-up fees?</li>
+        <li>Will you ask me for client lists or files from my current firm? (Under 19 NYCRR 175.14, listing information stays with the broker you are leaving.)</li>
+        <li>Who here will help me sequence the move so I am not unable to work for longer than necessary?</li>
+        <li>What will my business cards, email and website need to show on day one?</li>
+      </ol>
+      <p>For splits, fees, supervision, training, leads and leaving, take the full <a href="/join/questions-to-ask-a-brokerage/">38 questions to ask any brokerage</a>.</p>
     </div>
   </section>
 
   <section class="jn-sec">
     <div class="jn-wrap">
-      <h2>What to ask before you give notice</h2>
-      <p class="jn-lead">Because most of the above turns out to be contract rather than law, these are the questions that actually determine how your move goes. Take them to your current agreement first, and then to whoever you are considering.</p>
-      <ul>
-        <li>What does my agreement say about commission on deals that are under contract when I leave?</li>
-        <li>What does it say about who releases my listings, and on what timetable?</li>
-        <li>Whose name is on my client database, my CRM, my email address and my domains?</li>
-        <li>Is there anything in it that restricts where I may go, or who I may contact afterwards?</li>
-        <li>Do I owe anything on departure &mdash; unreimbursed costs, fees, chargebacks on paid-out commission?</li>
-        <li>Which MLS and which association am I in, what do they cost, and when do they renew?</li>
-        <li>Where is my lockbox device, and what is the return deadline from the day I leave?</li>
+      <div class="sw-box sw-wont">
+        <h2>What this guide will not tell you to do</h2>
+        <ul>
+          <li>Break your agreement, or work around its notice terms.</li>
+          <li>Copy, export or take records that belong to your broker. 19 NYCRR 175.14 requires listing information to be turned over to the broker when you leave.</li>
+          <li>Ask clients to cancel exclusive agreements with your current firm. For REALTORS&reg;, Standard of Practice 16-20 of the Code of Ethics bars this, before or after you leave.</li>
+          <li>Remove signs or lockboxes from listings without the listing broker&rsquo;s direction.</li>
+          <li>Advertise under your old firm&rsquo;s name after you leave, or under the new firm&rsquo;s name before your association changes. An advertisement that names you must also name your broker (19 NYCRR 175.25), so it should match the firm you are associated with on that day.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="jn-sec" id="returning" aria-labelledby="returning-h">
+    <div class="jn-wrap">
+      <h2 id="returning-h">Returning after a lapse</h2>
+      <p class="jn-lead">If your licence expired while you were away from the business, what the Department of State requires depends on how long ago it expired.</p>
+      <ul class="sw-list">
+        <li><strong>Expired less than two years ago.</strong> You can renew it. You need a sponsoring broker, and your continuing education for the term must be done. If you are joining a different broker, the new broker changes your association first; no termination by your old broker is needed because the licence has expired.</li>
+        <li><strong>Expired more than two years ago.</strong> The Department of State requires you to meet the current education requirements, pass the state exam again, and file a new application and fee. Continuing education is not required to repeat the licensing process.</li>
+        <li><strong>No grace period.</strong> You cannot do work that needs a licence while your licence is expired.</li>
+        <li><strong>The older 75-hour course.</strong> If you apply again and your qualifying course was the older 75-hour salesperson course, the Department of State says you also need a two-hour continuing education course on fair housing and/or implicit bias training.</li>
       </ul>
-      <p class="jn-src"><strong>Sources.</strong> NYS Department of State, salesperson licensing guidance on change of association. OneKey&reg; MLS Rules and Procedures v2026C, Rules 203, 405.6&ndash;405.7, 601, 602, 605. REBNY Residential Listing Service Universal Co-Brokerage Agreement, January 2026, Articles II, III, VIII and X. National Association of REALTORS&reg; Code of Ethics, Standard of Practice 16-20. 19 NYCRR 175.14 as quoted in a New York State Association of REALTORS&reg; publication. Long Island Board of REALTORS&reg; and OneKey&reg; MLS published fee schedules. Retrieved October 2026.</p>
-      <p class="jn-src">This page is general information about process, not legal advice, and it is not a complete statement of the rules. Your independent contractor agreement, your client agreements, and your MLS and association rules govern your situation. Where this page says an answer depends on your contract, that is exactly what it means &mdash; read the document, and take anything consequential to your own counsel.</p>
+    </div>
+  </section>
+
+  <section class="jn-sec cl-print" id="print" aria-labelledby="print-h">
+    <div class="jn-wrap">
+      <h2 id="print-h">Print or save as PDF</h2>
+      <p>The printed version keeps the timeline with a box to tick beside each step, both sets of questions, the date the sources were checked, the sources and the office number.</p>
+      <p class="cl-print-nojs" id="cl-print-nojs">Use your browser&rsquo;s print command to print this page or save it as a PDF.</p>
+      <button type="button" class="cl-print-btn" id="cl-print-btn" hidden>Print or save as PDF</button>
+      <script>
+      (function () {
+        var btn = document.getElementById('cl-print-btn');
+        var hint = document.getElementById('cl-print-nojs');
+        if (!btn || typeof window.print !== 'function') return;
+        btn.hidden = false;
+        if (hint) hint.hidden = true;
+        btn.addEventListener('click', function () { window.print(); });
+      }());
+      </script>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="sources-h">
+    <div class="jn-wrap">
+      <div class="jn-src" id="sources">
+        <h2 class="cl-src-h" id="sources-h">Sources</h2>
+        <p>Each entry gives the date we read it. Where a publisher&rsquo;s own page could not be loaded, we read the Internet Archive&rsquo;s copy of it instead; those sources are marked &ldquo;archive copy&rdquo; with the date the copy was captured.</p>
+        <ul>
+          <li><a href="https://dos.ny.gov/real-estate-salesperson-frequently-asked-questions">NYS Department of State, Real Estate Salesperson Frequently Asked Questions</a> (termination, change of association, renewal, continuing education, eAccessNY and customer service), read 14 December 2026: <a href="https://web.archive.org/web/20260712024133/https://dos.ny.gov/real-estate-salesperson-frequently-asked-questions">archive copy, captured 12 July 2026</a>.</li>
+          <li><a href="https://dos.ny.gov/real-estate-agent">NYS Department of State, Become a Real Estate Salesperson</a> (licence requirements), read 14 December 2026: <a href="https://web.archive.org/web/20260712022746/https://dos.ny.gov/real-estate-agent">archive copy, captured 12 July 2026</a>.</li>
+          <li><a href="https://www.law.cornell.edu/regulations/new-york/19-NYCRR-175.14">19 NYCRR 175.14, Termination of salesman&rsquo;s association with broker</a> (regulation text via Cornell LII), checked 14 December 2026.</li>
+          <li><a href="https://www.law.cornell.edu/regulations/new-york/19-NYCRR-175.25">19 NYCRR 175.25, Advertising</a> (via Cornell LII), checked 14 December 2026.</li>
+          <li><a href="https://www.law.cornell.edu/regulations/new-york/19-NYCRR-175.28">19 NYCRR 175.28, Notification of Fair Housing Laws</a> (via Cornell LII), checked 14 December 2026.</li>
+          <li><a href="https://www.nysenate.gov/legislation/laws/RPP/442-A">New York Real Property Law section 442-a, Compensation of salespersons; restrictions</a> (NY Senate Open Legislation), read 14 December 2026: <a href="https://web.archive.org/web/20251111020439/https://www.nysenate.gov/legislation/laws/RPP/442-A">archive copy, captured 11 November 2025</a>.</li>
+          <li><a href="https://www.nysenate.gov/legislation/laws/RPP/442-H">New York Real Property Law section 442-h</a>, subdivision 4, standardized operating procedures (NY Senate Open Legislation), read 14 December 2026: <a href="https://web.archive.org/web/20251108184910/https://www.nysenate.gov/legislation/laws/RPP/442-H">archive copy, captured 8 November 2025</a>.</li>
+          <li><a href="https://www.nysenate.gov/legislation/laws/RPP/443">New York Real Property Law section 443, Disclosure regarding real estate agency relationship; form</a> (NY Senate Open Legislation), read 14 December 2026: <a href="https://web.archive.org/web/20260118202746/https://www.nysenate.gov/legislation/laws/RPP/443">archive copy, captured 18 January 2026</a>.</li>
+          <li><a href="https://www.nar.realtor/about-nar/governing-documents/code-of-ethics/2026-code-of-ethics-standards-of-practice">National Association of REALTORS&reg;, 2026 Code of Ethics and Standards of Practice</a>, Standard of Practice 16-20, checked 14 December 2026.</li>
+          <li>OneKey&reg; MLS Rules and Procedures, version 2026C, Rules 203, 405.6&ndash;405.7, 601, 602 and 605, last checked in October 2026.</li>
+          <li>REBNY Residential Listing Service Universal Co-Brokerage Agreement, January 2026, Articles II, III, VIII and X, last checked in October 2026.</li>
+          <li><a href="https://corporate.onekeymls.com/join">OneKey&reg; MLS, Join OneKey MLS</a> (membership requirements, ownership and fees for new subscribers), checked 14 December 2026.</li>
+          <li>Long Island Board of REALTORS&reg;, <a href="https://www.lirealtor.com/brokers-agents/about-us/who-we-are">Who We Are</a> (counties served) and <a href="https://www.lirealtor.com/brokers-agents/join-us/faqs">FAQs</a> (OneKey&reg; access through a participating broker), checked 14 December 2026.</li>
+          <li><a href="https://www.rebny.com/rls-faqs/">REBNY, RLS FAQs</a> (coverage of the Residential Listing Service), checked 14 December 2026.</li>
+        </ul>
+        <p>This page is general information about process, not legal advice, and it is not a complete statement of the rules. Your independent contractor agreement, your client agreements, and your MLS and association rules govern your situation. Where this page says an answer depends on your contract, that is exactly what it means &mdash; read the document, and take anything consequential to your own counsel.</p>
+      </div>
     </div>
   </section>
 
