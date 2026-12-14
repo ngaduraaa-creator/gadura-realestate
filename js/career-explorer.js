@@ -20,6 +20,10 @@
  *   - Analytics receive the PATH and the hand-written option VALUES only, and
  *     only because both are strings this repository wrote. They are not
  *     derived from anything the visitor supplied.
+ *   - The page says so, in the hero of /join/explorer/: the guide reports which
+ *     situation and which fixed option is chosen. If track() below ever sends
+ *     anything else, change that sentence in the same commit -- never describe
+ *     this tool as collecting nothing while it sends events.
  *
  * HONESTY — what this tool must never do.
  *   - No compatibility score, match percentage, grade or ranking. There is no

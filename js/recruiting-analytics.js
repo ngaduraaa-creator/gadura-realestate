@@ -6,12 +6,15 @@
  *   2. Client-side validation and honest error states on the enquiry form
  *
  * PRIVACY — the hard rule for this file.
- * No name, email, phone, licence number, free-text message or any other personal
- * detail is ever passed to GA4, placed in a URL, or written to the dataLayer.
- * Events carry the SHAPE of an interaction (which segment, which CTA, whether a
- * select has a value) and never its CONTENT. The site's GA4 property has
- * automatic user-provided-data collection switched on, which makes this stricter
- * than usual: anything put in a parameter here could be retained.
+ * No name, email, phone, licence number, free-text message, form field value or
+ * any other personal detail is ever passed to GA4, placed in a URL, or written to
+ * the dataLayer. Events carry the SHAPE of an interaction (which page, which CTA,
+ * which field failed validation) and never its CONTENT. The site's GA4 property
+ * has been reported to have automatic user-provided-data collection switched on,
+ * which makes this stricter than usual: anything put in a parameter here could be
+ * retained. For the same reason the GA4 tag is deliberately NOT loaded on
+ * /join/contact/, so every event below is inert on that page (track() returns
+ * early when gtag is absent).
  *
  * HONESTY — on naming.
  * The form does a native POST and FormSubmit redirects to /thank-you.html, so
@@ -156,20 +159,12 @@
       btn.textContent = 'Sending…';
     }
 
-    /* An ATTEMPT, not a delivery. See the header comment. The selects carry
-       hand-written option text, no free input, so they are safe to report --
-       but name, email, phone, market and message are never touched. */
-    var pick = function (id) {
-      var el = document.getElementById(id);
-      return el && el.value ? el.value : '(not given)';
-    };
-    track('recruiting_form_submit', {
-      recruiting_segment: SEG,
-      licence_status: pick('rf-licence'),
-      interest: pick('rf-interest'),
-      experience: pick('rf-exp'),
-      closed_sides: pick('rf-sides')
-    });
+    /* An ATTEMPT, not a delivery. See the header comment. No field value of
+       any kind is reported -- not even the select options. They are fixed
+       text, but they describe the person who is sending their name and email
+       in the same submission, and the office already receives them in the
+       enquiry itself. */
+    track('recruiting_form_submit', { recruiting_segment: SEG });
 
     /* Native POST proceeds; FormSubmit redirects to /thank-you.html. If the
        browser is still here after a few seconds the redirect did not happen, so
