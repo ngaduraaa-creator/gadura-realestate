@@ -1,0 +1,314 @@
+[
+ {
+  "id": "P1",
+  "title": "Jan 2027 start, LIBOR + OneKey, nothing else entered",
+  "input": {
+   "month": "2027-01",
+   "licensing": true,
+   "exam_attempts": 1,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": false,
+   "one_time": [],
+   "monthly": [],
+   "annual": [],
+   "living_monthly": 0,
+   "living_months": 0
+  },
+  "expected": {
+   "lines": [
+    [
+     "NYS exam x1",
+     1500
+    ],
+    [
+     "NYS application",
+     6500
+    ],
+    [
+     "LIBOR total fees owed",
+     56250
+    ],
+    [
+     "OneKey start-up",
+     20000
+    ],
+    [
+     "OneKey subscriber fee (prorated)",
+     12500
+    ]
+   ],
+   "flags": [],
+   "published": 96750,
+   "entered": 0,
+   "business_total": 96750,
+   "runway": 0,
+   "with_runway": 96750
+  }
+ },
+ {
+  "id": "P2",
+  "title": "Dec 2026 start: OneKey subscriber fee not published for December",
+  "input": {
+   "month": "2026-12",
+   "licensing": true,
+   "exam_attempts": 1,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": false,
+   "one_time": [],
+   "monthly": [],
+   "annual": [],
+   "living_monthly": 0,
+   "living_months": 0
+  },
+  "expected": {
+   "lines": [
+    [
+     "NYS exam x1",
+     1500
+    ],
+    [
+     "NYS application",
+     6500
+    ],
+    [
+     "LIBOR total fees owed",
+     65333
+    ],
+    [
+     "OneKey start-up",
+     20000
+    ]
+   ],
+   "flags": [
+    "OneKey subscriber fee: month not in published schedule -> enter yourself"
+   ],
+   "published": 93333,
+   "entered": 0,
+   "business_total": 93333,
+   "runway": 0,
+   "with_runway": 93333
+  }
+ },
+ {
+  "id": "P3",
+  "title": "Mar 2027, two exam attempts, brokerage pays MLS",
+  "input": {
+   "month": "2027-03",
+   "licensing": true,
+   "exam_attempts": 2,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": true,
+   "one_time": [],
+   "monthly": [],
+   "annual": [],
+   "living_monthly": 0,
+   "living_months": 0
+  },
+  "expected": {
+   "lines": [
+    [
+     "NYS exam x2",
+     3000
+    ],
+    [
+     "NYS application",
+     6500
+    ],
+    [
+     "LIBOR total fees owed",
+     47083
+    ]
+   ],
+   "flags": [
+    "OneKey: paid by brokerage (confirm in writing)"
+   ],
+   "published": 56583,
+   "entered": 0,
+   "business_total": 56583,
+   "runway": 0,
+   "with_runway": 56583
+  }
+ },
+ {
+  "id": "P4",
+  "title": "Jun 2027, already licensed, test values entered (not typical)",
+  "input": {
+   "month": "2027-06",
+   "licensing": false,
+   "exam_attempts": 1,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": false,
+   "one_time": [],
+   "monthly": [
+    15000,
+    6050
+   ],
+   "annual": [
+    50000
+   ],
+   "living_monthly": 0,
+   "living_months": 0
+  },
+  "expected": {
+   "lines": [
+    [
+     "LIBOR total fees owed",
+     33333
+    ],
+    [
+     "OneKey start-up",
+     20000
+    ],
+    [
+     "OneKey subscriber fee (prorated)",
+     2080
+    ]
+   ],
+   "flags": [],
+   "published": 55413,
+   "entered": 302600,
+   "business_total": 358013,
+   "runway": 0,
+   "with_runway": 358013
+  }
+ },
+ {
+  "id": "P5",
+  "title": "Sep 2027: LIBOR published, OneKey outside schedule",
+  "input": {
+   "month": "2027-09",
+   "licensing": true,
+   "exam_attempts": 1,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": false,
+   "one_time": [],
+   "monthly": [],
+   "annual": [],
+   "living_monthly": 0,
+   "living_months": 0
+  },
+  "expected": {
+   "lines": [
+    [
+     "NYS exam x1",
+     1500
+    ],
+    [
+     "NYS application",
+     6500
+    ],
+    [
+     "LIBOR total fees owed",
+     19583
+    ]
+   ],
+   "flags": [
+    "OneKey start-up: month outside current schedule -> enter yourself",
+    "OneKey subscriber fee: month not in published schedule -> enter yourself"
+   ],
+   "published": 27583,
+   "entered": 0,
+   "business_total": 27583,
+   "runway": 0,
+   "with_runway": 27583
+  }
+ },
+ {
+  "id": "P6",
+  "title": "Oct 2027: no published association or MLS figure",
+  "input": {
+   "month": "2027-10",
+   "licensing": true,
+   "exam_attempts": 1,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": false,
+   "one_time": [],
+   "monthly": [],
+   "annual": [],
+   "living_monthly": 0,
+   "living_months": 0
+  },
+  "expected": {
+   "lines": [
+    [
+     "NYS exam x1",
+     1500
+    ],
+    [
+     "NYS application",
+     6500
+    ]
+   ],
+   "flags": [
+    "LIBOR: month not in published schedule -> enter yourself",
+    "OneKey start-up: month outside current schedule -> enter yourself",
+    "OneKey subscriber fee: month not in published schedule -> enter yourself"
+   ],
+   "published": 8000,
+   "entered": 0,
+   "business_total": 8000,
+   "runway": 0,
+   "with_runway": 8000
+  }
+ },
+ {
+  "id": "P7",
+  "title": "Jan 2027 plus optional living-cost runway (test values)",
+  "input": {
+   "month": "2027-01",
+   "licensing": true,
+   "exam_attempts": 1,
+   "libor": true,
+   "libor_paid_by_brokerage": false,
+   "onekey": true,
+   "onekey_paid_by_brokerage": false,
+   "one_time": [],
+   "monthly": [],
+   "annual": [],
+   "living_monthly": 200000,
+   "living_months": 6
+  },
+  "expected": {
+   "lines": [
+    [
+     "NYS exam x1",
+     1500
+    ],
+    [
+     "NYS application",
+     6500
+    ],
+    [
+     "LIBOR total fees owed",
+     56250
+    ],
+    [
+     "OneKey start-up",
+     20000
+    ],
+    [
+     "OneKey subscriber fee (prorated)",
+     12500
+    ]
+   ],
+   "flags": [],
+   "published": 96750,
+   "entered": 0,
+   "business_total": 96750,
+   "runway": 1200000,
+   "with_runway": 1296750
+  }
+ }
+]

@@ -1,0 +1,329 @@
+#!/usr/bin/env node
+/* Tests for js/join-tools.js and the /join/ tool pages. Plain Node, no dependencies.
+   Run: node scripts/test_join_tools.js        (exit 1 on any mismatch)
+
+   1. Calculator: every case in scripts/fixtures/join_tools_calc.json must match
+      calculate() field by field; validation and status copy as specified.
+   2. Planner: every case in scripts/fixtures/join_tools_planner.json must match plan().
+   3. Privacy (AT-4): the tool scripts make no network requests, use no storage,
+      write nothing into the URL and never use innerHTML.
+   4. Freshness (AT-6): on every /join/ page, no data-valid-to is before the build
+      date and no data-checked is in the future or more than 120 days old.
+      JOIN_TOOLS_BUILD_DATE=YYYY-MM-DD sets the build date (default: today, UTC).
+   When a fee schedule changes, update the page's data-* attributes, then the
+   planner fixture and REFERENCE_SCHEDULE below, from the publisher's figures. */
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+
+var ROOT = path.resolve(__dirname, '..');
+var T = require(path.join(ROOT, 'js', 'join-tools.js'));
+var MAX_CHECK_AGE_DAYS = 120;
+
+var passed = 0;
+var failed = 0;
+
+function canon(v) {
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  if (v && typeof v === 'object') {
+    return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+  }
+  return JSON.stringify(v);
+}
+function check(name, ok, detail) {
+  if (ok) { passed += 1; return; }
+  failed += 1;
+  console.log('FAIL ' + name + (detail ? '\n     ' + detail : ''));
+}
+function same(name, got, want) {
+  check(name, canon(got) === canon(want), 'got  ' + canon(got) + '\n     want ' + canon(want));
+}
+function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
+function exists(rel) { return fs.existsSync(path.join(ROOT, rel)); }
+function fixture(name) { return JSON.parse(read(path.join('scripts', 'fixtures', name))); }
+
+/* ------------------------------------------------------------ calculator */
+
+var calcCases = fixture('join_tools_calc.json');
+check('calculator fixture has 32 cases', calcCases.length === 32, 'found ' + calcCases.length);
+calcCases.forEach(function (c) { same('calc ' + c.case.id, T.calculate(c.case), c.expected); });
+
+var V_MESSAGES = {
+  V01: 'Enter your expected gross commission income for the year.',
+  V02: 'Enter only the share you would keep, for example 70 (not 70/30).',
+  V03: 'Your share must be between 0 and 100.',
+  V04: 'Enter a whole number of transactions, for example 8.',
+  V05: 'Enter 0 or more.',
+  V06: 'Enter how many transactions you expect. Arrangement 2 charges a fee per transaction.',
+  V07: 'Too many decimal places. Enter it like 85000.50 or 92.5k.',
+  V08: 'Enter a number, for example 85000 or 85k.',
+  V09: 'Enter an amount up to $100,000,000.',
+  V10: 'Enter the share of each commission you would keep, for example 70.',
+  V11: 'Use a dot for cents, for example 85000.50.',
+  V12: 'Too many decimal places. Enter it like 85000.50 or 92.5k.'
+};
+calcCases.filter(function (c) { return c.case.id.charAt(0) === 'V'; }).forEach(function (c) {
+  var errors = T.calculate(c.case).errors || [];
+  check('message ' + c.case.id + ' has one error', errors.length === 1, JSON.stringify(errors));
+  if (errors.length) same('message ' + c.case.id, T.errorMessage(errors[0], T.feeArrangementName(c.case)), V_MESSAGES[c.case.id]);
+});
+
+// Every code/field pair in spec 14 section 5.2.
+[
+  ['arr1.share:negative', 'Enter 0 or more.'],
+  ['arr1.share:decimals', 'Use no more than 2 decimal places, for example 72.5.'],
+  ['arr1.share:not_a_number', 'Enter a percentage, for example 70 or 72.5.'],
+  ['count:negative', 'Enter 0 or more.'],
+  ['count:not_a_number', 'Enter a whole number, for example 8.'],
+  ['count:too_large', 'Enter 1,000 transactions or fewer.'],
+  ['arr2.cap:too_large', 'Enter an amount up to $100,000,000.'],
+  ['arr3.fee:too_large', 'Enter an amount up to $1,000,000.'],
+  ['arr1.monthly:too_large', 'Enter an amount up to $1,000,000.'],
+  ['arr1.annual:too_large', 'Enter an amount up to $10,000,000.'],
+  ['shared4:too_large', 'Enter an amount up to $10,000,000.'],
+  ['shared1:comma_decimal', 'Use a dot for cents, for example 85000.50.'],
+  ['arr2.monthly:not_a_number', 'Enter a number, for example 85000 or 85k.']
+].forEach(function (p) { same('message ' + p[0], T.errorMessage(p[0], 'X'), p[1]); });
+
+function byId(id) { return calcCases.filter(function (c) { return c.case.id === id; })[0].case; }
+
+same('status TC20', T.statusText(T.calculate(byId('TC20'))),
+  'Example A: you would keep about $63,000 of $90,000 after brokerage costs (70.0%). ' +
+  'Example B: you would keep about $72,000 of $90,000 after brokerage costs (80.0%). That is about $9,000 more than Example A. ' +
+  'Example C: you would keep about $83,100 of $90,000 after brokerage costs (92.3%). That is about $20,100 more than Example A.');
+same('status TC07', T.statusText(T.calculate(byId('TC07'))),
+  'Arrangement 1: brokerage costs would be about $4,200 more than your commission income.');
+same('status less than', T.statusText(T.calculate({ gci: '100000', count: '1', arrangements: [{ share: '80' }, { share: '70' }] })),
+  'Arrangement 1: you would keep about $80,000 of $100,000 after brokerage costs (80.0%). ' +
+  'Arrangement 2: you would keep about $70,000 of $100,000 after brokerage costs (70.0%). That is about $10,000 less than Arrangement 1.');
+same('status same', T.statusText(T.calculate({ gci: '100000', count: '1', arrangements: [{ share: '80' }, { share: '80' }] })),
+  'Arrangement 1: you would keep about $80,000 of $100,000 after brokerage costs (80.0%). ' +
+  'Arrangement 2: you would keep about $80,000 of $100,000 after brokerage costs (80.0%). That is the same as Arrangement 1.');
+
+// Cap status texts (spec 14 section 7).
+function capOf(id, i) { return T.capText(T.calculate(byId(id)).results[i || 0]); }
+same('cap reached TC03', capOf('TC03'), 'Cap reached at about $80,000 of commission income.');
+same('cap not reached TC04', capOf('TC04'), 'Cap not reached. You would reach it at about $80,000 of commission income.');
+same('cap none TC01', capOf('TC01'), 'No cap entered');
+same('cap zero TC11', capOf('TC11'), 'Cap of $0: no split paid');
+same('cap 100% TC05', capOf('TC05'), 'Not applicable: you keep 100%');
+same('cap reached exactly TC10 A2', capOf('TC10', 1), 'Cap reached at about $120,000 of commission income.');
+same('notice zero cap', T.noticeText('arr1:zero_cap'), 'A cap of $0 means you pay no split at all. If there is no cap, leave the cap blank.');
+same('notice cap at 100%', T.noticeText('arr1:cap_ignored_at_100'), 'A cap has no effect when you keep 100%.');
+
+// Unit tests the spec asks for in section 7.
+var zero = T.calculate({ gci: '50000', count: '0', arrangements: [{ share: '70', fee: '300' }] });
+same('zero transactions with a fee: notice', zero.notices, ['gci_with_zero_transactions']);
+same('zero transactions with a fee: no fees', zero.results[0].cents.transaction_fees, 0);
+same('zero transactions notice text', T.noticeText('gci_with_zero_transactions'),
+  'You entered commission income but 0 transactions, so no per-transaction fees are counted.');
+same('no notice without a fee', T.calculate({ gci: '50000', count: '0', arrangements: [{ share: '70' }] }).notices, []);
+
+var even = T.calculate({ gci: '1000', count: '', arrangements: [{ share: '100', annual: '1000' }] });
+same('kept exactly $0', even.results[0].cents.kept_after_brokerage, 0);
+same('kept exactly $0: status', T.statusText(even), 'Arrangement 1: brokerage costs would equal your commission income.');
+
+var gap = { gci: '90000', count: '5', arrangements: [{ share: '70' }, { name: 'Offer B' }, { share: '80' }] };
+same('empty added arrangement left out', T.calculate(gap).results.map(function (r) { return r.arrangement; }), [1, 3]);
+same('empty added arrangement listed', T.skippedArrangements(gap), [2]);
+same('empty arrangement notice', T.emptyText(2), 'Arrangement 2 is empty and was left out.');
+same('first arrangement is always in use', T.calculate({ gci: '1', count: '', arrangements: [{}] }).errors, ['arr1.share:required']);
+
+var evil = '<img src=x onerror=alert(1)>';
+var shown = T.calculate({ gci: '90000', count: '1', arrangements: [{ name: evil, share: '70' }] });
+same('name kept as typed (rendered with textContent)', shown.results[0].name, evil);
+check('name appears literally in the status sentence', T.statusText(shown).indexOf(evil + ': you would keep') === 0);
+
+var twins = T.calculate({ gci: '90000', count: '1', arrangements: [{ name: 'Offer', share: '70' }, { name: 'Offer', share: '80' }] });
+same('repeated names are numbered', T.labels(twins.results), ['Arrangement 1 (Offer)', 'Arrangement 2 (Offer)']);
+same('blank name falls back', T.calculate({ gci: '1', count: '', arrangements: [{ name: '   ', share: '1' }] }).results[0].name, 'Arrangement 1');
+
+// Spec 14 section 5.1 examples.
+['85000', '85,000', '$85,000.50', '8,50,000', '150k', '92.5k', '1.25 million', '85000 USD', '85000 dollars'].forEach(function (s) {
+  check('money accepts ' + s, T.parseMoney(s, T.LIMITS.gci).state === 'ok', JSON.stringify(T.parseMoney(s, T.LIMITS.gci)));
+});
+[['-5000', 'negative'], ['85,50', 'comma_decimal'], ['85000.505', 'decimals'], ['92.5555k', 'decimals'],
+  ['1e5', 'not_a_number'], ['+500', 'not_a_number'], ['(500)', 'not_a_number'], ['.5', 'not_a_number'],
+  ['1234567890', 'too_large'], ['\u22125', 'negative']].forEach(function (p) {
+  same('money rejects ' + p[0], T.parseMoney(p[0], T.LIMITS.gci).code, p[1]);
+});
+same('money 92.5k in cents', T.parseMoney('92.5k', T.LIMITS.gci).value, 9250000);
+same('money 1.25 million in cents', T.parseMoney('1.25 million', T.LIMITS.gci).value, 125000000);
+same('money $85,000.50 in cents', T.parseMoney('$85,000.50', T.LIMITS.gci).value, 8500050);
+same('money 0.5k in cents', T.parseMoney('0.5k', T.LIMITS.fee).value, 50000);
+['70', '72.5', '75%', '80 percent', '0', '100'].forEach(function (s) {
+  check('percent accepts ' + s, T.parsePercent(s).state === 'ok', JSON.stringify(T.parsePercent(s)));
+});
+same('percent 72.5 in basis points', T.parsePercent('72.5').value, 7250);
+[['70/30', 'split_format'], ['101', 'over_100'], ['72.555', 'decimals'], ['-5', 'negative']].forEach(function (p) {
+  same('percent rejects ' + p[0], T.parsePercent(p[0]).code, p[1]);
+});
+same('money symbol alone is not blank', T.parseMoney('$', T.LIMITS.gci).code, 'not_a_number');
+same('count comma alone is not blank', T.parseCount(',').code, 'not_a_number');
+same('count leading zeros (digits only, at most 1,000)', T.parseCount('00001').value, 1);
+same('count 1,000', T.parseCount('1,000').value, 1000);
+same('count 8', T.parseCount('8').value, 8);
+[['2.5', 'not_whole'], ['-1', 'negative'], ['ten', 'not_a_number'], ['1001', 'too_large']].forEach(function (p) {
+  same('count rejects ' + p[0], T.parseCount(p[0]).code, p[1]);
+});
+
+// Display rules (spec 14 section 6).
+same('round half up at the cent', T.roundDiv(10001 * 5000, 10000), 5001);
+same('round half away from zero', [T.roundDiv(123450, 100), T.roundDiv(-123450, 100)], [1235, -1235]);
+same('negative dollars use U+2212', T.formatDollars(-123450), '\u2212$1,235');
+same('differences', [T.formatDiff(2040000), T.formatDiff(-300000), T.formatDiff(0)], ['+$20,400', '\u2212$3,000', '$0']);
+same('percent tenths', [T.formatPercentTenths(948), T.formatPercentTenths(-420), T.formatPercentTenths(null)], ['94.8%', '\u221242.0%', '\u2014']);
+same('cents to the cent', [T.formatCents(96750), T.formatCents(5), T.formatCents(129675000)], ['$967.50', '$0.05', '$1,296,750.00']);
+
+/* --------------------------------------------------------------- planner */
+
+/* The published figures the planner fixture was computed from (spec 13 section 4.2,
+   checked 2026-12-14). The page carries the same figures as data-* attributes. */
+var REFERENCE_SCHEDULE = {
+  exam: 1500,
+  application: 6500,
+  libor: {
+    '2026-10': 74500, '2026-11': 69917, '2026-12': 65333, '2027-01': 56250, '2027-02': 51667, '2027-03': 47083,
+    '2027-04': 42500, '2027-05': 37917, '2027-06': 33333, '2027-07': 28750, '2027-08': 24167, '2027-09': 19583
+  },
+  onekeySub: { '2027-01': 12500, '2027-02': 10416, '2027-03': 8232, '2027-04': 6248, '2027-05': 4164, '2027-06': 2080 },
+  onekeyStartup: {
+    '2026-12': 20000, '2027-01': 20000, '2027-02': 20000, '2027-03': 20000, '2027-04': 20000, '2027-05': 20000, '2027-06': 20000
+  }
+};
+var LINE_LABELS = {
+  application: 'NYS application', libor: 'LIBOR total fees owed',
+  'onekey-startup': 'OneKey start-up', 'onekey-sub': 'OneKey subscriber fee (prorated)'
+};
+var FLAG_LABELS = {
+  'libor-paid': 'LIBOR: paid by brokerage (confirm in writing)',
+  'libor-unpublished': 'LIBOR: month not in published schedule -> enter yourself',
+  'onekey-paid': 'OneKey: paid by brokerage (confirm in writing)',
+  'onekey-startup-unpublished': 'OneKey start-up: month outside current schedule -> enter yourself',
+  'onekey-sub-unpublished': 'OneKey subscriber fee: month not in published schedule -> enter yourself'
+};
+
+function asFixture(out) {
+  return {
+    lines: out.lines.map(function (l) {
+      return [l.key === 'exam' ? 'NYS exam x' + l.attempts : LINE_LABELS[l.key], l.cents];
+    }),
+    flags: out.flags.map(function (f) { return FLAG_LABELS[f] || f; }),
+    published: out.published, entered: out.entered, business_total: out.business_total,
+    runway: out.runway, with_runway: out.with_runway
+  };
+}
+
+var plannerCases = fixture('join_tools_planner.json');
+check('planner fixture has 7 cases', plannerCases.length === 7, 'found ' + plannerCases.length);
+function runPlanner(label, schedule) {
+  plannerCases.forEach(function (c) { same(label + ' ' + c.id, asFixture(T.plan(c.input, schedule)), c.expected); });
+}
+runPlanner('planner (reference schedule)', REFERENCE_SCHEDULE);
+
+var withPaidDues = T.plan({ month: '2027-01', licensing: false, libor: true, libor_paid_by_brokerage: true, onekey: false,
+  one_time: [], monthly: [], annual: [] }, REFERENCE_SCHEDULE);
+same('planner: dues paid by brokerage are excluded', [withPaidDues.published, withPaidDues.flags], [0, ['libor-paid']]);
+
+var rows = [
+  { fee: 'dos-exam', cents: '1500' },
+  { fee: 'libor', month: '2027-01', cents: '56250', validTo: '2027-09-30' },
+  { fee: 'onekey-sub', month: '2027-01', cents: '12500', validTo: '2027-06-30' },
+  { fee: 'onekey-sub', cents: '12500', validTo: '2027-06-30' }
+];
+same('schedule keeps rows still valid', T.scheduleFrom(rows, '2027-06-30').onekeySub, { '2027-01': 12500 });
+same('schedule drops rows past data-valid-to', T.scheduleFrom(rows, '2027-07-01').onekeySub, {});
+same('schedule keeps rows with no end date', T.scheduleFrom(rows, '2030-01-01').exam, 1500);
+same('planner months start this month', T.plannerMonths(REFERENCE_SCHEDULE, '2027-05'), ['2027-05', '2027-06', '2027-07', '2027-08', '2027-09']);
+
+same('planner message: attempts', T.plannerMessage('attempts', 'required'),
+  "Enter how many times you expect to sit the exam (1 or more), or tick 'I am already licensed'.");
+same('planner message: attempts zero', T.plannerMessage('attempts', 'zero'),
+  "Enter how many times you expect to sit the exam (1 or more), or tick 'I am already licensed'.");
+same('planner message: monthly amount too large', T.plannerMessage('amount', 'too_large', T.PLANNER_LIMITS.monthly),
+  'Enter an amount up to $1,000,000.');
+
+/* ------------------------------------------------- privacy (AT-4) */
+
+var SCRIPTS = ['js/join-tools.js', 'js/commission-calculator.js', 'js/first-year-planner.js'];
+var BANNED = [
+  ['fetch(', /\bfetch\s*\(/], ['XMLHttpRequest', /XMLHttpRequest/], ['sendBeacon', /sendBeacon/],
+  ['WebSocket', /WebSocket/], ['EventSource', /EventSource/], ['localStorage', /localStorage/],
+  ['sessionStorage', /sessionStorage/], ['indexedDB', /indexedDB/], ['document.cookie', /document\.cookie/],
+  ['caches', /\bcaches\./], ['history.pushState/replaceState', /history\.(?:push|replace)State/],
+  ['location writes', /location(?:\.(?:search|hash|href|pathname))?\s*=(?!=)|location\.(?:assign|replace|reload)\s*\(/],
+  ['innerHTML', /innerHTML/], ['outerHTML', /outerHTML/], ['insertAdjacentHTML', /insertAdjacentHTML/],
+  ['document.write', /document\.write/], ['eval', /\beval\s*\(|new Function/], ['script or image injection', /createElement\(\s*['"](?:script|img|iframe|link)/],
+  ['analytics', /gtag|dataLayer/], ['console', /console\./]
+];
+SCRIPTS.forEach(function (rel) {
+  if (!exists(rel)) return;
+  var code = read(rel);
+  var hits = BANNED.filter(function (b) { return b[1].test(code); }).map(function (b) { return b[0]; });
+  check('AT-4 privacy ' + rel, hits.length === 0, 'found: ' + hits.join(', '));
+});
+check('AT-4 js/join-tools.js present', exists('js/join-tools.js'));
+
+/* ------------------------------------------------- freshness (AT-6) */
+
+var BUILD_DATE = process.env.JOIN_TOOLS_BUILD_DATE || new Date().toISOString().slice(0, 10);
+function isoDay(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  var t = Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
+  return new Date(t).toISOString().slice(0, 10) === s ? t / 86400000 : null;
+}
+check('AT-6 build date is a date', isoDay(BUILD_DATE) !== null, BUILD_DATE);
+
+function htmlFiles(dir) {
+  var out = [];
+  fs.readdirSync(path.join(ROOT, dir)).forEach(function (name) {
+    var rel = path.join(dir, name);
+    if (fs.statSync(path.join(ROOT, rel)).isDirectory()) out = out.concat(htmlFiles(rel));
+    else if (/\.html$/.test(name)) out.push(rel);
+  });
+  return out;
+}
+function attrs(tag) {
+  var out = {};
+  tag.replace(/\s(data-[a-z-]+)="([^"]*)"/g, function (m, k, v) { out[k] = v; return m; });
+  return out;
+}
+function dataTags(html) {
+  var out = [];
+  html.replace(/<[a-z]+\b[^>]*\sdata-(?:checked|valid-to|cents)="[^"]*"[^>]*>/g, function (tag) { out.push(attrs(tag)); return tag; });
+  return out;
+}
+
+var today = isoDay(BUILD_DATE);
+var pagesWithFigures = [];
+htmlFiles('join').forEach(function (rel) {
+  var tags = dataTags(read(rel));
+  if (!tags.length) return;
+  pagesWithFigures.push(rel);
+  tags.forEach(function (a, i) {
+    var where = rel + ' figure ' + (i + 1) + ' (' + (a['data-fee'] || '?') + ' ' + (a['data-month'] || '') + ')';
+    var checked = isoDay(a['data-checked'] || '');
+    check('AT-6 ' + where + ': data-checked is a date', checked !== null, String(a['data-checked']));
+    if (checked !== null && today !== null) {
+      check('AT-6 ' + where + ': checked date not in the future', checked <= today, a['data-checked'] + ' > ' + BUILD_DATE);
+      check('AT-6 ' + where + ': checked within ' + MAX_CHECK_AGE_DAYS + ' days', today - checked <= MAX_CHECK_AGE_DAYS,
+        a['data-checked'] + ' is ' + (today - checked) + ' days before ' + BUILD_DATE + '; re-check the source and update data-checked');
+    }
+    if (a['data-valid-to'] !== undefined) {
+      var until = isoDay(a['data-valid-to']);
+      check('AT-6 ' + where + ': data-valid-to is a date', until !== null, a['data-valid-to']);
+      check('AT-6 ' + where + ': data-valid-to not before the build date', until === null || today === null || until >= today,
+        a['data-valid-to'] + ' < ' + BUILD_DATE + '; replace the expired schedule with the current one');
+    }
+    if (a['data-cents'] !== undefined) {
+      check('AT-6 ' + where + ': amount is whole cents', /^\d+$/.test(a['data-cents']), a['data-cents']);
+      check('AT-6 ' + where + ': source is an https link', /^https:\/\/\S+$/.test(a['data-source'] || ''), String(a['data-source']));
+    }
+  });
+});
+
+console.log((failed ? 'FAIL' : 'PASS') + ': ' + passed + ' checks passed, ' + failed + ' failed' +
+  ' (calculator cases ' + calcCases.length + ', planner cases ' + plannerCases.length +
+  ', pages with dated figures ' + pagesWithFigures.length + ', build date ' + BUILD_DATE + ')');
+process.exit(failed ? 1 : 0);
