@@ -9,7 +9,7 @@
   if (!T || !tool || !tool.closest) return;
 
   var F = ['label', 'share', 'cap', 'fee', 'monthly', 'annual'];
-  // Spec 14 section 9: invented values, shown only with the "Example only" banner.
+  // Invented values, shown only with the "Example only" banner.
   var EXAMPLE = {
     'calc-gci': '90000', 'calc-count': '9', 'calc-own-label-1': 'Marketing (example)', 'calc-own-amount-1': '4000',
     'calc-a1-label': 'Example A', 'calc-a1-share': '70',
