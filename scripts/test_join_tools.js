@@ -46,7 +46,7 @@ function fixture(name) { return JSON.parse(read(path.join('scripts', 'fixtures',
 /* ------------------------------------------------------------ calculator */
 
 var calcCases = fixture('join_tools_calc.json');
-check('calculator fixture has 32 cases', calcCases.length === 32, 'found ' + calcCases.length);
+check('calculator fixture has 35 cases', calcCases.length === 35, 'found ' + calcCases.length);
 calcCases.forEach(function (c) { same('calc ' + c.case.id, T.calculate(c.case), c.expected); });
 
 var V_MESSAGES = {
@@ -61,7 +61,10 @@ var V_MESSAGES = {
   V09: 'Enter an amount up to $100,000,000.',
   V10: 'Enter the share of each commission you would keep, for example 70.',
   V11: 'Use a dot for cents, for example 85000.50.',
-  V12: 'Too many decimal places. Enter it like 85000.50 or 92.5k.'
+  V12: 'Too many decimal places. Enter it like 85000.50 or 92.5k.',
+  V13: 'Enter a number, for example 85000 or 85k.',
+  V14: 'Enter a number, for example 85000 or 85k.',
+  V15: 'Enter a number, for example 85000 or 85k.'
 };
 calcCases.filter(function (c) { return c.case.id.charAt(0) === 'V'; }).forEach(function (c) {
   var errors = T.calculate(c.case).errors || [];
@@ -123,6 +126,12 @@ same('no notice without a fee', T.calculate({ gci: '50000', count: '0', arrangem
 var even = T.calculate({ gci: '1000', count: '', arrangements: [{ share: '100', annual: '1000' }] });
 same('kept exactly $0', even.results[0].cents.kept_after_brokerage, 0);
 same('kept exactly $0: status', T.statusText(even), 'Arrangement 1: brokerage costs would equal your commission income.');
+same('no income and no costs: status', T.statusText(T.calculate({ gci: '0', count: '0', arrangements: [{ share: '70', fee: '100' }] })),
+  'Enter commission income above $0 to see a comparison.');
+same('no income, costs in one arrangement: status',
+  T.statusText(T.calculate({ gci: '0', count: '0', arrangements: [{ share: '70' }, { share: '70', monthly: '150' }] })),
+  'Arrangement 1: $0 of commission income and no brokerage costs. ' +
+  'Arrangement 2: brokerage costs would be about $1,800 more than your commission income. That is about $1,800 less than Arrangement 1.');
 
 var gap = { gci: '90000', count: '5', arrangements: [{ share: '70' }, { name: 'Offer B' }, { share: '80' }] };
 same('empty added arrangement left out', T.calculate(gap).results.map(function (r) { return r.arrangement; }), [1, 3]);
@@ -140,31 +149,41 @@ same('repeated names are numbered', T.labels(twins.results), ['Arrangement 1 (Of
 same('blank name falls back', T.calculate({ gci: '1', count: '', arrangements: [{ name: '   ', share: '1' }] }).results[0].name, 'Arrangement 1');
 
 // Spec 14 section 5.1 examples.
-['85000', '85,000', '$85,000.50', '8,50,000', '150k', '92.5k', '1.25 million', '85000 USD', '85000 dollars'].forEach(function (s) {
+['85000', '85,000', '$85,000.50', '8,50,000', '150k', '92.5k', '1.25 million', '85000 USD', '85000 dollars',
+  'USD 85000', '$85,000 USD', '85 000', '1,000,000', '12,34,567', '150 k'].forEach(function (s) {
   check('money accepts ' + s, T.parseMoney(s, T.LIMITS.gci).state === 'ok', JSON.stringify(T.parseMoney(s, T.LIMITS.gci)));
 });
 [['-5000', 'negative'], ['85,50', 'comma_decimal'], ['85000.505', 'decimals'], ['92.5555k', 'decimals'],
   ['1e5', 'not_a_number'], ['+500', 'not_a_number'], ['(500)', 'not_a_number'], ['.5', 'not_a_number'],
-  ['1234567890', 'too_large'], ['\u22125', 'negative']].forEach(function (p) {
+  ['1234567890', 'too_large'], ['\u22125', 'negative'], ['-$5000', 'negative'],
+  // Nothing typed among the digits is dropped silently: each of these is an error, not a different amount.
+  ['1usd5', 'not_a_number'], ['8$5,000', 'not_a_number'], ['85$000', 'not_a_number'], ['8 5', 'not_a_number'],
+  ['8 5,000', 'not_a_number'], ['1,000,', 'not_a_number'], ['1,,000', 'not_a_number'], [',1000', 'not_a_number'],
+  ['1,2345', 'not_a_number'], ['1,5k', 'not_a_number'], ['1.5,000', 'not_a_number']].forEach(function (p) {
   same('money rejects ' + p[0], T.parseMoney(p[0], T.LIMITS.gci).code, p[1]);
 });
 same('money 92.5k in cents', T.parseMoney('92.5k', T.LIMITS.gci).value, 9250000);
 same('money 1.25 million in cents', T.parseMoney('1.25 million', T.LIMITS.gci).value, 125000000);
 same('money $85,000.50 in cents', T.parseMoney('$85,000.50', T.LIMITS.gci).value, 8500050);
 same('money 0.5k in cents', T.parseMoney('0.5k', T.LIMITS.fee).value, 50000);
-['70', '72.5', '75%', '80 percent', '0', '100'].forEach(function (s) {
+same('money 85 000 in cents', T.parseMoney('85 000', T.LIMITS.gci).value, 8500000);
+same('money 12,34,567 in cents', T.parseMoney('12,34,567', T.LIMITS.gci).value, 123456700);
+['70', '72.5', '75%', '75 %', '80 percent', '0', '100'].forEach(function (s) {
   check('percent accepts ' + s, T.parsePercent(s).state === 'ok', JSON.stringify(T.parsePercent(s)));
 });
 same('percent 72.5 in basis points', T.parsePercent('72.5').value, 7250);
-[['70/30', 'split_format'], ['101', 'over_100'], ['72.555', 'decimals'], ['-5', 'negative']].forEach(function (p) {
+[['70/30', 'split_format'], ['101', 'over_100'], ['72.555', 'decimals'], ['-5', 'negative'],
+  ['7%0', 'not_a_number'], ['7 0', 'not_a_number'], ['%70', 'not_a_number']].forEach(function (p) {
   same('percent rejects ' + p[0], T.parsePercent(p[0]).code, p[1]);
 });
 same('money symbol alone is not blank', T.parseMoney('$', T.LIMITS.gci).code, 'not_a_number');
 same('count comma alone is not blank', T.parseCount(',').code, 'not_a_number');
 same('count leading zeros (digits only, at most 1,000)', T.parseCount('00001').value, 1);
 same('count 1,000', T.parseCount('1,000').value, 1000);
+same('count 1 000', T.parseCount('1 000').value, 1000);
 same('count 8', T.parseCount('8').value, 8);
-[['2.5', 'not_whole'], ['-1', 'negative'], ['ten', 'not_a_number'], ['1001', 'too_large']].forEach(function (p) {
+[['2.5', 'not_whole'], ['-1', 'negative'], ['ten', 'not_a_number'], ['1001', 'too_large'],
+  ['1,0', 'not_a_number'], ['1 2', 'not_a_number'], ['1,00', 'not_a_number']].forEach(function (p) {
   same('count rejects ' + p[0], T.parseCount(p[0]).code, p[1]);
 });
 

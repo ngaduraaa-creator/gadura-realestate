@@ -1481,5 +1481,62 @@
     "gci:decimals"
    ]
   }
+ },
+ {
+  "case": {
+   "id": "V13",
+   "title": "Currency letters inside the digits",
+   "gci": "1usd5",
+   "count": "5",
+   "shared": [],
+   "arrangements": [
+    {
+     "share": "70"
+    }
+   ]
+  },
+  "expected": {
+   "errors": [
+    "gci:not_a_number"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "V14",
+   "title": "Dollar sign inside the digits",
+   "gci": "8$5,000",
+   "count": "5",
+   "shared": [],
+   "arrangements": [
+    {
+     "share": "70"
+    }
+   ]
+  },
+  "expected": {
+   "errors": [
+    "gci:not_a_number"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "V15",
+   "title": "Trailing comma after a thousands group",
+   "gci": "1,000,",
+   "count": "5",
+   "shared": [],
+   "arrangements": [
+    {
+     "share": "70"
+    }
+   ]
+  },
+  "expected": {
+   "errors": [
+    "gci:not_a_number"
+   ]
+  }
  }
 ]

@@ -45,13 +45,28 @@
     return a < 0 ? -q : q;
   }
 
+  // Digit grouping: a space between two digits counts as a comma, and commas must
+  // form thousands groups (85,000) or Indian groups (8,50,000). Returns the
+  // string with the grouping removed, or null when the grouping is not valid.
+  function ungroup(raw, groups) {
+    var s = raw.replace(/(\d)\s+(?=\d)/g, '$1,').replace(/\s/g, '');
+    var whole = s.replace(/[^\d,].*$/, '');
+    if (whole.indexOf(',') !== -1 && !groups.test(whole)) return null;
+    return whole.replace(/,/g, '') + s.slice(whole.length);
+  }
+  var GROUPS = /^\d{1,3}(,\d{3})+$|^\d{1,2}(,\d{2})*,\d{3}$/;
+  var THOUSANDS = /^\d{1,3}(,\d{3})+$/;
+
   function parseMoney(raw, max) {
     var t = str(raw).toLowerCase();
-    var s = t.replace(/\$|usd|dollars?|\s/g, '');
     if (t === '') return EMPTY;
+    // A currency sign or code may only come first, and a currency word only last.
+    // Anything else among the digits is an error, never silently dropped.
+    var s = t.replace(/^(\$|usd)/, '').replace(/(\$|usd|dollars?)$/, '').trim();
     if (/^[-\u2212]/.test(s)) return err('negative');
-    if (/,\d{1,2}$/.test(s)) return err('comma_decimal');
-    var m = /^(\d+)(?:\.(\d+))?(k|thousand|m|mil|million)?$/.exec(s.replace(/,/g, ''));
+    if (/,\d{1,2}$/.test(s.replace(/\s/g, ''))) return err('comma_decimal');
+    var plain = ungroup(s, GROUPS);
+    var m = plain === null ? null : /^(\d+)(?:\.(\d+))?(k|thousand|m|mil|million)?$/.exec(plain);
     if (!m) return err('not_a_number');
     var frac = m[2] || '';
     var dp = !m[3] ? 2 : m[3] === 'k' || m[3] === 'thousand' ? 3 : 6;
@@ -66,7 +81,10 @@
     var t = str(raw);
     if (t === '') return EMPTY;
     if (t.indexOf('/') !== -1) return err('split_format');
-    var s = t.toLowerCase().replace(/%|percent|\s/g, '');
+    // The percent sign or word may only come last; a space between digits is an error.
+    var s = t.toLowerCase().replace(/(%|percent)$/, '').trim();
+    if (/\d\s+\d/.test(s)) return err('not_a_number');
+    s = s.replace(/\s/g, '');
     if (/^[-\u2212]/.test(s)) return err('negative');
     if (/^\d+\.\d{3,}$/.test(s)) return err('decimals');
     if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return err('not_a_number');
@@ -77,8 +95,9 @@
 
   function parseCount(raw, max) {
     var t = str(raw);
-    var s = t.replace(/[,\s]/g, '');
     if (t === '') return EMPTY;
+    var s = ungroup(t, THOUSANDS);
+    if (s === null) return err('not_a_number');
     if (/^\d+\.\d*$/.test(s)) return err('not_whole');
     if (/^[-\u2212]/.test(s)) return err('negative');
     if (!/^\d+$/.test(s)) return err('not_a_number');
@@ -206,6 +225,10 @@
   }
 
   function statusText(out) {
+    // With $0 of income and no costs anywhere there is nothing to compare.
+    if (out.results.every(function (r) { return r.cents.gci === 0 && r.cents.brokerage_total === 0; })) {
+      return 'Enter commission income above $0 to see a comparison.';
+    }
     var names = labels(out.results);
     var parts = [];
     out.results.forEach(function (r, i) {
@@ -214,7 +237,8 @@
       parts.push(names[i] + (R > 0 ? ': you would keep about ' + r.display.kept_after_brokerage + ' of ' +
         formatDollars(r.cents.gci) + ' after brokerage costs (' + r.display.effective_share + ').'
         : R < 0 ? ': brokerage costs would be about ' + formatDollars(-R) + ' more than your commission income.'
-          : ': brokerage costs would equal your commission income.'));
+          : r.cents.brokerage_total > 0 ? ': brokerage costs would equal your commission income.'
+            : ': $0 of commission income and no brokerage costs.'));
       if (i) {
         parts.push(D ? 'That is about ' + formatDollars(Math.abs(D)) + (D > 0 ? ' more' : ' less') + ' than ' + names[0] + '.'
           : 'That is the same as ' + names[0] + '.');
