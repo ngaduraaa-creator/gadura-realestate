@@ -63,7 +63,7 @@ Parameters are hand-written labels or values read from the URL path.
 
 `cta_location` values: `top`, `sticky-bar`, `page-end`, `explorer-path-new`,
 `explorer-path-experienced`, `explorer-path-switching`, `explorer-path-team`,
-`faq-answer`, `form-error`, `join-invite`, `legal-footer`.
+`faq-answer`, `form-error`, `form-after`, `join-invite`, `legal-footer`.
 
 What the counts mean:
 
