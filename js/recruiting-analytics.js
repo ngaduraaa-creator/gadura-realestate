@@ -42,11 +42,12 @@
 
   /* Which funnel page is this? Derived from the path only -- never from
      anything the visitor typed. /join/faq/ and /join/faq/index.html are the
-     same page, so a trailing index.html is dropped first. */
+     same page, so a trailing index.html is dropped first. Slugs are lower-case
+     letters, digits and hyphens (first-90-days has digits). */
   function segment() {
     var p = window.location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '');
     if (p === '/join') return 'hub';
-    var m = p.match(/^\/join\/([a-z-]+)$/);
+    var m = p.match(/^\/join\/([a-z0-9-]+)$/);
     return m ? m[1] : 'other';
   }
 
@@ -80,7 +81,10 @@
     'new-agents': true,
     'experienced-agents': true,
     'switch-brokerages': true,
-    'faq': true
+    'faq': true,
+    'commission-calculator': true,
+    'questions-to-ask-a-brokerage': true,
+    'first-90-days': true
   };
   if (SEG !== 'other') {
     track('recruitment_page_view', { page_type: SEG });

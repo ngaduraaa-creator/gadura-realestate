@@ -34,8 +34,10 @@ Do not add, without a written owner release:
 - Each page has a call block near the top of the main content (`.jn-call`) and
   a call bar fixed to the bottom of small screens (`.jn-callbar`, shown at
   760px wide and below). The Career Explorer ends each of its four paths with a
-  call block (`.jn-call-path`). Their CSS is the last `<style>` block in each
-  page's `<head>`; keep the seven copies identical.
+  call block (`.jn-call-path`), and the commission calculator and the
+  first-year planner show one more call button with their results. Their CSS
+  is the last `<style>` block in each page's `<head>`; keep the ten copies
+  identical.
 - The call bar must stay a plain bar: no close button, no animation, no
   overlay. The page CSS pads the bottom of the page so the bar never covers the
   footer, and hides the bar while a form field has focus or the menu is open.
@@ -57,8 +59,8 @@ Parameters are hand-written labels or values read from the URL path.
 
 | Event | Sent when | Parameters |
 |---|---|---|
-| `recruitment_page_view` | a `/join/` page loads | `page_type`: `hub`, `explorer`, `new-agents`, `experienced-agents`, `switch-brokerages`, `faq`, `contact` |
-| `recruitment_resource_view` | one of the four guides (`explorer`, `new-agents`, `experienced-agents`, `switch-brokerages`) or the FAQ loads | `resource`: the same slug |
+| `recruitment_page_view` | a `/join/` page loads | `page_type`: `hub`, `explorer`, `new-agents`, `experienced-agents`, `switch-brokerages`, `faq`, `commission-calculator`, `questions-to-ask-a-brokerage`, `first-90-days`, `contact` |
+| `recruitment_resource_view` | a guide, tool or checklist loads: `explorer`, `new-agents`, `experienced-agents`, `switch-brokerages`, `faq`, `commission-calculator`, `questions-to-ask-a-brokerage`, `first-90-days` | `resource`: the same slug |
 | `recruitment_phone_click` | a `tel:` link is tapped | `cta_location`, `page_type` |
 | `recruitment_callback_request` | the `/join/contact/` form passes validation and submits | `page_type` |
 | `recruiting_page_view` | a `/join/` page loads | `recruiting_segment` |
@@ -66,9 +68,23 @@ Parameters are hand-written labels or values read from the URL path.
 | `recruiting_form_start`, `recruiting_form_error`, `recruiting_form_submit` | the `/join/contact/` form is used | `recruiting_segment`; on error also `invalid_count` and `invalid_fields` (field names, never values) |
 | `recruiting_explorer_ready`, `recruiting_segment_selected`, `recruiting_explorer_refined`, `recruiting_cta_click` | the Career Explorer is used | `recruiting_segment`, `cta`; refinements add `path` and `question` (fixed identifiers). The option chosen is never sent. |
 
-`cta_location` values: `top`, `sticky-bar`, `page-end`, `explorer-path-new`,
-`explorer-path-experienced`, `explorer-path-switching`, `explorer-path-team`,
-`faq-answer`, `form-error`, `form-after`, `join-invite`, `legal-footer`.
+`page_type` and `resource` are the slug in the page's URL path
+(`/join/<slug>/`): lower-case letters, digits and hyphens. Anything else is
+reported as `other`. A new page sends `recruitment_resource_view` only once its
+slug is in the `RESOURCES` map in `js/recruiting-analytics.js`; add it there
+and to the table above in the same commit.
+
+`cta_location` values: `top`, `sticky-bar`, `page-end`, `tool-result`,
+`explorer-path-new`, `explorer-path-experienced`, `explorer-path-switching`,
+`explorer-path-team`, `faq-answer`, `form-error`, `form-after`, `join-invite`,
+`legal-footer`.
+
+A `data-rec-cta` label decides the event name: a label starting `segment-` is
+sent as `recruiting_segment_selected`, one starting `resource-` or containing
+`-to-` as `resource_to_recruiting_click`, and any other as
+`recruiting_cta_click`. Most labels contain `-to-`, including links from one
+guide or tool to another, so read reports by the `cta` parameter, not by the
+event name.
 
 What the counts mean:
 
@@ -94,19 +110,51 @@ Where events run:
   `about.html` and `meet-the-agents.html` do not load GA4; their link is marked
   but not measured. Do not add an analytics tag to a page just for this.
 
+## Tools
+
+The commission calculator (`/join/commission-calculator/`) and the first-year
+planner (on `/join/new-agents/`) run entirely in the browser. Their arithmetic
+is in `js/join-tools.js`. After any change to a tool, its page or a fee, run
+`node scripts/test_join_tools.js`; it needs no dependencies.
+
+- Tools on `/join/` must not make network requests, use storage, write values
+  into the URL or send typed values to analytics.
+- The tools send no analytics event of their own: no tool-use event, and
+  nothing anyone types or chooses in them. The page events above still run on
+  their pages.
+- Tool fields have no `name` attribute and sit in a form with no `action`, so
+  nothing is submitted. Do not add a field that asks for a name, email address,
+  phone number or licence number: a page that collects personal details does
+  not load GA4.
+- Calculator and planner presets must never contain any brokerage's real
+  terms, including Gadura's. Example values must be labelled as invented.
+- Every published fee is stored once, as `data-*` attributes on its visible
+  table row or cell: `data-fee` and `data-cents`, with `data-source`,
+  `data-checked` and, when the publisher's schedule has an end date,
+  `data-valid-to` (plus `data-captured` when the source was read through an
+  archive copy). Do not copy fee values into scripts.
+- When a fee is re-checked, change the visible amount and its `data-*`
+  attributes together, and set `data-checked` to the date a person read the
+  source. The page's "Figures checked on" date is the oldest `data-checked`.
+  The test fails once any `data-valid-to` date has passed or any
+  `data-checked` date is more than 120 days old.
+
 ## Approval state
 
 Tracked outside this repository, in the war-room register. Ask the owner.
 
 ## Build
 
-The seven pages share chrome and were assembled from `thank-you.html` (PR #110).
-Edit the HTML directly; there is no build step. Keep the shared header and the
-legal footer byte-identical across all seven, and the GA4 block byte-identical
-on the six pages that carry it.
+The ten pages are `/join/` and, under it, `explorer/`, `new-agents/`,
+`experienced-agents/`, `switch-brokerages/`, `faq/`, `contact/`,
+`commission-calculator/`, `questions-to-ask-a-brokerage/` and `first-90-days/`.
+They share chrome first assembled from `thank-you.html` (PR #110). Edit the HTML
+directly; there is no build step. Keep the shared header and the legal footer
+byte-identical across all ten, and the GA4 block byte-identical on the nine
+pages that carry it (every page except `/join/contact/`).
 
 The legal footer is a copy of the site's current footer: the block from
 `<!-- GRE_LEGAL_FOOTER_START -->` to `<!-- GRE_LEGAL_FOOTER_END -->` in
 `thank-you.html`, markers included. Do not edit it here. Whenever the site's
-footer changes, these seven pages change with it, byte for byte, in the same
+footer changes, these ten pages change with it, byte for byte, in the same
 commit; the markers are there so a footer sweep finds them.

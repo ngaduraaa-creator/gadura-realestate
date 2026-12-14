@@ -404,7 +404,10 @@ if (naStated) {
   same(NEW_AGENTS + ': "Figures checked on" text matches its datetime', naStated[2], longDate(naStated[1]));
 }
 check(NEW_AGENTS + ': planner heading', naHtml.indexOf('<h2 id="first-year-planner">Plan your own first year</h2>') !== -1);
-check(NEW_AGENTS + ': questions anchor for the planner link', naHtml.indexOf('id="questions-to-ask"') !== -1);
+check('join/questions-to-ask-a-brokerage/index.html exists', exists('join/questions-to-ask-a-brokerage/index.html'));
+check(NEW_AGENTS + ': planner result links to the questions page',
+  naHtml.indexOf('<a href="/join/questions-to-ask-a-brokerage/" data-rec-cta="planner-to-questions">') !== -1);
+check(NEW_AGENTS + ': keeps its #questions-to-ask section', naHtml.indexOf('id="questions-to-ask"') !== -1);
 check(NEW_AGENTS + ': the fixed $1,136 floor is gone', !/\$1,136|\$1,111|\$225\b/.test(naHtml));
 check(NEW_AGENTS + ': worked examples match the planner', naHtml.indexOf('<strong>$967.50</strong>') !== -1 &&
   naHtml.indexOf('<strong>$933.33</strong>') !== -1);
@@ -425,6 +428,8 @@ toolPage(CALC, calcHtml, {
   tool: 'calc-tool', form: 'calc-form', script: 'js/commission-calculator.js',
   ctas: ['calc-to-contact', 'calc-to-questions', 'calc-to-planner']
 });
+check(CALC + ': links to the questions page',
+  calcHtml.indexOf('<a href="/join/questions-to-ask-a-brokerage/" data-rec-cta="calc-to-questions">') !== -1);
 function headStyles(html) { return html.split('</head>')[0].match(/<style>[\s\S]*?<\/style>/g) || []; }
 same(CALC + ': tool CSS is the same block as on ' + NEW_AGENTS, headStyles(calcHtml)[1], headStyles(naHtml)[1]);
 [1, 2, 3].forEach(function (k) {
