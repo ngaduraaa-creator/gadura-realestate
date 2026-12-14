@@ -62,7 +62,7 @@ FORBIDDEN = [
     (r"guarantee[ds]? (?:rent|payment)|government[- ]guaranteed|gov't guaranteed|guarantees the rest|government-backed check",
      "guarantee wording"),
     (r"vacanc(?:y|ies) fast|rent it out fast|fill(?:s)? (?:the unit|vacancies) faster|immediately match", "speed wording"),
-    (r"within 24 hours|same[- ]day|right away", "response-time wording"),
+    (r"(?<!must be fixed )within 24 hours|same[- ]day|right away", "response-time wording"),
     (r"motivated to (?:maintain|sign)", "renter generalisation"),
     (r"household composition", "screening wording"),
     (r"\b40x\b|650\+", "screening figure without a source"),
@@ -71,7 +71,7 @@ FORBIDDEN = [
     (r"local law 152", "citation for CO detectors"),
     (r"guarantor services", "service wording not used on these pages"),
     (r"free help", "service wording not used on these pages"),
-    (r"income requirement|same written (?:\w+ )?criteria|criteria (?:will |would )?(?:be |are |is )?applied to every applicant"
+    (r"(?<!not add a minimum-)income requirement|same written (?:\w+ )?criteria|criteria (?:will |would )?(?:be |are |is )?applied to every applicant"
      r"|apply (?:it|them) the same way", "screening rule without a source"),
     (r"235-f", "citation not used on these pages"),
     (r"in most cases, yes|most well-maintained", "reassurance without a source"),
@@ -228,6 +228,17 @@ RULE_FIXTURES = [
     ("status comment", CLEAN.replace("<body>", "<body><!-- TODO: confirm item 3 -->"), "status wording"),
     ("text mention without sms line", CLEAN.replace("Call or email us.", "Call, text or email us."), "mentions texting"),
     ("sms link without sms line", CLEAN.replace("</p></body>", '<a href="sms:+10000000000">Text</a></p></body>'), "mentions texting"),
+    ("response promise in meta description", CLEAN.replace("Rules with sources.", "We reply to every owner within 24 hours."), "response-time wording"),
+    ("repair promise in meta description", CLEAN.replace("Rules with sources.", "Repairs will be fixed within 24 hours of notice."), "response-time wording"),
+    ("minimum-income rule in meta description", CLEAN.replace("Rules with sources.", "Landlords may add a minimum-income requirement."), "screening rule without a source"),
+]
+# Sourced regulatory wording that FORBIDDEN must not flag: the Section 8 landlord guide quotes both rules with citations.
+# FORBIDDEN is the same list on the visible, JSON-LD and meta paths; content_checks applies it to meta, so test there.
+ALLOWED_FIXTURES = [
+    ("HUD repair deadline", CLEAN.replace("Rules with sources.", "Life-threatening deficiencies must be fixed within 24 hours of notice (24 CFR 982.404)."),
+     "response-time wording"),
+    ("NYC minimum-income rule", CLEAN.replace("Rules with sources.", "You may not add a minimum-income requirement (NYC Admin. Code 8-107)."),
+     "screening rule without a source"),
 ]
 
 
@@ -238,7 +249,11 @@ def rule_selftests(fails: list[str]) -> int:
         got = content_checks("fixture/bad.html", src, False)
         if not any(expect in g for g in got):
             fails.append(f"rule selftest: '{label}' not caught (expected a '{expect}' failure, got {got})")
-    return 1 + len(RULE_FIXTURES)
+    for label, src, unexpected in ALLOWED_FIXTURES:
+        got = content_checks("fixture/ok.html", src, False)
+        if any(unexpected in g for g in got):
+            fails.append(f"rule selftest: '{label}' wrongly flagged ({got})")
+    return 1 + len(RULE_FIXTURES) + len(ALLOWED_FIXTURES)
 
 
 def region(src: str, name: str) -> list[str]:
