@@ -39,9 +39,10 @@
   }
 
   /* Which funnel page is this? Derived from the path only -- never from
-     anything the visitor typed. */
+     anything the visitor typed. /join/faq/ and /join/faq/index.html are the
+     same page, so a trailing index.html is dropped first. */
   function segment() {
-    var p = window.location.pathname.replace(/\/+$/, '');
+    var p = window.location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '');
     if (p === '/join') return 'hub';
     var m = p.match(/^\/join\/([a-z-]+)$/);
     return m ? m[1] : 'other';
@@ -65,6 +66,35 @@
           ? 'resource_to_recruiting_click'
           : 'recruiting_cta_click');
     track(evName, { recruiting_segment: SEG, cta: label });
+  }, { passive: true });
+
+  /* ------------------------------------------------ recruitment_* events */
+  /* The names the recruiting measurement plan uses, sent alongside the
+     recruiting_* events above, which keep working. Every parameter is a
+     hand-written label or a value taken from the URL path. Documented in
+     docs/JOIN_EDITING.md. */
+  var RESOURCES = {
+    'explorer': true,
+    'new-agents': true,
+    'experienced-agents': true,
+    'switch-brokerages': true,
+    'faq': true
+  };
+  if (SEG !== 'other') {
+    track('recruitment_page_view', { page_type: SEG });
+    if (RESOURCES[SEG]) track('recruitment_resource_view', { resource: SEG });
+  }
+
+  /* A tap on any phone link. Each recruiting tel: link names its place in a
+     data-rec-call attribute; the shared legal footer's link is not marked, so
+     it is named from where it sits. A tap only means the dialler was offered:
+     it is not a connected call, and nothing here can tell the difference. */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+    if (!a) return;
+    var where = a.getAttribute('data-rec-call') ||
+      (a.closest('footer') ? 'legal-footer' : 'unlabelled');
+    track('recruitment_phone_click', { cta_location: where, page_type: SEG });
   }, { passive: true });
 
   /* ----------------------------------------------------------------- form */
@@ -165,6 +195,11 @@
        in the same submission, and the office already receives them in the
        enquiry itself. */
     track('recruiting_form_submit', { recruiting_segment: SEG });
+
+    /* The measurement plan's name for the same moment: a submit that passed
+       validation. Still an attempt rather than a delivery, and still no field
+       values. Inert while GA4 is not loaded on /join/contact/. */
+    track('recruitment_callback_request', { page_type: SEG });
 
     /* Native POST proceeds; FormSubmit redirects to /thank-you.html. If the
        browser is still here after a few seconds the redirect did not happen, so
