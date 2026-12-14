@@ -39,6 +39,11 @@ Do not add, without a written owner release:
 - The call bar must stay a plain bar: no close button, no animation, no
   overlay. The page CSS pads the bottom of the page so the bar never covers the
   footer, and hides the bar while a form field has focus or the menu is open.
+  Field focus is detected twice: CSS `:has()`, and a `jn-field-focus` class on
+  `<html>` that `js/recruiting-analytics.js` sets for browsers without `:has()`.
+- Reduced motion: under `prefers-reduced-motion: reduce` nothing on these pages
+  moves on hover or focus and nothing scrolls smoothly. That block lives in the
+  same shared CSS; keep it there.
 - Give every recruiting `tel:` link a `data-rec-call` attribute naming where it
   sits (values below). The shared legal footer's link is left unmarked and is
   reported as `legal-footer`.

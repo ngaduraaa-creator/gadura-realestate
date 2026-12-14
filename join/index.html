@@ -161,10 +161,13 @@
       html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       html.nav-open .jn-callbar{display:none}
       body:has(input:focus,select:focus,textarea:focus) .jn-callbar{display:none}
+      html.jn-field-focus .jn-callbar{display:none}
     }
     @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
       .jn-call .jn-call-num,.jn-btn-call{transition:none}
       .jn-btn-call:hover,.jn-btn-call:focus-visible{transform:none}
+      .jn-path,.jn-card,.jn-btn{transition:none;transform:none!important}
     }
   </style>
 </head>

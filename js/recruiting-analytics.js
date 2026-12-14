@@ -3,7 +3,8 @@
  *
  * Two jobs, deliberately in one file because they share the form element:
  *   1. GA4 events for the recruiting funnel
- *   2. Client-side validation and honest error states on the enquiry form
+ *   2. Client-side validation and honest error states on the enquiry form,
+ *      including keeping the small-screen call bar off a field being typed in
  *
  * PRIVACY — the hard rule for this file.
  * No name, email, phone, licence number, free-text message, form field value or
@@ -25,6 +26,10 @@
   'use strict';
 
   var hasGtag = function () { return typeof window.gtag === 'function'; };
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 
   function track(name, params) {
     if (!hasGtag()) return;
@@ -93,6 +98,19 @@
       (a.closest('footer') ? 'legal-footer' : 'unlabelled');
     track('recruitment_phone_click', { cta_location: where, page_type: SEG });
   }, { passive: true });
+
+  /* ------------------------------------------------ call bar and fields */
+  /* The small-screen call bar hides while a form field has focus, so it never
+     sits over the field being typed in. The page CSS does this with :has();
+     this class does the same in browsers without :has(). */
+  var docEl = document.documentElement;
+  document.addEventListener('focusin', function (ev) {
+    var t = ev.target;
+    if (t && t.matches && t.matches('input, select, textarea')) docEl.classList.add('jn-field-focus');
+  });
+  document.addEventListener('focusout', function () {
+    docEl.classList.remove('jn-field-focus');
+  });
 
   /* ----------------------------------------------------------------- form */
   var form = document.getElementById('rec-form');
@@ -167,7 +185,9 @@
       ev.preventDefault();
       if (summary) summary.hidden = false;
       bad[0].focus();
-      if (bad[0].scrollIntoView) bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (bad[0].scrollIntoView) {
+        bad[0].scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
       track('recruiting_form_error', {
         recruiting_segment: SEG,
         /* A COUNT and the field NAMES -- never the values the visitor typed. */
