@@ -142,6 +142,10 @@ is in `js/join-tools.js`. After any change to a tool, its page or a fee, run
   source. The page's "Figures checked on" date is the oldest `data-checked`.
   The test fails once any `data-valid-to` date has passed or any
   `data-checked` date is more than 120 days old.
+- On any `/join/` page, a "Figures checked on" stamp must not be newer than a
+  check date stated anywhere on the page ("checked", "read" or "retrieved").
+  When sources were checked on different dates, write "Figures checked between
+  <month year> and <date>" instead. The test enforces both.
 
 ## Approval state
 

@@ -519,6 +519,47 @@ if (exampleSrc) {
   });
 }
 
+/* -------------------------------------------- check-date stamps on every page */
+
+// A "Figures checked on <date>" stamp must not be newer than any check date the page
+// states, and a "Figures checked between <month> and <date>" stamp must span them all.
+function textOf(html) {
+  return (html.split('</head>')[1] || '')
+    .replace(/<!-- GRE_LEGAL_FOOTER_START -->[\s\S]*?<!-- GRE_LEGAL_FOOTER_END -->/, ' ')
+    .replace(/<script\b[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+}
+function checkMentions(text) {
+  var out = [];
+  var re = new RegExp('\\b(?:[Cc]hecked|[Rr]etrieved|[Rr]ead)(?: on| in)? (?:(\\d{1,2}) )?(' + MONTH_NAMES.join('|') + ') (\\d{4})', 'g');
+  text.replace(re, function (m, d, mon, y) {
+    var month = y + '-' + String(101 + MONTH_NAMES.indexOf(mon)).slice(1);
+    out.push({ text: m, month: month, day: d ? month + '-' + String(100 + Number(d)).slice(1) : null });
+    return m;
+  });
+  return out;
+}
+var stampedPages = 0;
+htmlFiles('join').forEach(function (rel) {
+  var html = read(rel);
+  var on = /Figures checked on <time datetime="(\d{4}-\d{2}-\d{2})">/.exec(html);
+  var between = new RegExp('Figures checked between (' + MONTH_NAMES.join('|') + ') (\\d{4}) and <time datetime="(\\d{4}-\\d{2}-\\d{2})">').exec(html);
+  if (!on && !between) return;
+  stampedPages += 1;
+  var mentions = checkMentions(textOf(html));
+  var from = on ? on[1].slice(0, 7) : between[2] + '-' + String(101 + MONTH_NAMES.indexOf(between[1])).slice(1);
+  var to = on ? on[1] : between[3];
+  check(rel + ': states at least one check date', mentions.length > 0);
+  mentions.forEach(function (x) {
+    var older = on ? (x.day ? x.day < on[1] : x.month < from) : x.month < from;
+    check(rel + ': "' + x.text + '" is not older than the page stamp', !older, 'stamp ' + (on ? on[1] : from + ' to ' + to));
+    check(rel + ': "' + x.text + '" is not after the stamp', (x.day || x.month) <= to, 'stamp ends ' + to);
+  });
+  if (between) {
+    check(rel + ': the stamp starts at the oldest stated check', mentions.some(function (x) { return x.month === from; }), from);
+  }
+});
+check('pages with a "Figures checked" stamp', stampedPages === 4, 'found ' + stampedPages);
+
 /* ------------------------------------------- no personal details on GA4 pages */
 
 // A /join/ page that loads GA4 must not ask for personal details (docs/JOIN_EDITING.md,
