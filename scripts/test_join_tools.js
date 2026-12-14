@@ -417,6 +417,84 @@ toolPage(NEW_AGENTS, naHtml, {
   tool: 'fyp-tool', form: 'fyp-form', script: 'js/first-year-planner.js', ctas: ['planner-to-contact', 'planner-to-questions']
 });
 
+/* ---------------------------------------- calculator page (spec 14 sections 2-13) */
+
+var CALC = 'join/commission-calculator/index.html';
+var calcHtml = read(CALC);
+toolPage(CALC, calcHtml, {
+  tool: 'calc-tool', form: 'calc-form', script: 'js/commission-calculator.js',
+  ctas: ['calc-to-contact', 'calc-to-questions', 'calc-to-planner']
+});
+function headStyles(html) { return html.split('</head>')[0].match(/<style>[\s\S]*?<\/style>/g) || []; }
+same(CALC + ': tool CSS is the same block as on ' + NEW_AGENTS, headStyles(calcHtml)[1], headStyles(naHtml)[1]);
+[1, 2, 3].forEach(function (k) {
+  ['legend', 'label', 'share', 'cap', 'fee', 'monthly', 'annual'].forEach(function (f) {
+    check(CALC + ': has #calc-a' + k + '-' + f, calcHtml.indexOf(' id="calc-a' + k + '-' + f + '"') !== -1);
+  });
+  check(CALC + ': arrangement ' + k + (k === 1 ? ' shown' : ' hidden until added'),
+    calcHtml.indexOf('<fieldset class="jt-set" id="calc-a' + k + '"' + (k === 1 ? '>' : ' hidden>')) !== -1);
+  if (k > 1) check(CALC + ': remove button ' + k, calcHtml.indexOf('data-remove="' + k + '">Remove arrangement ' + k + '<') !== -1);
+});
+for (var own = 1; own <= 6; own++) {
+  check(CALC + ': own cost line ' + own, calcHtml.indexOf(' id="calc-own-label-' + own + '"') !== -1 &&
+    calcHtml.indexOf(' id="calc-own-amount-' + own + '"') !== -1);
+}
+// Exact copy: disclaimers D1-D5 (section 10), privacy note (11.2), CTA lead-in and C8 (13).
+var CALC_COPY = {
+  D1: 'This calculator does arithmetic on numbers you type. It is not an offer, it does not describe Gadura Real Estate&rsquo;s ' +
+    'terms or any other brokerage&rsquo;s terms, and it does not predict what you will earn.',
+  D2: 'These are estimates before taxes and before any costs you did not enter. Real agreements can include terms this ' +
+    'calculator does not model. Read the agreement and ask the brokerage to confirm every figure in writing.',
+  D3: 'Nothing here is a promise or guarantee of income, transactions, leads or results, at Gadura Real Estate or anywhere else.',
+  D4: 'Gadura Real Estate does not publish commission terms on this website. If you want ours, ask the supervising broker directly.',
+  D5: 'Example only. These numbers are invented to show how the arithmetic works. They are not typical, they are not Gadura ' +
+    'Real Estate&rsquo;s terms, and they are not any real brokerage&rsquo;s terms.',
+  privacy: 'What you type stays in this browser tab. Nothing is sent to us or anyone else, and nothing is saved.',
+  footnote: 'Amounts are rounded to the nearest dollar and percentages to one decimal place, each on its own, so rows may not add up exactly.',
+  lead: 'Comparing arrangements is easier with real numbers. We do not publish our terms on this page; ask us directly.',
+  C8: 'Questions about this guide, or about joining Gadura?'
+};
+Object.keys(CALC_COPY).forEach(function (k) {
+  check(CALC + ': copy ' + k + ' appears once', calcHtml.split(CALC_COPY[k]).length === 2);
+});
+var limits = calcHtml.indexOf('<div class="jn-note jt-stack" id="calc-limits">');
+check(CALC + ': D2-D4 sit in the always-visible limits note', limits !== -1 && ['D2', 'D3', 'D4'].every(function (k) {
+  var at = calcHtml.indexOf(CALC_COPY[k]);
+  return at > limits && at < calcHtml.indexOf('id="calc-cta"');
+}));
+check(CALC + ': D1 sits before the tool', calcHtml.indexOf(CALC_COPY.D1) < calcHtml.indexOf('id="calc-tool"'));
+check(CALC + ': example banner hidden until the example is shown', calcHtml.indexOf('<p class="jt-banner" id="calc-banner" hidden>' + CALC_COPY.D5) !== -1);
+var calcText = calcHtml.split('</head>')[1]
+  .replace(/<!-- GRE_LEGAL_FOOTER_START -->[\s\S]*?<!-- GRE_LEGAL_FOOTER_END -->/, ' ')
+  .replace(/<script\b[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
+check(CALC + ': no "best", "#1", "top" or "recommended"', !/\bbest\b|#1|\btop\b|recommended/i.test(calcText), calcText.match(/\bbest\b|#1|\btop\b|recommended/gi));
+check(CALC + ': "guarantee" only in D3', (calcText.match(/guarantee/gi) || []).length === 1);
+// The example lives only in the script, and it is the TC20 set the fixture checks.
+var exampleSrc = /var EXAMPLE = (\{[\s\S]*?\});/.exec(read('js/commission-calculator.js'));
+check('calculator example defined in the script', !!exampleSrc);
+if (exampleSrc) {
+  var EX = JSON.parse(exampleSrc[1].replace(/'/g, '"'));
+  var tc20 = byId('TC20');
+  same('calculator example is the TC20 set', {
+    gci: EX['calc-gci'], count: EX['calc-count'], shared: [EX['calc-own-amount-1']],
+    arrangements: [1, 2, 3].map(function (k) {
+      var a = {};
+      ['label', 'share', 'cap', 'fee', 'monthly', 'annual'].forEach(function (f) {
+        var v = EX['calc-a' + k + '-' + f];
+        if (v !== undefined) a[f === 'label' ? 'name' : f] = v;
+      });
+      return a;
+    })
+  }, { gci: tc20.gci, count: tc20.count, shared: tc20.shared, arrangements: tc20.arrangements });
+  check('calculator example labels its own cost as an example', /\(example\)$/.test(EX['calc-own-label-1']));
+  Object.keys(EX).forEach(function (id) {
+    check(CALC + ': example field #' + id + ' exists', calcHtml.indexOf(' id="' + id + '"') !== -1);
+  });
+  ['Example A', 'Example B', 'Example C', 'Marketing (example)'].forEach(function (v) {
+    check(CALC + ': example value only in the script: ' + v, calcHtml.indexOf(v) === -1);
+  });
+}
+
 console.log((failed ? 'FAIL' : 'PASS') + ': ' + passed + ' checks passed, ' + failed + ' failed' +
   ' (calculator cases ' + calcCases.length + ', planner cases ' + plannerCases.length +
   ', pages with dated figures ' + pagesWithFigures.length + ', build date ' + BUILD_DATE + ')');
