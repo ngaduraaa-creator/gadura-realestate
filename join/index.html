@@ -52,8 +52,6 @@
     .jn-offer ul{margin:0;padding-left:1.15rem}
     .jn-offer li{margin:0 0 11px;line-height:1.66}
     .jn-offer li:last-child{margin-bottom:0}
-    .jn-hero-call{display:inline-block;margin-top:10px;font-size:.95rem;opacity:.93}
-    .jn-hero-call a{color:inherit;font-weight:700;text-decoration:underline}
     .jn-plain{background:#f8f9fb;border-left:4px solid #00A651;border-radius:0 12px 12px 0;padding:22px 24px;margin:24px 0 0;max-width:72ch}
     .jn-plain h3{margin:0 0 12px;font-size:1.04rem;color:#1B2A6B}
     .jn-plain ul{margin:0;padding-left:1.15rem;line-height:1.8}
@@ -140,6 +138,35 @@
 </script>
 <!-- GRE_GA4_END -->
 
+  <style>
+    /* Phone-first call block, end-of-path call block and small-screen call bar.
+       Recruiting pages only. Every tel: link dials the office line and shows the
+       number it dials (scripts/dgp/test_phone_consistency.py). */
+    .jn-call{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;color:#0f1c2e;border-left:5px solid #00A651;border-radius:0 14px 14px 0;padding:16px 20px;margin:26px 0 0;max-width:660px;box-shadow:0 6px 22px rgba(10,20,60,.18)}
+    .jn-call .jn-call-line{flex:1 1 250px;margin:0;max-width:none;font-size:1.04rem;line-height:1.5;font-weight:600;color:#1B2A6B}
+    .jn-call .jn-call-num{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:10px;background:#007d3c;color:#fff;font-size:1.32rem;font-weight:800;line-height:1.2;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+    .jn-call .jn-call-num:hover{background:#00612f;color:#fff}
+    .jn-call .jn-call-num:focus-visible{outline:3px solid #1B2A6B;outline-offset:3px;background:#00612f;color:#fff}
+    .jn-call-path{margin-top:30px;background:#f8f9fb;border:1px solid #dde3ec;border-left:5px solid #00A651;box-shadow:none}
+    .jn-btn-call{background:#007d3c;font-size:1.18rem;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+    .jn-btn-call:hover,.jn-btn-call:focus-visible{background:#00612f}
+    .jn-callbar{display:none}
+    @media (max-width:760px){
+      .jn-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#1B2A6B;color:#fff;box-shadow:0 -4px 16px rgba(5,12,40,.25)}
+      .jn-callbar p{margin:0;max-width:none;font-size:.88rem;line-height:1.3;font-weight:600;color:#fff}
+      .jn-callbar a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:9px;background:#007d3c;color:#fff;font-size:1rem;font-weight:800;text-decoration:none;white-space:nowrap}
+      .jn-callbar a:hover{background:#00612f;color:#fff}
+      .jn-callbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+      html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+      html.nav-open .jn-callbar{display:none}
+      body:has(input:focus,select:focus,textarea:focus) .jn-callbar{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .jn-call .jn-call-num,.jn-btn-call{transition:none}
+      .jn-btn-call:hover,.jn-btn-call:focus-visible{transform:none}
+    }
+  </style>
 </head>
 <body>
 
@@ -173,11 +200,15 @@
       <h1>A Queens brokerage that will tell you how the move actually works.</h1>
       <p class="jn-sub"><strong>Gadura Real Estate is a licensed New York brokerage in Ozone Park</strong> &mdash; independent, family-owned, serving Queens and Long Island. We are small, we cannot outspend a franchise, and we are not going to pretend otherwise.</p>
       <p class="jn-sub">So instead of a pitch, we published what we worked out about changing brokerages in New York: the licence mechanics, the association and MLS rules, and what a first year genuinely costs. Sourced from the Department of State and the MLS rulebooks, free, and useful whether or not you ever call us.</p>
+      <div class="jn-call">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
       <div class="jn-hero-cta">
         <a class="jn-btn" href="/join/explorer/" data-rec-cta="hero-explore">Explore your next move</a>
         <a class="jn-btn jn-btn-ghost" href="/join/contact/" data-rec-cta="hero-speak">Speak with Gadura</a>
       </div>
-      <p class="jn-sub jn-hero-note">Two questions and no sign-up &mdash; or go straight to a conversation. Both are optional.<br><span class="jn-hero-call">Have one specific question instead? Call the office on <a href="tel:+17188500010">(718) 850-0010</a> and ask for Vinod. The form goes to our office inbox through FormSubmit, our form provider, and is read by a licensed agent or the supervising broker. If you would rather nothing about this be in writing, the phone is the better route.</span></p>
+      <p class="jn-sub jn-hero-note">Two questions and no sign-up &mdash; or go straight to a conversation. Both are optional.</p>
 
       <div class="jn-paths">
         <a class="jn-path" href="/join/experienced-agents/" data-rec-cta="segment-experienced">
@@ -320,8 +351,8 @@
     <div class="jn-cta">
       <h2>If it is worth a conversation</h2>
       <p>No application, no commitment, nothing to sign. Tell us where you are and what you are weighing, and we will talk it through.</p>
-      <a class="jn-btn" href="/join/contact/" data-rec-cta="hub-primary">Request a conversation</a>
-      <span class="jn-alt">Or call the office on <a href="tel:+17188500010">(718) 850-0010</a> &middot; <a href="mailto:info@gadurarealestate.com">info@gadurarealestate.com</a></span>
+      <a class="jn-btn jn-btn-call" href="tel:+17188500010" aria-label="Call (718) 850-0010, the Gadura Real Estate office">Call (718) 850-0010</a>
+      <span class="jn-alt">Or <a href="/join/contact/" data-rec-cta="hub-primary">request a conversation in writing</a> &middot; <a href="mailto:info@gadurarealestate.com">info@gadurarealestate.com</a></span>
     </div>
   </section>
 
@@ -388,6 +419,10 @@
   </div>
 </footer>
 <!-- GRE_LEGAL_FOOTER_END -->
+<div class="jn-callbar">
+  <p>Joining Gadura Real Estate?</p>
+  <a href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+</div>
 <script src="/js/mobile-nav.js" defer></script>
 <script src="/js/recruiting-analytics.js" defer></script>
 </body>

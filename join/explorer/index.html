@@ -162,6 +162,35 @@
   });
 </script>
 <!-- GRE_GA4_END -->
+  <style>
+    /* Phone-first call block, end-of-path call block and small-screen call bar.
+       Recruiting pages only. Every tel: link dials the office line and shows the
+       number it dials (scripts/dgp/test_phone_consistency.py). */
+    .jn-call{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;color:#0f1c2e;border-left:5px solid #00A651;border-radius:0 14px 14px 0;padding:16px 20px;margin:26px 0 0;max-width:660px;box-shadow:0 6px 22px rgba(10,20,60,.18)}
+    .jn-call .jn-call-line{flex:1 1 250px;margin:0;max-width:none;font-size:1.04rem;line-height:1.5;font-weight:600;color:#1B2A6B}
+    .jn-call .jn-call-num{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:10px;background:#007d3c;color:#fff;font-size:1.32rem;font-weight:800;line-height:1.2;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+    .jn-call .jn-call-num:hover{background:#00612f;color:#fff}
+    .jn-call .jn-call-num:focus-visible{outline:3px solid #1B2A6B;outline-offset:3px;background:#00612f;color:#fff}
+    .jn-call-path{margin-top:30px;background:#f8f9fb;border:1px solid #dde3ec;border-left:5px solid #00A651;box-shadow:none}
+    .jn-btn-call{background:#007d3c;font-size:1.18rem;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+    .jn-btn-call:hover,.jn-btn-call:focus-visible{background:#00612f}
+    .jn-callbar{display:none}
+    @media (max-width:760px){
+      .jn-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#1B2A6B;color:#fff;box-shadow:0 -4px 16px rgba(5,12,40,.25)}
+      .jn-callbar p{margin:0;max-width:none;font-size:.88rem;line-height:1.3;font-weight:600;color:#fff}
+      .jn-callbar a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:9px;background:#007d3c;color:#fff;font-size:1rem;font-weight:800;text-decoration:none;white-space:nowrap}
+      .jn-callbar a:hover{background:#00612f;color:#fff}
+      .jn-callbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+      html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+      html.nav-open .jn-callbar{display:none}
+      body:has(input:focus,select:focus,textarea:focus) .jn-callbar{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .jn-call .jn-call-num,.jn-btn-call{transition:none}
+      .jn-btn-call:hover,.jn-btn-call:focus-visible{transform:none}
+    }
+  </style>
 </head>
 <body>
 
@@ -198,6 +227,10 @@
       <h1>Find your next move.</h1>
       <p class="jn-sub">Tell us which of four situations you are in, and we will show you the part of our research that applies to it &mdash; the licence mechanics, the association and MLS rules, and what a first year genuinely costs.</p>
       <p class="jn-sub"><strong>No sign-up, no email field and no box to type in.</strong> The guide does not save your answers in your browser &mdash; reload or close the tab and they are gone. This site counts page visits and button clicks with Google Analytics, and this guide reports which situation and which of its fixed options you choose. It never sends your name, phone number or email address. <a href="/privacy-policy.html">Privacy policy</a>.</p>
+      <div class="jn-call">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
     </div>
   </section>
 
@@ -254,6 +287,10 @@
       <div class="xp-ans" data-answer-for="new-worry:money" hidden><p>Then plan from the floor up rather than from hope down. The association, MLS and State costs alone come to a published, checkable figure before a single business expense &mdash; <a href="/join/new-agents/">we show the arithmetic line by line</a>, including the one line we could not settle and have marked as disputed rather than rounded in our favour.</p><p>We will not tell you how long it takes to reach your first commission, because nobody honestly can.</p><p class="xp-next"><strong>Your next step:</strong> Take <a href="/join/new-agents/">the itemised floor</a>, add your own travel, phone and marketing, and treat that total as the cash you need in hand before your first closing. Then ask each firm which of those lines they cover.</p></div>
       <div class="xp-ans" data-answer-for="new-worry:nobody" hidden><p>Fair worry, and the honest answer is to make every brokerage you talk to be specific. Ask who you would work with in your first ninety days, how often, and get a name. A vague answer should count against whoever gives it &mdash; including us.</p><p>We are not advertising a formal training programme, because we have not documented one. What we would say is: bring the question, and weigh our answer against what anyone else puts in writing.</p><p class="xp-next"><strong>Your next step:</strong> Ask every firm &mdash; this one included &mdash; who you would work with in your first ninety days, how often, and get a name. Compare what each puts in writing, and discount anyone who will not.</p></div>
       <div class="xp-ans" data-answer-for="new-worry:choosing" hidden><p>The most useful protection is knowing what you would lose if you left. That is almost entirely decided by the agreement you sign, not by law &mdash; so read it before you sign rather than after.</p><p><a href="/join/switch-brokerages/">Our switching guide</a> maps which of the common worries are settled by law, by your MLS, or by your contract. It is worth reading before your first brokerage, not just before your second.</p><p class="xp-next"><strong>Your next step:</strong> Before you sign anywhere, take <a href="/join/switch-brokerages/">the contract checklist</a> to the firm and ask for the departure terms in writing. The answer is more informative than anything on a recruiting page.</p></div>
+      <div class="jn-call jn-call-path">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
     </section>
     <section class="xp-panel" data-path-panel="experienced" aria-label="I am an experienced agent">
       <h2>I am an experienced agent</h2>
@@ -280,6 +317,10 @@
       <div class="xp-ans" data-answer-for="exp-pipeline:yes" hidden><p>Then read <a href="/join/switch-brokerages/">the switching guide</a> before you give notice. Three things matter most and surprise people:</p><p><strong>You cannot move your own licence.</strong> Your current broker must terminate the association before any new firm can pick you up. That step belongs to the brokerage you are leaving.</p><p><strong>Your listings sit with your current brokerage</strong>, not with you. Moving one needs your broker&rsquo;s consent, your seller&rsquo;s consent and fresh paperwork.</p><p><strong>Commission on a deal in contract but not closed</strong> is governed by your agreement. We found no MLS or association rule that addresses it. Read that clause now rather than later.</p><p class="xp-next"><strong>Your next step:</strong> Pull your agreement today and read the commission-on-pending-deals clause before you give notice. That one clause decides more money than the split will this year.</p></div>
       <div class="xp-ans" data-answer-for="exp-pipeline:few" hidden><p>Still worth reading <a href="/join/switch-brokerages/">the mechanics</a> &mdash; particularly that your old broker has to release you before anyone can pick you up, and that your lockbox device is due back within five working days of the affiliation ending, or 48 hours if asked sooner. That rule binds you personally and is not in the vendor&rsquo;s own documentation.</p><p class="xp-next"><strong>Your next step:</strong> Ask your broker for the release in writing, and diarise the lockbox return the day the affiliation ends &mdash; five working days, or 48 hours if asked sooner.</p></div>
       <div class="xp-ans" data-answer-for="exp-pipeline:none" hidden><p>Then the move is administratively simpler than most, and the questions worth asking shift to what you are joining rather than what you are leaving. <a href="/join/experienced-agents/">The experienced-agent page</a> covers what actually changes operationally.</p><p class="xp-next"><strong>Your next step:</strong> Read <a href="/join/experienced-agents/">the experienced-agent page</a> and bring the questions it raises to a first conversation. With nothing pending, the only question left is what you are joining.</p></div>
+      <div class="jn-call jn-call-path">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
     </section>
     <section class="xp-panel" data-path-panel="switching" aria-label="I am considering switching brokerages">
       <h2>I am considering switching brokerages</h2>
@@ -306,6 +347,10 @@
       <div class="xp-ans" data-answer-for="sw-fear:listings" hidden><p>Listings sit with the brokerage, not the agent. Moving one needs your broker&rsquo;s consent, the seller&rsquo;s consent, and new paperwork at the receiving firm. Published guidance from the state REALTOR&reg; association puts it plainly: listings belong to the broker and transfer only with the broker&rsquo;s agreement.</p><p>Ask any firm you are considering what <em>their</em> agreement says about listings on departure. A brokerage that will put that in writing is telling you something useful.</p><p class="xp-next"><strong>Your next step:</strong> Ask every firm you are considering for its departure terms on listings in writing, before you sign anything. Then read your current agreement&rsquo;s clause on the same point.</p></div>
       <div class="xp-ans" data-answer-for="sw-fear:clients" hidden><p>Exclusive agreements are with the brokerage. A release is possible, but it is your broker&rsquo;s decision and the client has to agree too.</p><p>One trap: if you read national or NYC advice, REBNY&rsquo;s rules contain a detailed &ldquo;former exclusive agent&rdquo; regime &mdash; <strong>and it is NYC-only.</strong> If you work in Queens or Long Island under OneKey, it does not govern you. Advice written for the wrong system is worse than none.</p><p class="xp-next"><strong>Your next step:</strong> Confirm which system actually governs you &mdash; OneKey&reg; or REBNY &mdash; before you act on any advice you have read. If you are in Queens or on Long Island, most NYC guidance does not apply to you.</p></div>
       <div class="xp-ans" data-answer-for="sw-fear:data" hidden><p>This one has a regulation behind it and it is stricter than most agents expect. A New York regulation requires a salesperson on termination to turn over to the broker all listing information obtained during the association &mdash; including information you acquired yourself while affiliated, not only what the broker handed you.</p><p>We cite that as it appears in the state association&rsquo;s own publication rather than from the regulation text, so treat it as a strong signal to get specific advice. Whose name is on your CRM, your email address and your domains is a contract question, and worth settling in writing <em>before</em> you build a brand on an address you do not control.</p><p class="xp-next"><strong>Your next step:</strong> Check today whose name is on your CRM account, your email address and your domain. Move anything you own onto an address you control <em>before</em> you give notice, and get specific advice on the listing-information rule.</p></div>
+      <div class="jn-call jn-call-path">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
     </section>
     <section class="xp-panel" data-path-panel="team" aria-label="I lead a team">
       <h2>I lead a team</h2>
@@ -325,6 +370,10 @@
       <div class="xp-note">
         <strong>How a team conversation runs here.</strong> You and the supervising broker &mdash; no recruiter, no regional layer, nobody taking notes to pass upward. What gets decided on the call: whether what you want is possible here, and what the economics would look like. What waits for paperwork: anything binding. Team structures get written down and reviewed before either side relies on them.
       </div>
+      <div class="jn-call jn-call-path">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
     </section>
 
       <button type="button" id="explorer-reset" class="xp-reset" hidden>&larr; Show all four situations again</button>
@@ -339,8 +388,8 @@
     <div class="jn-cta">
       <h2>If it is worth a conversation</h2>
       <p>Entirely optional, and only if the reading above was useful. No application, nothing to sign.</p>
-      <a class="jn-btn" href="/join/contact/" data-rec-cta="explorer-primary">Request a conversation</a>
-      <span class="jn-alt">Or call the office on <a href="tel:+17188500010">(718) 850-0010</a></span>
+      <a class="jn-btn jn-btn-call" href="tel:+17188500010" aria-label="Call (718) 850-0010, the Gadura Real Estate office">Call (718) 850-0010</a>
+      <span class="jn-alt">Or <a href="/join/contact/" data-rec-cta="explorer-primary">request a conversation in writing</a></span>
     </div>
   </section>
 </main>
@@ -406,6 +455,10 @@
   </div>
 </footer>
 <!-- GRE_LEGAL_FOOTER_END -->
+<div class="jn-callbar">
+  <p>Joining Gadura Real Estate?</p>
+  <a href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+</div>
 <script src="/js/mobile-nav.js" defer></script>
 <script src="/js/recruiting-analytics.js" defer></script>
 <script src="/js/career-explorer.js" defer></script>

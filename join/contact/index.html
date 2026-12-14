@@ -133,6 +133,35 @@
     .jn-after strong{color:#1B2A6B}
   </style>
 
+  <style>
+    /* Phone-first call block, end-of-path call block and small-screen call bar.
+       Recruiting pages only. Every tel: link dials the office line and shows the
+       number it dials (scripts/dgp/test_phone_consistency.py). */
+    .jn-call{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;color:#0f1c2e;border-left:5px solid #00A651;border-radius:0 14px 14px 0;padding:16px 20px;margin:26px 0 0;max-width:660px;box-shadow:0 6px 22px rgba(10,20,60,.18)}
+    .jn-call .jn-call-line{flex:1 1 250px;margin:0;max-width:none;font-size:1.04rem;line-height:1.5;font-weight:600;color:#1B2A6B}
+    .jn-call .jn-call-num{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:10px;background:#007d3c;color:#fff;font-size:1.32rem;font-weight:800;line-height:1.2;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+    .jn-call .jn-call-num:hover{background:#00612f;color:#fff}
+    .jn-call .jn-call-num:focus-visible{outline:3px solid #1B2A6B;outline-offset:3px;background:#00612f;color:#fff}
+    .jn-call-path{margin-top:30px;background:#f8f9fb;border:1px solid #dde3ec;border-left:5px solid #00A651;box-shadow:none}
+    .jn-btn-call{background:#007d3c;font-size:1.18rem;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+    .jn-btn-call:hover,.jn-btn-call:focus-visible{background:#00612f}
+    .jn-callbar{display:none}
+    @media (max-width:760px){
+      .jn-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#1B2A6B;color:#fff;box-shadow:0 -4px 16px rgba(5,12,40,.25)}
+      .jn-callbar p{margin:0;max-width:none;font-size:.88rem;line-height:1.3;font-weight:600;color:#fff}
+      .jn-callbar a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:9px;background:#007d3c;color:#fff;font-size:1rem;font-weight:800;text-decoration:none;white-space:nowrap}
+      .jn-callbar a:hover{background:#00612f;color:#fff}
+      .jn-callbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+      html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+      html.nav-open .jn-callbar{display:none}
+      body:has(input:focus,select:focus,textarea:focus) .jn-callbar{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .jn-call .jn-call-num,.jn-btn-call{transition:none}
+      .jn-btn-call:hover,.jn-btn-call:focus-visible{transform:none}
+    }
+  </style>
 </head>
 <body>
 
@@ -164,14 +193,17 @@
     <div class="jn-wrap">
       <p class="jn-eyebrow">No application &middot; nothing to sign</p>
       <h1>Request a conversation</h1>
-      <p class="jn-sub">Tell us roughly where you are and what you are weighing. A licensed agent or the supervising broker will follow up using the details you give.</p>
-      <p class="jn-sub"><strong>If you would rather just talk, call the office on <a href="tel:+17188500010">(718) 850-0010</a>.</strong></p>
+      <div class="jn-call">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
+      <p class="jn-sub">The form below is optional. Use it if you would rather begin in writing &mdash; otherwise just call.</p>
     </div>
   </section>
 
   <section class="jn-sec">
     <div class="jn-wrap jn-narrow">
-      <h2>Tell us where you are</h2>
+      <h2>Optional: tell us where you are in writing</h2>
       <form id="rec-form" class="jn-form" method="POST" action="https://formsubmit.co/info@gadurarealestate.com" novalidate>
         <input type="hidden" name="_subject" value="Agent enquiry — /join/contact/">
         <input type="hidden" name="_template" value="table">
@@ -350,6 +382,10 @@
   </div>
 </footer>
 <!-- GRE_LEGAL_FOOTER_END -->
+<div class="jn-callbar">
+  <p>Joining Gadura Real Estate?</p>
+  <a href="tel:+17188500010" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+</div>
 <script src="/js/mobile-nav.js" defer></script>
 <script src="/js/recruiting-analytics.js" defer></script>
 </body>
