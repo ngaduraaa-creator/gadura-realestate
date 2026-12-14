@@ -259,5 +259,7 @@
   });
 
   refresh();
+  var fallback = el('calc-fallback');
+  if (fallback) fallback.hidden = true;
   tool.hidden = false;
 })();

@@ -125,7 +125,11 @@ is in `js/join-tools.js`. After any change to a tool, its page or a fee, run
 - Tool fields have no `name` attribute and sit in a form with no `action`, so
   nothing is submitted. Do not add a field that asks for a name, email address,
   phone number or licence number: a page that collects personal details does
-  not load GA4.
+  not load GA4. `scripts/test_join_tools.js` fails if a page carrying the GA4
+  block gains an email, phone or password input, a field with a `name`
+  attribute or a personal `autocomplete` value, a form with an `action`, or a
+  label that asks for personal details. Label a free-text field for what it
+  describes (for example "Label for this arrangement"), never just "Name".
 - Calculator and planner presets must never contain any brokerage's real
   terms, including Gadura's. Example values must be labelled as invented.
 - Every published fee is stored once, as `data-*` attributes on its visible

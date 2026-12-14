@@ -244,6 +244,8 @@
   });
 
   sync();
+  var fallback = el('fyp-fallback');
+  if (fallback) fallback.hidden = true;
   tool.hidden = false;
   var first = read();
   if (!first.errors.length) render(first, false);

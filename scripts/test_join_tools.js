@@ -519,6 +519,35 @@ if (exampleSrc) {
   });
 }
 
+/* ------------------------------------------- no personal details on GA4 pages */
+
+// A /join/ page that loads GA4 must not ask for personal details (docs/JOIN_EDITING.md,
+// Tools): no email, phone or password inputs, no field that can be submitted or
+// autofilled with personal details, and no label that asks for them.
+var PERSONAL_LABEL = /^name\b|\b(?:your|full|first|last|legal) name\b|e-?mail|\b(?:phone|telephone|mobile|cell) number\b|licen[cs]e number|date of birth|\b(?:home|street|mailing) address\b/i;
+var ga4Pages = 0;
+htmlFiles('join').forEach(function (rel) {
+  var html = read(rel);
+  if (html.indexOf('<!-- GRE_GA4_START -->') === -1) return;
+  ga4Pages += 1;
+  var body = html.split('</head>')[1] || '';
+  (body.match(/<(?:input|select|textarea)\b[^>]*>/g) || []).forEach(function (tag) {
+    check(rel + ': no email, phone or password input on a GA4 page', !/\stype="(?:email|tel|password)"/i.test(tag), tag);
+    check(rel + ': no field with a name attribute on a GA4 page', !/\sname=/i.test(tag), tag);
+    check(rel + ': no personal autocomplete on a GA4 page',
+      !/\sautocomplete="[^"]*\b(?:name|given-name|family-name|email|tel|street-address|address-line\d|postal-code|bday)\b/i.test(tag), tag);
+  });
+  (body.match(/<form\b[^>]*>/g) || []).forEach(function (tag) {
+    check(rel + ': no form on a GA4 page submits anywhere', !/\saction=/i.test(tag), tag);
+  });
+  (body.match(/<label\b[^>]*>[\s\S]*?<\/label>/g) || []).forEach(function (tag) {
+    var text = tag.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    check(rel + ': no label asks for personal details on a GA4 page: ' + text, !PERSONAL_LABEL.test(text), text);
+  });
+});
+check('GA4 pages found under join/', ga4Pages === 9, 'found ' + ga4Pages);
+check('the check would catch a name field', PERSONAL_LABEL.test('Name (optional)') && PERSONAL_LABEL.test('Your email address'));
+
 console.log((failed ? 'FAIL' : 'PASS') + ': ' + passed + ' checks passed, ' + failed + ' failed' +
   ' (calculator cases ' + calcCases.length + ', planner cases ' + plannerCases.length +
   ', pages with dated figures ' + pagesWithFigures.length + ', build date ' + BUILD_DATE + ')');

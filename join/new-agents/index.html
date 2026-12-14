@@ -165,6 +165,23 @@
     .jt-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media (max-width:640px){.jt-set{padding:14px 14px 4px}.jt-cmp th[scope=row]{position:sticky;left:0;z-index:1;min-width:9rem;background:#fff;box-shadow:1px 0 0 #dde3ec}.jt-cmp caption{position:sticky;left:0;max-width:calc(100vw - 40px)}}
     @media (forced-colors:active){.jt-set,.jt-errsum,.jt-btn,.jt-tool input[type=text],.jt-tool select{border:2px solid CanvasText}.jt-err{border-left-color:CanvasText}}
+    @media (scripting:none){.jt-fallback{display:none}}
+    @media print{
+      html,body{background:#fff!important;color:#000!important}
+      body{padding-bottom:0!important}
+      #header,.jn-crumb,.jn-callbar,.jt-actions{display:none!important}
+      a{color:#000!important}
+      .jn-hero{background:none!important;color:#000!important}
+      .jn-hero h1,.jn-hero .jn-eyebrow,.jn-hero .jn-sub{color:#000!important}
+      .jn-call,.jn-cta{background:none!important;box-shadow:none!important;border:1px solid #000!important;color:#000!important;break-inside:avoid;page-break-inside:avoid}
+      .jn-call .jn-call-line,.jn-cta h2,.jn-cta p,.jn-cta .jn-alt{color:#000!important}
+      .jn-call .jn-call-num,.jn-btn{background:none!important;color:#000!important;padding:0!important;min-height:0!important;font-weight:700}
+      .jn-scroll{overflow:visible!important}
+      .jt-cmp th[scope=row]{position:static!important;box-shadow:none!important}
+      .jn-tbl tr,.jt-banner,.jt-status{break-inside:avoid;page-break-inside:avoid}
+      .gre-legal-footer{background:none!important;color:#000!important;border-top:1px solid #000}
+      .gre-legal-footer *{color:#000!important;background:none!important}
+    }
   </style>
 <!-- GRE_GA4_START -->
 <!-- GA4 analytics -->
@@ -353,6 +370,7 @@
       <h2 id="first-year-planner">Plan your own first year</h2>
       <p class="jn-lead">Choose the month your licence takes effect, tick what applies to you, and add the costs only you can price. The planner adds the published fees for that month to your own figures and lists everything it has left out.</p>
       <noscript><p>The planner needs JavaScript to add up the figures. Every published fee it uses is in the tables above, and every cost it asks you to price is in the list above.</p></noscript>
+      <p class="jt-small jt-fallback" id="fyp-fallback">If the planner does not appear here, your browser has not run its script. Every published fee it uses is in the tables above, and every cost it asks you to price is in the list above.</p>
       <div class="jt-tool" id="fyp-tool" hidden>
         <p class="jt-small">What you type here stays in this browser tab. We do not receive it.</p>
         <div class="jt-errsum" id="fyp-errors" tabindex="-1" hidden>

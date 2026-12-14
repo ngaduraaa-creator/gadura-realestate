@@ -165,6 +165,23 @@
     .jt-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media (max-width:640px){.jt-set{padding:14px 14px 4px}.jt-cmp th[scope=row]{position:sticky;left:0;z-index:1;min-width:9rem;background:#fff;box-shadow:1px 0 0 #dde3ec}.jt-cmp caption{position:sticky;left:0;max-width:calc(100vw - 40px)}}
     @media (forced-colors:active){.jt-set,.jt-errsum,.jt-btn,.jt-tool input[type=text],.jt-tool select{border:2px solid CanvasText}.jt-err{border-left-color:CanvasText}}
+    @media (scripting:none){.jt-fallback{display:none}}
+    @media print{
+      html,body{background:#fff!important;color:#000!important}
+      body{padding-bottom:0!important}
+      #header,.jn-crumb,.jn-callbar,.jt-actions{display:none!important}
+      a{color:#000!important}
+      .jn-hero{background:none!important;color:#000!important}
+      .jn-hero h1,.jn-hero .jn-eyebrow,.jn-hero .jn-sub{color:#000!important}
+      .jn-call,.jn-cta{background:none!important;box-shadow:none!important;border:1px solid #000!important;color:#000!important;break-inside:avoid;page-break-inside:avoid}
+      .jn-call .jn-call-line,.jn-cta h2,.jn-cta p,.jn-cta .jn-alt{color:#000!important}
+      .jn-call .jn-call-num,.jn-btn{background:none!important;color:#000!important;padding:0!important;min-height:0!important;font-weight:700}
+      .jn-scroll{overflow:visible!important}
+      .jt-cmp th[scope=row]{position:static!important;box-shadow:none!important}
+      .jn-tbl tr,.jt-banner,.jt-status{break-inside:avoid;page-break-inside:avoid}
+      .gre-legal-footer{background:none!important;color:#000!important;border-top:1px solid #000}
+      .gre-legal-footer *{color:#000!important;background:none!important}
+    }
   </style>
 <!-- GRE_GA4_START -->
 <!-- GA4 analytics -->
@@ -266,6 +283,7 @@
       <h2 id="calculator">Compare up to three arrangements</h2>
       <p class="jn-lead">Enter your year once, then describe each arrangement as it was explained to you. Leave a field blank if it does not apply.</p>
       <noscript><p>The calculator needs JavaScript to do the arithmetic. The explanation above and the list further down say what it counts and what it leaves out.</p></noscript>
+      <p class="jt-small jt-fallback" id="calc-fallback">If the calculator does not appear here, your browser has not run its script. The explanation above and the list further down say what it counts and what it leaves out.</p>
       <div class="jt-tool" id="calc-tool" hidden>
         <div class="jt-errsum" id="calc-errors" tabindex="-1" hidden>
           <h3>There is a problem</h3>
@@ -288,8 +306,8 @@
           <fieldset class="jt-set" id="calc-a1">
             <legend id="calc-a1-legend">Arrangement 1</legend>
             <div class="jt-field">
-              <label for="calc-a1-label">Name (optional)</label>
-              <span class="jt-hint" id="calc-a1-label-hint">Only shown on your screen.</span>
+              <label for="calc-a1-label">Label for this arrangement (optional)</label>
+              <span class="jt-hint" id="calc-a1-label-hint">For example, Firm A. Only shown on your screen.</span>
               <input type="text" id="calc-a1-label" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-label-hint">
             </div>
             <div class="jt-field">
@@ -321,8 +339,8 @@
           <fieldset class="jt-set" id="calc-a2" hidden>
             <legend id="calc-a2-legend">Arrangement 2</legend>
             <div class="jt-field">
-              <label for="calc-a2-label">Name (optional)</label>
-              <span class="jt-hint" id="calc-a2-label-hint">Only shown on your screen.</span>
+              <label for="calc-a2-label">Label for this arrangement (optional)</label>
+              <span class="jt-hint" id="calc-a2-label-hint">For example, Firm B. Only shown on your screen.</span>
               <input type="text" id="calc-a2-label" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-label-hint">
             </div>
             <div class="jt-field">
@@ -355,8 +373,8 @@
           <fieldset class="jt-set" id="calc-a3" hidden>
             <legend id="calc-a3-legend">Arrangement 3</legend>
             <div class="jt-field">
-              <label for="calc-a3-label">Name (optional)</label>
-              <span class="jt-hint" id="calc-a3-label-hint">Only shown on your screen.</span>
+              <label for="calc-a3-label">Label for this arrangement (optional)</label>
+              <span class="jt-hint" id="calc-a3-label-hint">For example, Firm C. Only shown on your screen.</span>
               <input type="text" id="calc-a3-label" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-label-hint">
             </div>
             <div class="jt-field">
@@ -449,7 +467,7 @@
             <button type="button" class="jt-btn jt-alt" id="calc-example">Show an example</button>
             <button type="button" class="jt-btn jt-alt" id="calc-clear">Clear all</button>
           </div>
-          <p class="jt-small" id="calc-privacy">What you type stays in this browser tab. Nothing is sent to us or anyone else, and nothing is saved. This page uses Google Analytics to count visits and taps on its call buttons and links (see our <a href="/privacy-policy.html">privacy policy</a>); it does not receive anything you type.</p>
+          <p class="jt-small" id="calc-privacy">What you type stays in this browser tab. Nothing is sent to us or anyone else, and nothing is saved. This page uses Google Analytics to measure visits and how the page is used, such as taps on its call buttons and links (see our <a href="/privacy-policy.html">privacy policy</a>). This page&rsquo;s code does not pass anything you type to Google Analytics.</p>
         </form>
         <p class="jt-banner" id="calc-banner" hidden>Example only. These numbers are invented to show how the arithmetic works. They are not typical, they are not Gadura Real Estate&rsquo;s terms, and they are not any real brokerage&rsquo;s terms.</p>
         <p class="jt-status" id="calc-status" role="status"></p>
