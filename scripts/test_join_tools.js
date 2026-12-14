@@ -470,7 +470,7 @@ var CALC_COPY = {
   D2: 'These are estimates before taxes and before any costs you did not enter. Real agreements can include terms this ' +
     'calculator does not model. Read the agreement and ask the brokerage to confirm every figure in writing.',
   D3: 'Nothing here is a promise or guarantee of income, transactions, leads or results, at Gadura Real Estate or anywhere else.',
-  D4: 'Gadura Real Estate does not publish commission terms on this website. If you want ours, ask the supervising broker directly.',
+  D4: 'Gadura Real Estate does not publish commission terms on this website. If you want ours, ask us directly.',
   D5: 'Example only. These numbers are invented to show how the arithmetic works. They are not typical, they are not Gadura ' +
     'Real Estate&rsquo;s terms, and they are not any real brokerage&rsquo;s terms.',
   privacy: 'What you type stays in this browser tab. Nothing is sent to us or anyone else, and nothing is saved.',
