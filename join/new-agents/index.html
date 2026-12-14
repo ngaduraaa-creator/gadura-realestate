@@ -111,6 +111,57 @@
       .jn-steps li{padding-left:40px}
     }
   </style>
+  <style>
+    /* /join/ tools: the commission calculator and the first-year planner (same block on both pages). */
+    .jt-tool{max-width:780px;margin:8px 0 0}
+    .jt-tool[hidden],.jt-tool [hidden],.jt-out[hidden]{display:none!important}
+    .jt-set{border:1px solid #c5ccd8;border-radius:12px;padding:16px 20px 6px;margin:0 0 18px;min-width:0}
+    .jt-set legend{font-weight:700;color:#1B2A6B;font-size:1.04rem;padding:0 6px}
+    .jt-field{margin:0 0 16px}
+    .jt-field label{display:block;font-weight:600;line-height:1.45;margin:0 0 4px;max-width:60ch}
+    .jt-hint{display:block;margin:0 0 6px;font-size:.92rem;line-height:1.5;color:#5c6475;max-width:60ch}
+    .jt-warn{color:#7a5a08;font-weight:700}
+    .jt-in{display:flex;align-items:center;gap:8px;max-width:24rem}
+    .jt-in span{font-weight:700;color:#5c6475}
+    .jt-tool input[type=text],.jt-tool select{width:100%;max-width:24rem;min-height:44px;padding:8px 12px;font:inherit;font-size:1rem;color:#1a1a2e;background:#fff;border:2px solid #6b7587;border-radius:8px}
+    .jt-tool input:focus,.jt-tool select:focus{outline:3px solid #00A651;outline-offset:2px}
+    .jt-check{display:flex;align-items:center;gap:12px;min-height:44px;margin:0 0 6px}
+    .jt-check input{flex:0 0 auto;width:24px;height:24px;margin:0;accent-color:#007d3c}
+    .jt-check label{font-weight:600;cursor:pointer;padding:8px 0}
+    .jt-msg{display:block;margin:0 0 6px;color:#b3261e;font-weight:700}
+    .jt-err{border-left:4px solid #b3261e;padding-left:12px}
+    .jt-err input[type=text]{border-color:#b3261e}
+    .jt-errsum{border:3px solid #b3261e;border-radius:10px;padding:16px 20px;margin:0 0 20px;background:#fff}
+    .jt-errsum:focus{outline:3px solid #1B2A6B;outline-offset:3px}
+    .jt-errsum h3{margin:0 0 8px;color:#b3261e;font-size:1.1rem}
+    .jt-errsum ul{margin:0;padding-left:1.2rem;list-style:disc}
+    .jt-errsum a{color:#b3261e;font-weight:700;text-decoration:underline}
+    .jt-actions{display:flex;flex-wrap:wrap;gap:16px 24px;margin:6px 0 14px}
+    .jt-btn{min-height:48px;padding:10px 22px;font:inherit;font-weight:700;font-size:1rem;line-height:1.3;border-radius:10px;border:2px solid #007d3c;background:#007d3c;color:#fff;cursor:pointer}
+    .jt-btn:hover{background:#00612f;border-color:#00612f;color:#fff}
+    .jt-btn:focus-visible{outline:3px solid #1B2A6B;outline-offset:3px}
+    .jt-btn.jt-alt{background:#fff;color:#007d3c}
+    .jt-btn.jt-alt:hover{background:#e8f7ef;color:#00612f}
+    .jt-tool details{margin:0 0 18px}
+    .jt-tool summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700;color:#1B2A6B}
+    .jt-tool summary:focus-visible{outline:3px solid #00A651;outline-offset:2px}
+    .jt-small{font-size:.92rem;color:#5c6475;max-width:68ch;margin:16px 0 0}
+    .jt-status{margin:18px 0 0;font-weight:600;color:#1B2A6B;max-width:68ch}
+    .jt-status:empty{margin:0}
+    .jt-banner{background:#fffaf0;border-left:4px solid #d9a21b;border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0 0;max-width:72ch;font-weight:600}
+    .jt-list{list-style:disc;padding-left:1.3rem}
+    .jt-links a,.jt-call-alt a{color:#1B2A6B;font-weight:600;text-decoration:underline}
+    .jn-tbl tbody th{background:transparent;color:inherit;font-weight:400;font-size:inherit}
+    .jn-tbl tr.jt-sub th,.jn-tbl tr.jt-sub td{font-weight:700}
+    .jn-tbl tr.jt-total th,.jn-tbl tr.jt-total td{font-weight:700;background:#f8f9fb;border-top:2px solid #1B2A6B}
+    .jt-call .jt-call-lead,.jt-call .jt-call-alt{flex:1 1 100%;margin:0;max-width:none}
+    .jt-call .jt-call-lead{font-weight:600}
+    .jt-call .jn-btn:focus-visible{outline-color:#1B2A6B}
+    .jt-nowrap{white-space:nowrap}
+    .jt-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width:640px){.jt-set{padding:14px 14px 4px}}
+    @media (forced-colors:active){.jt-set,.jt-errsum,.jt-btn,.jt-tool input[type=text],.jt-tool select{border:2px solid CanvasText}.jt-err{border-left-color:CanvasText}}
+  </style>
 <!-- GRE_GA4_START -->
 <!-- GA4 analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TM4LDZ7DD"></script>
@@ -199,35 +250,268 @@
     </div>
   </section>
 
-  <section class="jn-sec">
+  <section class="jn-sec" aria-labelledby="published-fees">
     <div class="jn-wrap">
-      <h2>The verified floor</h2>
-      <p class="jn-lead">Every line below comes from a published fee schedule &mdash; the Department of State, the Long Island Board of REALTORS&reg;, and OneKey&reg; MLS. These are the State, association and MLS costs you would pay at a brokerage that carries LIBOR and OneKey&reg;. It is deliberately <em>not</em> a budget: see what is missing, below.</p>
-      <div class="jn-scroll">
+      <h2 id="published-fees">Published fees we could check</h2>
+      <p class="jn-lead">These are the State, association and MLS fees a new salesperson in Queens or Long Island pays on joining the Long Island Board of REALTORS&reg; (LIBOR) and OneKey&reg; MLS, each copied from the publisher&rsquo;s own schedule. Nothing a brokerage charges is here, and neither is anything we could not find a published price for: that list follows.</p>
+      <div class="jn-scroll" role="region" tabindex="0" aria-labelledby="fees-lines-caption">
       <table class="jn-tbl">
-        <caption>Association, MLS and State costs for a Queens or Long Island salesperson. Retrieved October 2026 &mdash; re-check before relying on it, because dues schedules move.</caption>
-        <thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col" style="text-align:right">Cost</th></tr></thead>
+        <caption id="fees-lines-caption">State, association and MLS fees, as published</caption>
+        <thead><tr><th scope="col">Fee</th><th scope="col" style="text-align:right">Amount</th><th scope="col">When it applies</th><th scope="col">Published by</th></tr></thead>
         <tbody>
-          <tr><td>NYS salesperson examination fee</td><td>One-time</td><td class="num">$15</td></tr>
-          <tr><td>NYS salesperson licence application</td><td>One-time</td><td class="num">$65</td></tr>
-          <tr><td>LIBOR application fee</td><td>One-time</td><td class="num">$35</td></tr>
-          <tr><td>LIBOR annual dues</td><td>Annual</td><td class="num">$596</td></tr>
-          <tr><td>OneKey&reg; MLS start-up fee</td><td>One-time</td><td class="num">$200</td></tr>
-          <tr><td>OneKey&reg; MLS annual subscription</td><td>Annual</td><td class="num">$225</td></tr>
-          <tr class="total"><td>Floor for year one</td><td></td><td class="num">$1,136</td></tr>
+          <tr data-fee="dos-exam" data-cents="1500" data-source="https://web.archive.org/web/20260712022746/https://dos.ny.gov/real-estate-agent" data-checked="2026-12-14" data-captured="2026-07-12"><th scope="row">NYS salesperson written exam</th><td class="num">$15 per attempt</td><td>Before licensing</td><td>NYS Department of State</td></tr>
+          <tr data-fee="dos-application" data-cents="6500" data-source="https://web.archive.org/web/20260712022746/https://dos.ny.gov/real-estate-agent" data-checked="2026-12-14" data-captured="2026-07-12"><th scope="row">NYS salesperson initial application</th><td class="num">$65</td><td>At licensing</td><td>NYS Department of State</td></tr>
+          <tr data-fee="dos-renewal" data-cents="6500" data-source="https://web.archive.org/web/20260712022746/https://dos.ny.gov/real-estate-agent" data-checked="2026-12-14" data-captured="2026-07-12"><th scope="row">NYS licence renewal</th><td class="num">$65 every two years</td><td>At renewal, in year 2, not year 1</td><td>NYS Department of State</td></tr>
+          <tr data-fee="libor-processing" data-cents="3500" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30"><th scope="row">LIBOR new-member processing fee</th><td class="num">$35 once</td><td>When you join LIBOR</td><td>Long Island Board of REALTORS&reg;</td></tr>
+          <tr data-fee="libor-dues" data-cents="59600" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30"><th scope="row">LIBOR, state (NYSAR) and national (NAR) REALTOR&reg; dues, 2027 dues year</th><td class="num">$596 a year</td><td>Pro-rated by the month your licence takes effect: see the month table below. The $596 is LIBOR $275, NYSAR $120 and NAR $201 (NAR&rsquo;s $156 dues plus a $45 assessment).</td><td>Long Island Board of REALTORS&reg;</td></tr>
+          <tr data-fee="onekey-startup" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30"><th scope="row">OneKey&reg; MLS start-up fee, new subscribers</th><td class="num">$200 once</td><td>Under the current schedule, which runs through June 30, 2027</td><td>OneKey&reg; MLS and the Hudson Gateway Association of REALTORS&reg; (HGAR)</td></tr>
+          <tr data-fee="onekey-sub" data-cents="12500" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30"><th scope="row">OneKey&reg; MLS subscriber fee</th><td class="num">$125 a year</td><td>Pro-rated by join month, January to June 2027 only, under the schedule that runs through June 30, 2027</td><td>HGAR</td></tr>
         </tbody>
       </table>
       </div>
-      <div class="jn-note">
-        <strong>One line in that table is disputed, and we would rather tell you which.</strong> The OneKey&reg; annual subscription is shown at $225. A separate reading of OneKey&rsquo;s published fee page puts the salesperson figure at <strong>$200 one-time plus $200 annual</strong>, which would make the floor <strong>$1,111</strong> rather than $1,136. When we checked OneKey&rsquo;s own fee page in October 2026, we could not settle it &mdash; the URL returned a &ldquo;page not found&rdquo; body. So we are showing you the disagreement instead of picking the number we prefer. Every other line &mdash; the $15 exam, the $65 application, the $35 LIBOR processing fee and the $596 LIBOR dues &mdash; is unchanged. <strong>Confirm the OneKey figure with OneKey before you budget on it.</strong>
+
+      <h3 id="fees-months-title">What you owe at the start, by month</h3>
+      <p>LIBOR and OneKey&reg; pro-rate their fees by the month your licence takes effect, or by the month you join if you are already licensed. Each figure below is copied as published.</p>
+      <div class="jn-scroll" role="region" tabindex="0" aria-labelledby="fees-months-caption">
+      <table class="jn-tbl">
+        <caption id="fees-months-caption">Published LIBOR and OneKey&reg; MLS amounts by start month</caption>
+        <thead><tr><th scope="col">Month</th><th scope="col" style="text-align:right">LIBOR total owed</th><th scope="col" style="text-align:right">OneKey&reg; subscriber fee</th><th scope="col" style="text-align:right">OneKey&reg; start-up</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">October 2026</th><td class="num" data-fee="libor" data-month="2026-10" data-cents="74500" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$745.00</td><td class="num">not published</td><td class="num">not published for this month</td></tr>
+          <tr><th scope="row">November 2026</th><td class="num" data-fee="libor" data-month="2026-11" data-cents="69917" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$699.17</td><td class="num">not published</td><td class="num">not published for this month</td></tr>
+          <tr><th scope="row">December 2026</th><td class="num" data-fee="libor" data-month="2026-12" data-cents="65333" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$653.33</td><td class="num">not published</td><td class="num" data-fee="onekey-startup" data-month="2026-12" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">January 2027</th><td class="num" data-fee="libor" data-month="2027-01" data-cents="56250" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$562.50</td><td class="num" data-fee="onekey-sub" data-month="2027-01" data-cents="12500" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30">$125.00</td><td class="num" data-fee="onekey-startup" data-month="2027-01" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">February 2027</th><td class="num" data-fee="libor" data-month="2027-02" data-cents="51667" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$516.67</td><td class="num" data-fee="onekey-sub" data-month="2027-02" data-cents="10416" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30">$104.16</td><td class="num" data-fee="onekey-startup" data-month="2027-02" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">March 2027</th><td class="num" data-fee="libor" data-month="2027-03" data-cents="47083" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$470.83</td><td class="num" data-fee="onekey-sub" data-month="2027-03" data-cents="8232" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30">$82.32</td><td class="num" data-fee="onekey-startup" data-month="2027-03" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">April 2027</th><td class="num" data-fee="libor" data-month="2027-04" data-cents="42500" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$425.00</td><td class="num" data-fee="onekey-sub" data-month="2027-04" data-cents="6248" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30">$62.48</td><td class="num" data-fee="onekey-startup" data-month="2027-04" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">May 2027</th><td class="num" data-fee="libor" data-month="2027-05" data-cents="37917" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$379.17</td><td class="num" data-fee="onekey-sub" data-month="2027-05" data-cents="4164" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30">$41.64</td><td class="num" data-fee="onekey-startup" data-month="2027-05" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">June 2027</th><td class="num" data-fee="libor" data-month="2027-06" data-cents="33333" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$333.33</td><td class="num" data-fee="onekey-sub" data-month="2027-06" data-cents="2080" data-source="https://www.hgar.com/membership/fee-schedule" data-checked="2026-12-14" data-valid-to="2027-06-30">$20.80</td><td class="num" data-fee="onekey-startup" data-month="2027-06" data-cents="20000" data-source="https://corporate.onekeymls.com/join" data-checked="2026-12-14" data-valid-to="2027-06-30">$200</td></tr>
+          <tr><th scope="row">July 2027</th><td class="num" data-fee="libor" data-month="2027-07" data-cents="28750" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$287.50</td><td class="num">not published</td><td class="num">not published</td></tr>
+          <tr><th scope="row">August 2027</th><td class="num" data-fee="libor" data-month="2027-08" data-cents="24167" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$241.67</td><td class="num">not published</td><td class="num">not published</td></tr>
+          <tr><th scope="row">September 2027</th><td class="num" data-fee="libor" data-month="2027-09" data-cents="19583" data-source="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule" data-checked="2026-12-14" data-valid-to="2027-09-30">$195.83</td><td class="num">not published</td><td class="num">not published</td></tr>
+        </tbody>
+      </table>
       </div>
 
       <div class="jn-note">
-        <strong>Two points that are often misstated, and that matter to your number.</strong> First, <strong>errors-and-omissions insurance is not required by New York State law.</strong> It is commonly required by the <em>brokerage</em> &mdash; which means it is a question for whoever you are joining, not a fixed cost of being licensed, and only a brokerage can tell you the answer. Second, <strong>LIBOR dues are pro-rated by the month you join</strong>, so the annual figure is not what you would pay on day one; the amount depends on when in the year you start. Ask for the pro-rated figure for your actual start month.
+        <strong>How to read the month table.</strong>
+        <ul class="jt-list">
+          <li>The LIBOR column is LIBOR&rsquo;s &ldquo;total fees owed&rdquo; for that month. It already includes the $35 processing fee and, for October to December 2026, the rest of the 2026 NAR and NYSAR dues.</li>
+          <li>LIBOR&rsquo;s membership year runs from October 1 to September 30; NAR and NYSAR dues run on the calendar year. LIBOR dues are non-refundable, and so are OneKey&reg; MLS fees.</li>
+          <li>HGAR&rsquo;s March figure, $82.32, does not follow the pattern of the other months. It is shown as published by HGAR; confirm with OneKey before you rely on it.</li>
+          <li>Renewals that fall inside your first 12 months (LIBOR&rsquo;s next dues year from October 1, 2027, and OneKey after June 30, 2027) are not published yet, so they are not shown.</li>
+        </ul>
       </div>
 
       <div class="jn-note">
-        <strong>This is a floor, not a budget &mdash; and the gap matters.</strong> It deliberately excludes everything we could not price from a published schedule: your 77-hour qualifying course, errors-and-omissions insurance, anything your brokerage charges you, a lockbox device, signage, photography, business cards, a car, and the months before your first commission clears. We would rather give you one number we can stand behind than a confident-looking total that is half estimate.
+        <strong>Before you count OneKey&reg; MLS.</strong> OneKey is open to REALTORS&reg; only: you must belong to a REALTOR&reg; association to subscribe, and LIBOR is one route, not the only one. LIBOR also says a licensee&rsquo;s OneKey access runs through a Designated REALTOR&reg; broker who takes part in OneKey, so ask whether a brokerage takes part before you budget for it.
+      </div>
+
+      <div class="jn-note">
+        <strong>Errors-and-omissions insurance.</strong> The Department of State does not list errors-and-omissions insurance among the requirements for a salesperson licence. Whether you need it, and who pays for it, is a question for the brokerage you join.
+      </div>
+
+      <div class="jn-plain">
+        <h3>Two worked examples</h3>
+        <p>Scenario: you pass the exam on the first try, join LIBOR and OneKey&reg;, pay those fees yourself, and count nothing else. Each total is what you would owe at the start, not a 12-month cost: the LIBOR figure covers its membership year to September 30, 2027, and the OneKey figure runs to June 30, 2027. They are sums of published figures for this one scenario, not typical costs.</p>
+        <ul class="jt-list">
+          <li>Licence effective January 2027: $15 + $65 + $562.50 + $200 + $125.00 = <strong>$967.50</strong>.</li>
+          <li>Licence effective December 2026: $15 + $65 + $653.33 + $200 = <strong>$933.33</strong>, plus a OneKey subscriber fee for December that the current schedule does not list.</li>
+        </ul>
+      </div>
+      <p class="jt-small" id="fees-checked">Figures checked on <time datetime="2026-12-14">14 December 2026</time>. The State figures were checked through an archive copy of the Department of State page (see Sources). Fee schedules change: confirm each figure with its publisher before you rely on it.</p>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="not-priced">
+    <div class="jn-wrap">
+      <h2 id="not-priced">What we could not price</h2>
+      <p class="jn-lead">These costs are real, but we found no published price that applies to everyone. The planner below leaves each one blank for you to fill in.</p>
+      <ul class="jt-list">
+        <li><strong>77-hour qualifying course.</strong> Each school sets its own tuition, and the Department of State publishes no price. Ask the school for the total, including its own final exam.</li>
+        <li><strong>Continuing education.</strong> 22.5 hours before your first renewal, priced by each school. It is due in your second year, not your first.</li>
+        <li><strong>REBNY membership and RLS access.</strong> REBNY does not publish its dues on its public site; it says its 2027 dues reflect a 3% increase. Ask the brokerage whether you need the REBNY RLS for the areas you will work.</li>
+        <li><strong>A different REALTOR&reg; association, if not LIBOR.</strong> Ask that association for its new-member schedule.</li>
+        <li><strong>Any month the schedules above do not list.</strong> Use the figure from LIBOR or OneKey once it is published.</li>
+        <li><strong>Errors-and-omissions (E&amp;O) insurance.</strong> We found no official published price, and whether you need it is brokerage policy. Ask whether it is required, who pays, how much, and what it covers.</li>
+        <li><strong>Brokerage fees</strong>, whether monthly, per deal, or for technology, a desk or onboarding. Each brokerage sets its own. Ask for every fee in writing.</li>
+        <li><strong>Lockbox or electronic key access.</strong> We could not verify a published price. Ask who pays for key access, and how much.</li>
+        <li><strong>Marketing:</strong> business cards, signs, photography, online ads, a website. Your choice, and New York&rsquo;s advertising rules apply to the content. Ask which marketing the brokerage pays for.</li>
+        <li><strong>Transportation:</strong> car, fuel, parking, tolls, transit.</li>
+        <li><strong>Technology:</strong> phone plan, CRM, e-signature, software. Ask which tools are included.</li>
+      </ul>
+      <p>Living costs while you wait for your first commission to clear are not a business cost, but they decide how long you can keep going. The planner can show them on a separate line.</p>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="first-year-planner">
+    <div class="jn-wrap">
+      <h2 id="first-year-planner">Plan your own first year</h2>
+      <p class="jn-lead">Choose the month your licence takes effect, tick what applies to you, and add the costs only you can price. The planner adds the published fees for that month to your own figures and lists everything it has left out.</p>
+      <noscript><p>The planner needs JavaScript to add up the figures. Every published fee it uses is in the tables above, and every cost it asks you to price is in the list above.</p></noscript>
+      <div class="jt-tool" id="fyp-tool" hidden>
+        <p class="jt-small">What you type here stays in this browser tab. We do not receive it.</p>
+        <div class="jt-errsum" id="fyp-errors" tabindex="-1" hidden>
+          <h3>There is a problem</h3>
+          <ul id="fyp-error-list"></ul>
+        </div>
+        <form id="fyp-form" novalidate>
+          <fieldset class="jt-set">
+            <legend>Your start month</legend>
+            <div class="jt-field">
+              <label for="fyp-month">The month your licence takes effect</label>
+              <span class="jt-hint" id="fyp-month-hint">If you are already licensed, choose the month you join LIBOR and OneKey&reg; MLS. The published fees are pro-rated by this month.</span>
+              <select id="fyp-month" aria-describedby="fyp-month-hint"></select>
+            </div>
+          </fieldset>
+
+          <fieldset class="jt-set">
+            <legend>State licensing</legend>
+            <div class="jt-check"><input type="checkbox" id="fyp-licensed"><label for="fyp-licensed">I am already licensed</label></div>
+            <div class="jt-field" id="fyp-attempts-field">
+              <label for="fyp-attempts">How many times do you expect to sit the State exam?</label>
+              <span class="jt-hint" id="fyp-attempts-hint">Each attempt is charged the exam fee in the table above.</span>
+              <input type="text" id="fyp-attempts" inputmode="numeric" autocomplete="off" spellcheck="false" value="1" aria-describedby="fyp-attempts-hint">
+            </div>
+          </fieldset>
+
+          <fieldset class="jt-set">
+            <legend>Association and MLS</legend>
+            <div class="jt-check"><input type="checkbox" id="fyp-libor" checked><label for="fyp-libor">I will join the Long Island Board of REALTORS&reg; (LIBOR)</label></div>
+            <div class="jt-field" id="fyp-assoc-field" hidden>
+              <label for="fyp-assoc">Your association&rsquo;s dues (per year)</label>
+              <span class="jt-hint" id="fyp-assoc-hint">Ask the association for its new-member schedule.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-assoc" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-assoc-hint" data-freq="year" data-item="Your association&rsquo;s dues"></div>
+            </div>
+            <div class="jt-check"><input type="checkbox" id="fyp-libor-paid"><label for="fyp-libor-paid">My brokerage pays my association dues</label></div>
+            <div class="jt-check"><input type="checkbox" id="fyp-onekey" checked aria-describedby="fyp-onekey-hint"><label for="fyp-onekey">I will subscribe to OneKey&reg; MLS</label></div>
+            <p class="jt-hint" id="fyp-onekey-hint">OneKey access also depends on your brokerage taking part in OneKey. Ask before you count this cost.</p>
+            <p class="jt-hint jt-warn" id="fyp-onekey-warn" hidden>OneKey requires REALTOR&reg; membership.</p>
+            <div class="jt-check"><input type="checkbox" id="fyp-onekey-paid"><label for="fyp-onekey-paid">My brokerage pays my MLS fees</label></div>
+          </fieldset>
+
+          <fieldset class="jt-set">
+            <legend>Costs only you can price</legend>
+            <p class="jt-hint">Leave a line blank if you do not know it yet. Blank lines are listed under &ldquo;Not included&rdquo;.</p>
+            <div class="jt-field" id="fyp-course-field">
+              <label for="fyp-course">77-hour qualifying course (one-time)</label>
+              <span class="jt-hint" id="fyp-course-hint">Ask the school for the total, including its own final exam.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-course" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-course-hint" data-freq="once" data-item="77-hour qualifying course"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-ce">Continuing education (one-time)</label>
+              <span class="jt-hint" id="fyp-ce-hint">22.5 hours are due before your first renewal, in your second year. Enter it now only if you plan to start early.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-ce" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-ce-hint" data-freq="once" data-item="Continuing education"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-rebny">REBNY membership and RLS access (per year)</label>
+              <span class="jt-hint" id="fyp-rebny-hint">Ask the brokerage whether you need the REBNY RLS for the areas you will work.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-rebny" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-rebny-hint" data-freq="year" data-item="REBNY membership and RLS access"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-unlisted">Association or MLS fees for a month the schedules do not list (one-time)</label>
+              <span class="jt-hint" id="fyp-unlisted-hint">Use the figure from LIBOR or OneKey once it is published.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-unlisted" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-unlisted-hint" data-freq="once" data-item="Association or MLS fees the schedules do not list"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-eo">Errors-and-omissions (E&amp;O) insurance (per year)</label>
+              <span class="jt-hint" id="fyp-eo-hint">Ask whether it is required, who pays, how much, and what it covers.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-eo" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-eo-hint" data-freq="year" data-item="Errors-and-omissions (E&amp;O) insurance"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-brk-once">Brokerage fees charged once, such as onboarding (one-time)</label>
+              <span class="jt-hint" id="fyp-brk-once-hint">Ask for every fee in writing.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-brk-once" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-brk-once-hint" data-freq="once" data-item="Brokerage one-time fees"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-brk-month">Brokerage fees charged every month, such as desk or technology fees (per month)</label>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-brk-month" inputmode="decimal" autocomplete="off" spellcheck="false" data-freq="month" data-item="Brokerage monthly fees"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-brk-deal">Brokerage per-deal fees for the deals you expect this year (per year)</label>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-brk-deal" inputmode="decimal" autocomplete="off" spellcheck="false" data-freq="year" data-item="Brokerage per-deal fees"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-lockbox">Lockbox or electronic key access (per year)</label>
+              <span class="jt-hint" id="fyp-lockbox-hint">Ask who pays for key access, and how much.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-lockbox" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-lockbox-hint" data-freq="year" data-item="Lockbox or electronic key access"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-marketing">Marketing: business cards, signs, photography, online ads, a website (per year)</label>
+              <span class="jt-hint" id="fyp-marketing-hint">Ask which marketing the brokerage pays for.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-marketing" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-marketing-hint" data-freq="year" data-item="Marketing"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-transport">Transportation: car, fuel, parking, tolls, transit (per month)</label>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-transport" inputmode="decimal" autocomplete="off" spellcheck="false" data-freq="month" data-item="Transportation"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-tech">Technology: phone plan, CRM, e-signature, software (per month)</label>
+              <span class="jt-hint" id="fyp-tech-hint">Ask which tools are included.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-tech" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-tech-hint" data-freq="month" data-item="Technology"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-other-label-1">Other cost 1: what it is (optional)</label>
+              <input type="text" id="fyp-other-label-1" maxlength="60" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="jt-field">
+              <label for="fyp-other-1">Other cost 1: amount (per year)</label>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-other-1" inputmode="decimal" autocomplete="off" spellcheck="false" data-freq="year" data-item="Other cost 1" data-label-from="fyp-other-label-1"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-other-label-2">Other cost 2: what it is (optional)</label>
+              <input type="text" id="fyp-other-label-2" maxlength="60" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="jt-field">
+              <label for="fyp-other-2">Other cost 2: amount (per year)</label>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-other-2" inputmode="decimal" autocomplete="off" spellcheck="false" data-freq="year" data-item="Other cost 2" data-label-from="fyp-other-label-2"></div>
+            </div>
+            <div class="jt-field">
+              <label for="fyp-other-label-3">Other cost 3: what it is (optional)</label>
+              <input type="text" id="fyp-other-label-3" maxlength="60" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="jt-field">
+              <label for="fyp-other-3">Other cost 3: amount (per year)</label>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-other-3" inputmode="decimal" autocomplete="off" spellcheck="false" data-freq="year" data-item="Other cost 3" data-label-from="fyp-other-label-3"></div>
+            </div>
+          </fieldset>
+
+          <details>
+            <summary>Add your living costs (optional)</summary>
+            <fieldset class="jt-set">
+              <legend>Living costs (optional)</legend>
+              <div class="jt-field">
+                <label for="fyp-living">Living costs per month</label>
+                <span class="jt-hint" id="fyp-living-hint">The planner shows these on their own line, apart from your business costs.</span>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="fyp-living" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fyp-living-hint"></div>
+              </div>
+              <div class="jt-field">
+                <label for="fyp-months">Months to cover</label>
+                <input type="text" id="fyp-months" inputmode="numeric" autocomplete="off" spellcheck="false">
+              </div>
+            </fieldset>
+          </details>
+
+          <div class="jt-actions"><button type="submit" class="jt-btn">Update my plan</button></div>
+        </form>
+        <p class="jt-status" id="fyp-status" role="status"></p>
+        <div class="jt-out" id="fyp-out" hidden>
+          <div class="jn-scroll" role="region" tabindex="0" aria-labelledby="fyp-caption">
+          <table class="jn-tbl">
+            <caption id="fyp-caption">Your plan, to the cent</caption>
+            <thead><tr><th scope="col">Cost</th><th scope="col" style="text-align:right">Amount</th></tr></thead>
+            <tbody id="fyp-rows"></tbody>
+          </table>
+          </div>
+          <h3 id="fyp-missing-title">Not included</h3>
+          <ul class="jt-list" id="fyp-missing" aria-labelledby="fyp-missing-title"></ul>
+          <div class="jn-call jn-call-path jt-call">
+            <p class="jt-call-lead">Ask every brokerage you talk to which of these costs it covers, including us.</p>
+            <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+            <a class="jn-btn jn-btn-call" href="tel:+17188500010" data-rec-call="tool-result">Call the office <span class="jt-nowrap">(718) 850-0010</span></a>
+            <p class="jt-call-alt"><a href="/join/contact/" data-rec-cta="planner-to-contact">Or request a conversation</a> &middot; <a href="#questions-to-ask" data-rec-cta="planner-to-questions">Questions to ask any brokerage</a></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -239,7 +523,7 @@
       <p>Here is a real one instead. In NAR&rsquo;s 2026 Member Profile, median gross income in 2025 was <strong>$8,000</strong> for members with two years of experience or less, against <strong>$88,500</strong> for those with sixteen years or more. That is a survey of NAR members who were still members when asked, so it cannot see anyone who already left &mdash; it understates the difficulty rather than overstating it.</p>
       <p>And if you want an attrition figure that has actually been through peer review: a study in the <em>Review of Financial Studies</em> analysing 8.5 million listings and 567,230 distinct agents across 60 MLS platforms found that inexperienced agents exit at a rate <strong>near 30% a year</strong>, against under 5% for the most experienced. Separately, an analysis of state licence records in Wisconsin and Arizona found roughly <strong>half of licensees have let their licence lapse by year five or six</strong>.</p>
       <p>Those are real numbers with real methods behind them, and they say something quite different from &ldquo;87% fail in year one.&rdquo; Attrition is steady and it is concentrated in the early years &mdash; not a cliff you either survive or do not.</p>
-      <p>What that means practically: plan for a long runway before commission income is dependable, and ask any brokerage what the first ninety days actually look like before you commit to one. The $1,136 above (or $1,111; see the disputed line) comes before any of that starts.</p>
+      <p>What that means practically: plan for a long runway before commission income is dependable, and ask any brokerage what the first ninety days actually look like before you commit to one. The published fees above come before any of that starts.</p>
       <p class="jn-src"><strong>Sources.</strong> National Association of REALTORS&reg; 2026 Member Profile, released 25 June 2026 (n=5,116, 1.7% adjusted response rate); its income figures are for 2025, as NAR&rsquo;s news release of the same date states (checked December 2026) &mdash; a survey of self-selected members, which by construction cannot see anyone who already left. Gilbukh &amp; Goldsmith-Pinkham, &ldquo;Heterogeneous Real Estate Agents and the Housing Cycle,&rdquo; <em>Review of Financial Studies</em> 37(11), November 2024 &mdash; transaction records, not a survey. Relitix analysis of Wisconsin and Arizona state licence records, March 2023. Retrieved October 2026.</p>
     </div>
   </section>
@@ -253,6 +537,7 @@
         <li><strong>Pass the state exam.</strong></li>
         <li><strong>Find your sponsoring broker.</strong> You need one <em>before</em> your licence can be issued &mdash; the application requires your broker&rsquo;s licence information, and the broker has to authorise it from their side. This is why &ldquo;should I find a broker before or after the exam&rdquo; has a real answer: you can interview whenever you like, but the licence does not exist until a broker signs on.</li>
         <li><strong>Join an association and an MLS.</strong> Separate from your licence, with separate fees. Ask which ones your brokerage carries before you assume.</li>
+        <li><strong>Renew every two years.</strong> Renewal needs a sponsoring broker and the State renewal fee. You can renew from three months before your licence expires, and there is no grace period. Before your first renewal you need 22.5 hours of continuing education.</li>
       </ol>
     </div>
   </section>
@@ -268,7 +553,7 @@
 
   <section class="jn-sec">
     <div class="jn-wrap">
-      <h2>What to ask any brokerage &mdash; including us</h2>
+      <h2 id="questions-to-ask">What to ask any brokerage &mdash; including us</h2>
       <p class="jn-lead">These are the questions worth asking.</p>
       <ul>
         <li>What will I pay you, and when &mdash; monthly, per transaction, or both? Get the full stack, not just the split.</li>
@@ -295,7 +580,6 @@
           <li><strong>Leads:</strong> we do not promise them.</li>
         </ul>
       </div>
-      <p class="jn-src"><strong>Sources.</strong> NYS Department of State published licensing fees and salesperson requirements. Long Island Board of REALTORS&reg; and OneKey&reg; MLS published fee schedules. Retrieved October 2026. Fee schedules change &mdash; verify current figures with LIBOR and OneKey before relying on them. General information about process, not legal or financial advice.</p>
     </div>
   </section>
 
@@ -306,6 +590,23 @@
       <a class="jn-btn jn-btn-call" href="tel:+17188500010" data-rec-call="page-end" aria-label="Call (718) 850-0010, the Gadura Real Estate office">Call (718) 850-0010</a>
           <p class="jn-explorer-nudge">Not sure where you fit yet? <a href="/join/explorer/" data-rec-cta="newagent-to-explorer">Answer two questions</a> and we will show you only the part of our research that applies to you. No sign-up and nothing to type.</p>
       <span class="jn-alt">Or <a href="/join/contact/" data-rec-cta="newagent-primary">request a conversation in writing</a></span>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="fee-sources">
+    <div class="jn-wrap">
+      <h2 id="fee-sources">Sources for the fees and rules on this page</h2>
+      <ul class="jt-list jt-links">
+        <li>NYS Department of State, <a rel="nofollow" href="https://dos.ny.gov/real-estate-agent">Become a Real Estate Salesperson</a>: the exam, application and renewal fees, the 77-hour course and the licence requirements. Checked on 14 December 2026 through an <a rel="nofollow" href="https://web.archive.org/web/20260712022746/https://dos.ny.gov/real-estate-agent">archive copy, captured 12 July 2026</a>.</li>
+        <li>NYS Department of State, <a rel="nofollow" href="https://dos.ny.gov/real-estate-salesperson-frequently-asked-questions">salesperson frequently asked questions</a>: continuing education and renewal. Checked on 14 December 2026 through an <a rel="nofollow" href="https://web.archive.org/web/20260712024133/https://dos.ny.gov/real-estate-salesperson-frequently-asked-questions">archive copy, captured 12 July 2026</a>.</li>
+        <li>Long Island Board of REALTORS&reg;, <a rel="nofollow" href="https://www.lirealtor.com/brokers-agents/join-us/dues-schedule">dues schedule</a> and <a rel="nofollow" href="https://www.lirealtor.com/brokers-agents/join-us/faqs">membership FAQs</a>. Checked on 14 December 2026.</li>
+        <li>National Association of REALTORS&reg;, <a rel="nofollow" href="https://www.nar.realtor/membership/dues-information">dues information</a>. Checked on 14 December 2026.</li>
+        <li>OneKey&reg; MLS, <a rel="nofollow" href="https://corporate.onekeymls.com/join">how to join</a>. Checked on 14 December 2026.</li>
+        <li>Hudson Gateway Association of REALTORS&reg; (HGAR), <a rel="nofollow" href="https://www.hgar.com/membership/fee-schedule">OneKey&reg; MLS subscriber fee schedule through June 30, 2027</a>. Checked on 14 December 2026.</li>
+        <li>REBNY, <a rel="nofollow" href="https://www.rebny.com/become-a-member/">membership</a> and <a rel="nofollow" href="https://www.rebny.com/rls-faqs/">RLS FAQs</a>. Checked on 14 December 2026.</li>
+        <li>19 NYCRR 175.25, New York&rsquo;s rules for real estate advertising, <a rel="nofollow" href="https://www.law.cornell.edu/regulations/new-york/19-NYCRR-175.25">via Cornell&rsquo;s Legal Information Institute</a>. Checked on 14 December 2026.</li>
+      </ul>
+      <p class="jn-src">Fee schedules change: confirm each figure with its publisher before you rely on it. This page is general information about process, not legal or financial advice. For questions about your own situation, ask the supervising broker or your own lawyer.</p>
     </div>
   </section>
 
@@ -380,5 +681,7 @@
 </div>
 <script src="/js/mobile-nav.js" defer></script>
 <script src="/js/recruiting-analytics.js" defer></script>
+<script src="/js/join-tools.js" defer></script>
+<script src="/js/first-year-planner.js" defer></script>
 </body>
 </html>

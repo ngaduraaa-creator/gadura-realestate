@@ -323,6 +323,100 @@ htmlFiles('join').forEach(function (rel) {
   });
 });
 
+/* ----------------------------------------- tool pages (spec 13 section 4) */
+
+var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+  'October', 'November', 'December'];
+function longDate(iso) { return Number(iso.slice(8, 10)) + ' ' + MONTH_NAMES[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4); }
+
+// Every element carrying data-fee, with the text that follows its opening tag.
+function feeRows(html) {
+  var out = [];
+  html.replace(/<[a-z]+\b([^>]*\sdata-fee="[^"]*"[^>]*)>([^<]*)/g, function (m, attrText, text) {
+    var a = attrs(' ' + attrText);
+    out.push({
+      fee: a['data-fee'], month: a['data-month'] || '', cents: a['data-cents'], validTo: a['data-valid-to'] || '',
+      checked: a['data-checked'], captured: a['data-captured'], text: text
+    });
+    return m;
+  });
+  return out;
+}
+
+function toolPage(rel, html, o) {
+  check(rel + ': tool section is hidden until its script runs', html.indexOf('<div class="jt-tool" id="' + o.tool + '" hidden>') !== -1);
+  var form = new RegExp('<form id="' + o.form + '"([^>]*)>').exec(html);
+  check(rel + ': tool form present', !!form);
+  if (form) check(rel + ': tool form has no action or method', !/\s(?:action|method)=/.test(form[1]), form[1]);
+  var region = html.slice(html.indexOf('id="' + o.tool + '"'), html.indexOf('</form>', html.indexOf('id="' + o.form + '"')));
+  check(rel + ': no tool field has a name attribute', !/<(?:input|select|button)\b[^>]*\sname=/.test(region));
+  check(rel + ': no text areas', !/<textarea/i.test(html));
+  check(rel + ': no number inputs', !/type="number"/.test(region));
+  check(rel + ': exactly one role="status"', (html.match(/role="status"/g) || []).length === 1);
+  check(rel + ': no FAQPage, HowTo or JobPosting markup', !/"@type"\s*:\s*"(?:FAQPage|HowTo|JobPosting)"/.test(html));
+  var ids = {};
+  read(o.script).replace(/(?:\bel|getElementById)\('([A-Za-z0-9_-]+)'\)/g, function (m, id) { ids[id] = 1; return m; });
+  Object.keys(ids).forEach(function (id) {
+    check(rel + ': has #' + id + ', which ' + o.script + ' uses', html.indexOf('id="' + id + '"') !== -1);
+  });
+  var lib = html.indexOf('<script src="/js/join-tools.js" defer></script>');
+  var own = html.indexOf('<script src="/' + o.script + '" defer></script>');
+  check(rel + ': loads js/join-tools.js before ' + o.script, lib !== -1 && own > lib);
+  check(rel + ': one inline call block after the results', (html.match(/data-rec-call="tool-result"/g) || []).length === 1);
+  // Same number on every tel: link, shown as dialled. (No number is written here:
+  // scripts/dgp/test_phone_consistency.py keeps phone literals out of scripts/.)
+  var dialled = {};
+  html.replace(/<a\b[^>]*href="tel:([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, function (m, num, text) {
+    var d = /^\+1(\d{10})$/.exec(num);
+    var shown = d ? '(' + d[1].slice(0, 3) + ') ' + d[1].slice(3, 6) + '-' + d[1].slice(6) : '?';
+    dialled[num] = 1;
+    check(rel + ': tel link shows the number it dials', text.replace(/<[^>]+>/g, '').indexOf(shown) !== -1, num + ' ' + text);
+    return m;
+  });
+  check(rel + ': every tel link dials the same number', Object.keys(dialled).length === 1, Object.keys(dialled).join(', '));
+  o.ctas.forEach(function (label) {
+    check(rel + ': link data-rec-cta="' + label + '"', html.indexOf('data-rec-cta="' + label + '"') !== -1);
+  });
+}
+
+var NEW_AGENTS = 'join/new-agents/index.html';
+var naHtml = read(NEW_AGENTS);
+var naRows = feeRows(naHtml);
+var pageSchedule = T.scheduleFrom(naRows, null);
+same('planner: page data equals the published schedule', pageSchedule, REFERENCE_SCHEDULE);
+runPlanner('planner (page data)', pageSchedule);
+naRows.forEach(function (r) {
+  var c = Number(r.cents);
+  if (r.month) {
+    check('month table shows its data: ' + r.fee + ' ' + r.month,
+      r.text === T.formatCents(c) || (c % 100 === 0 && r.text === T.formatDollars(c)), r.text + ' vs ' + T.formatCents(c));
+  }
+  if (r.captured) {
+    check('archive capture date before the check date: ' + r.fee, isoDay(r.captured) !== null && r.captured <= r.checked,
+      r.captured + ' / ' + r.checked);
+  }
+});
+var naChecked = naRows.map(function (r) { return r.checked; }).sort();
+var naStated = /id="fees-checked">Figures checked on <time datetime="([^"]+)">([^<]+)<\/time>/.exec(naHtml);
+check(NEW_AGENTS + ': states when its figures were checked', !!naStated);
+if (naStated) {
+  same(NEW_AGENTS + ': "Figures checked on" is the oldest data-checked', naStated[1], naChecked[0]);
+  same(NEW_AGENTS + ': "Figures checked on" text matches its datetime', naStated[2], longDate(naStated[1]));
+}
+check(NEW_AGENTS + ': planner heading', naHtml.indexOf('<h2 id="first-year-planner">Plan your own first year</h2>') !== -1);
+check(NEW_AGENTS + ': questions anchor for the planner link', naHtml.indexOf('id="questions-to-ask"') !== -1);
+check(NEW_AGENTS + ': the fixed $1,136 floor is gone', !/\$1,136|\$1,111|\$225\b/.test(naHtml));
+check(NEW_AGENTS + ': worked examples match the planner', naHtml.indexOf('<strong>$967.50</strong>') !== -1 &&
+  naHtml.indexOf('<strong>$933.33</strong>') !== -1);
+naHtml.replace(/<input\b[^>]*\sdata-freq="([^"]*)"[^>]*>/g, function (tag, freq) {
+  check(NEW_AGENTS + ': amount field frequency ' + freq, /^(?:once|month|year)$/.test(freq), tag);
+  check(NEW_AGENTS + ': amount field has a list name', /\sdata-item="[^"]+"/.test(tag), tag);
+  return tag;
+});
+toolPage(NEW_AGENTS, naHtml, {
+  tool: 'fyp-tool', form: 'fyp-form', script: 'js/first-year-planner.js', ctas: ['planner-to-contact', 'planner-to-questions']
+});
+
 console.log((failed ? 'FAIL' : 'PASS') + ': ' + passed + ' checks passed, ' + failed + ' failed' +
   ' (calculator cases ' + calcCases.length + ', planner cases ' + plannerCases.length +
   ', pages with dated figures ' + pagesWithFigures.length + ', build date ' + BUILD_DATE + ')');
