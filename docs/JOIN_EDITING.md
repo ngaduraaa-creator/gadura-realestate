@@ -96,3 +96,9 @@ The seven pages share chrome and were assembled from `thank-you.html` (PR #110).
 Edit the HTML directly; there is no build step. Keep the shared header and the
 legal footer byte-identical across all seven, and the GA4 block byte-identical
 on the six pages that carry it.
+
+The legal footer is a copy of the site's current footer: the block from
+`<!-- GRE_LEGAL_FOOTER_START -->` to `<!-- GRE_LEGAL_FOOTER_END -->` in
+`thank-you.html`, markers included. Do not edit it here. Whenever the site's
+footer changes, these seven pages change with it, byte for byte, in the same
+commit; the markers are there so a footer sweep finds them.
