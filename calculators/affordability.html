@@ -121,7 +121,7 @@
 <section class="hero">
   <div class="container">
     <h1>How Much Home Can You Afford?</h1>
-    <p>Type your income, debts and savings. The page compares several kinds of loans side by side, with New York's closing taxes counted in. SONYMA is the State of New York Mortgage Agency. It helps some first-time buyers with the down payment.</p>
+    <p>Type your income, debts and savings. The page compares several kinds of loans side by side, with New York's closing taxes counted in. SONYMA is the State of New York Mortgage Agency. It helps some buyers with the down payment.</p>
   </div>
 </section>
 
@@ -162,13 +162,6 @@
       </select>
     </div>
     <div>
-      <label for="ftb">First-time Buyer?</label>
-      <select id="ftb">
-        <option value="1" selected>Yes</option>
-        <option value="0">No</option>
-      </select>
-    </div>
-    <div>
       <label for="vet">Can You Use a VA Loan?</label>
       <select id="vet">
         <option value="0" selected>No</option>
@@ -181,9 +174,9 @@
 <div id="scenariosContainer" class="scenarios"></div>
 <p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 
-<p style="font-size:14px;color:#555">These are planning estimates, not a loan offer. The page assumes a house or condo. Housing costs can take up to 31% of income before tax, and housing and all other debts together up to 43% (FHA, with or without SONYMA) or 45% (other loans). A lender may use other limits.</p>
+<p style="font-size:14px;color:#555">These are planning estimates, not a loan offer. The page assumes a house or condo. Housing costs can take up to 31% of income before tax, and housing and all other debts together up to 43% (FHA; the SONYMA FHA Plus card uses the same limit) or 45% (other loans). A lender may use other limits.</p>
 <p style="font-size:14px;color:#555">Closing costs include the mortgage recording tax, the mansion tax from $1 million, title insurance at 0.5%, lender fees at 1% of the loan, and our estimate for the attorney, inspection, appraisal and recording (about $4,400 in the city and $5,300 on Long Island). For FHA loans they also include the 1.75% upfront insurance, paid in cash. A lender can add it to the loan instead, so you need less cash and pay a little more each month. The page leaves out the property tax and insurance a lender collects in advance, and the Peconic Bay tax in five East End towns of Suffolk. Mortgage insurance is our estimate: 0.6% of the loan a year for the conventional loan and 0.5% for HomeReady. FHA and the other programs also have a top loan amount, set each year by county, which this page does not check.</p>
-<p style="font-size:14px;color:#555">The FHA + SONYMA card adds 0.40 of a point to the rate you type, because SONYMA charges more on the first mortgage when you use its down payment loan. SONYMA has income and price limits: see <a href="https://hcr.ny.gov/down-payment-assistant-loan-dpal" rel="noopener" style="text-decoration:underline">SONYMA's down payment loan</a> and the <a href="https://hcr.ny.gov/lirp-income-and-purchase-price-limits" rel="noopener" style="text-decoration:underline">limits for its Low Interest Rate program</a>. Its FHA program may use other limits, so ask the lender. Other sources: <a href="https://www.hud.gov/hud-partners/single-family-handbook-4000-1" rel="noopener" style="text-decoration:underline">HUD Handbook 4000.1</a> for FHA, <a href="https://singlefamily.fanniemae.com/media/document/pdf/homeready-fact-sheet" rel="noopener" style="text-decoration:underline">Fannie Mae</a> for HomeReady, <a href="https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/" rel="noopener" style="text-decoration:underline">VA</a> for VA loans, and <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="text-decoration:underline">Form MT-15</a> and the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="text-decoration:underline">New York State Tax Department</a> for the taxes. Checked December 11, 2026.</p>
+<p style="font-size:14px;color:#555">The SONYMA FHA Plus card adds 0.40 of a point to the rate you type, because SONYMA charges more on its first mortgages when you use its down payment loan; with an FHA loan, SONYMA's assistance is available only through FHA Plus, so ask the lender whether the increase applies. SONYMA has income and price limits: see <a href="https://hcr.ny.gov/down-payment-assistant-loan-dpal" rel="noopener" style="text-decoration:underline">SONYMA's down payment loan</a> and the <a href="https://hcr.ny.gov/lirp-income-and-purchase-price-limits" rel="noopener" style="text-decoration:underline">limits for its Low Interest Rate program</a>. Its FHA program may use other limits, so ask the lender. Other sources: <a href="https://www.hud.gov/hud-partners/single-family-handbook-4000-1" rel="noopener" style="text-decoration:underline">HUD Handbook 4000.1</a> for FHA, <a href="https://singlefamily.fanniemae.com/media/document/pdf/homeready-fact-sheet" rel="noopener" style="text-decoration:underline">Fannie Mae</a> for HomeReady, <a href="https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/" rel="noopener" style="text-decoration:underline">VA</a> for VA loans, and <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="text-decoration:underline">Form MT-15</a> and the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="text-decoration:underline">New York State Tax Department</a> for the taxes. Checked December 11, 2026.</p>
 
 <div class="cta">
   <h3 style="font-family:Montserrat;color:var(--navy);margin-bottom:8px">Want a real pre-approval letter?</h3>
@@ -255,9 +248,8 @@ function render(){
     {label: 'FHA', downPct: 0.035, dti: 0.43, fha: true, note: '3.5% down · credit score 580 or more'},
     {label: 'Conventional', downPct: 0.05, dti: 0.45, miRate: 0.006, note: '5% down · mortgage insurance'}
   ];
-  if (el('ftb').value === '1') {
-    kinds.push({label: 'FHA + SONYMA', downPct: 0.035, dti: 0.43, fha: true, sonyma: true, note: 'Up to $15,000 loan, forgiven after 10 years · rate 0.40 higher · income and price limits apply'});
-  }
+  // SONYMA's FHA Plus program serves first-time buyers and previous homeowners.
+  kinds.push({label: 'SONYMA FHA Plus', downPct: 0.035, dti: 0.43, fha: true, sonyma: true, note: 'Up to $15,000 loan, forgiven after 10 years · rate 0.40 higher · ask the lender which limits apply'});
   // HomeReady has an income limit but is not only for first-time buyers.
   kinds.push({label: 'HomeReady', downPct: 0.03, dti: 0.45, miRate: 0.005, note: 'Fannie Mae loan · 3% down · income up to 80% of the area median'});
   if (el('vet').value === '1') {
