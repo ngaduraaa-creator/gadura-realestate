@@ -2,17 +2,28 @@
 """
 rebuild_sitemap.py — Rebuild sitemap.xml from every HTML file on disk.
 
-Includes priority + lastmod hints for AI engines.
+A page is listed only if it passes the shared eligibility policy in
+scripts/dgp/sitemap_eligibility.py (no noindex, no redirect stub, has a
+canonical) and its canonical URL is the page's own URL.
+
+No <lastmod> is written. File modification times and commit dates record
+checkouts and sitewide template edits, not content changes, so they are not
+an accurate last-modified date for a page.
 """
 from __future__ import annotations
-import datetime as dt
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://gadurarealestate.com"
-TODAY = dt.date.today().isoformat()
+
+sys.path.insert(0, str(ROOT / "scripts" / "dgp"))
+try:
+    import sitemap_eligibility as eligibility  # noqa: E402
+except ImportError as exc:  # fail closed: never write a sitemap without the policy
+    print(f"ERROR: cannot import sitemap eligibility policy: {exc}", file=sys.stderr)
+    sys.exit(1)
 
 EXCLUDE_DIRS = {
     ".git", ".github", ".netlify", ".claude",
@@ -38,6 +49,7 @@ NOINDEX_PATHS = {
     "neighborhoods/brooklyn/index.html",
     "portfolio/index.html",
     "privacy.html",
+    "sell/index.html",
 }
 
 
@@ -78,7 +90,19 @@ def priority_for(rel: str) -> tuple[float, str]:
     return 0.5, "monthly"
 
 
-def collect() -> list[Path]:
+def canonical_is_self(html: str, loc: str) -> bool:
+    """True when the page's canonical, made absolute, is the page's own URL."""
+    m = eligibility.CANON_RE.search(html)
+    if not m:
+        return False
+    canon = m.group(1).strip()
+    if canon.startswith("/"):
+        canon = DOMAIN + canon
+    return canon.rstrip("/") == loc.rstrip("/")
+
+
+def collect(skipped: dict[str, list[str]] | None = None) -> list[Path]:
+    disallows = eligibility.robots_disallows()
     out = []
     for p in ROOT.rglob("*.html"):
         rel = p.relative_to(ROOT)
@@ -88,13 +112,25 @@ def collect() -> list[Path]:
             continue
         if rel.as_posix() in NOINDEX_PATHS:
             continue
+        loc = url_for(p)
+        html = p.read_text(encoding="utf-8", errors="ignore")
+        ok, reason = eligibility.check(loc, html=html, robots_disallows=disallows)
+        if ok and not reason.startswith("EXCEPTION:") and not canonical_is_self(html, loc):
+            ok, reason = False, "CANONICAL_NOT_SELF"
+        if not ok:
+            if skipped is not None:
+                skipped.setdefault(reason, []).append(rel.as_posix())
+            continue
         out.append(p)
-    return sorted(out)
+    return sorted(out, key=url_for)
 
 
 def main() -> int:
-    pages = collect()
+    skipped: dict[str, list[str]] = {}
+    pages = collect(skipped)
     print(f"Total pages: {len(pages)}")
+    for reason, rels in sorted(skipped.items()):
+        print(f"Skipped {len(rels)} ({reason}): {', '.join(sorted(rels))}")
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -102,13 +138,8 @@ def main() -> int:
         rel = p.relative_to(ROOT).as_posix()
         loc = url_for(p)
         prio, cf = priority_for(rel)
-        try:
-            mtime = dt.date.fromtimestamp(p.stat().st_mtime).isoformat()
-        except Exception:
-            mtime = TODAY
         lines.append("  <url>")
         lines.append(f"    <loc>{escape(loc)}</loc>")
-        lines.append(f"    <lastmod>{mtime}</lastmod>")
         lines.append(f"    <changefreq>{cf}</changefreq>")
         lines.append(f"    <priority>{prio:.2f}</priority>")
         lines.append("  </url>")

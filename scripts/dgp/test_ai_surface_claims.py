@@ -25,10 +25,11 @@ guards structurally cannot reach.
 
 BASELINE
 --------
-Two files are in violation right now. Removing those claims is a BROKER and
-COUNSEL decision about advertising representations, not an engineering change,
-so this gate does not silently rewrite them. Instead the known violations are
-recorded in BASELINE below and reported loudly on every run.
+BASELINE is empty as of 2026-12-11: the six claims recorded on 2026-08-31 in
+llms.txt and llms-full.txt were removed when those files were rewritten, so any
+claim this gate detects now fails it. Removing a claim is a broker and counsel
+decision about advertising representations, not an engineering change, so the
+gate reports claims and never rewrites them.
 
 The gate FAILS on:
   - any violation in a file not in BASELINE  (a NEW regression)
@@ -61,6 +62,13 @@ SURFACES = [
     ".well-known/ai-plugin.json",
     "humans.txt",
     ".well-known/humans.txt",
+    # Third copies served at the undotted /well-known/ path, and the OpenAPI
+    # description removed on 2026-12-11. Listed so a copy that comes back is scanned.
+    "well-known/ai-plugin.json",
+    "well-known/humans.txt",
+    "openapi.yaml",
+    ".well-known/openapi.yaml",
+    "well-known/openapi.yaml",
 ]
 
 # Claim classes prohibited by the governed advertising position (LA-3B0x) and,
@@ -93,22 +101,29 @@ CLAIMS = {
         r"\bguarantee(?:d|s)?\b",
         "guarantee language",
     ),
+    # Added 2026-12-11. Until then these surfaces named national origins and a
+    # religion and claimed languages, and no class here could see it: language
+    # capability is unconfirmed, and naming groups signals a preference (fair
+    # housing). Any mention now fails until a broker decides otherwise.
+    "language_or_origin": (
+        r"\bmultilingual\b|\bfluen(?:t|tly|cy)\b"
+        r"|\b(?:hindi|punjabi|bengali|bangla|urdu|gujarati|creole|spanish)\b"
+        r"|\b(?:guyanese|hispanic|latino|latina|caribbean|sikh)\b"
+        r"|\bindo[-\s]caribbean\b|\bsouth\s+asian\b",
+        "language-fluency or national-origin/religion wording",
+    ),
+    "expertise_claim": (
+        r"\bexperts?\b|\bexpertise\b|\bspecialists?\b"
+        r"|\bspeciali[sz](?:es|ed|ing|ation|ations)\b|\bspecialty\b"
+        r"|\btrusted\b|\bskilled\b",
+        "unsupported expertise claim ('expert', 'specialist', 'trusted')",
+    ),
 }
 
-# Known, accepted-for-now violations. AWAITING BROKER + COUNSEL REVIEW.
-# Recorded 2026-08-31. Shrink to {} as content is cleared.
-BASELINE: dict[str, set[str]] = {
-    "llms.txt": {
-        "self_serving_rating",
-        "review_count",
-        "superlative_best",
-        "superlative_top",
-    },
-    "llms-full.txt": {
-        "self_serving_rating",
-        "review_count",
-    },
-}
+# Known, accepted-for-now violations. The six recorded 2026-08-31 were all
+# cleared on 2026-12-11, when llms.txt and llms-full.txt were rewritten, so
+# the baseline is empty and any claim this gate detects fails it.
+BASELINE: dict[str, set[str]] = {}
 
 
 def scannable(text: str) -> str:
@@ -133,8 +148,33 @@ def scannable(text: str) -> str:
     return text
 
 
+def _json_strings(node):
+    """Every string value in a parsed JSON document, depth first."""
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from _json_strings(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _json_strings(value)
+
+
 def scan(path: pathlib.Path) -> set[str]:
-    text = scannable(path.read_text(encoding="utf-8", errors="ignore"))
+    raw = path.read_text(encoding="utf-8", errors="ignore")
+    if path.suffix == ".json":
+        # Every JSON value is double-quoted, so scannable() would erase it;
+        # scan the parsed string values instead.
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"FAIL: {path.relative_to(ROOT)} is not valid JSON: {exc}")
+        text = "\n".join(_json_strings(data))
+    elif path.suffix in (".yaml", ".yml"):
+        # YAML values are often double-quoted as well; drop only comment lines.
+        text = re.sub(r"(?m)^\s*#.*$", " ", raw)
+    else:
+        text = scannable(raw)
     return {
         key
         for key, (pattern, _) in CLAIMS.items()

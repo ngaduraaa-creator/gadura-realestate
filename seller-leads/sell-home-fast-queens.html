@@ -143,7 +143,7 @@
   <link rel="stylesheet" href="../css/conversion-widgets.css">
 </head>
 <body>
-    <div class="top-bar"><div class="container top-bar-inner"><span>Gadura Real Estate, LLC | 106-09 101st Ave, Ozone Park, NY 11416</span><a href="tel:+17188500010" class="top-phone">Cell: (718) 850-0010 | Office: (718) 850-0010</a></div></div>
+    <div class="top-bar"><div class="container top-bar-inner"><span>Gadura Real Estate, LLC | 106-09 101st Ave, Ozone Park, NY 11416</span><a href="tel:+17188500010" class="top-phone">Office: (718) 850-0010</a></div></div>
     <header class="header" id="header"><div class="container header-inner"><a href="/" class="logo"><img width="200" height="60" fetchpriority="high" src="/images/logo-full.png" alt="Gadura Real Estate LLC" style="height:44px;width:auto;"></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/neighborhoods/">Neighborhoods</a>
       <a href="/long-island/">Long Island</a><a href="/community/">Communities</a><a href="/for-sale/">Homes For Sale</a><a href="/services/buy-home-queens-long-island.html">Buy</a><a href="/services/sell-home-queens-long-island.html">Sell</a><a href="/blog/">Blog</a><a href="/#contact" class="nav-cta">Free Consultation</a></nav><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div></header>
 <nav data-gre-breadcrumb aria-label="Breadcrumb" style="max-width:1200px;margin:0 auto;padding:10px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:.82rem;line-height:1.6;color:#5b6675;word-break:break-word;"><a href="/" style="color:#1b2a6b;text-decoration:none;">Home</a><span aria-hidden="true" style="margin:0 7px;color:#9aa4b2;">&rsaquo;</span><a href="/seller-leads" style="color:#1b2a6b;text-decoration:none;">Seller Leads</a><span aria-hidden="true" style="margin:0 7px;color:#9aa4b2;">&rsaquo;</span><span style="color:#5b6675;">Sell Home Fast Queens</span></nav>
@@ -248,32 +248,37 @@
         <div class="container">
             <h2>Tell Me About Your Queens Home</h2>
             <p>I'll follow up with a fast-sale strategy tailored to your property and timeline.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Selling Soon, Queens">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="sq-first-name">First Name *</label><input type="text" placeholder="First Name" id="sq-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="sq-last-name">Last Name</label><input type="text" placeholder="Last Name" id="sq-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="sq-phone">Phone *</label><input type="tel" placeholder="(917) 000-0000" id="sq-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="sq-email">Email</label><input type="email" placeholder="your@email.com" id="sq-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address</label>
-                <input type="text" placeholder="Address, Queens NY">
-                <label>What's your timeline to sell?</label>
-                <select>
+                <label for="sq-address">Property Address</label>
+                <input type="text" placeholder="Address, Queens NY" id="sq-address" name="address" autocomplete="address-line1">
+                <label for="sq-timeline">What's your timeline to sell?</label>
+                <select id="sq-timeline" name="timeline">
                     <option value="">Select...</option>
                     <option>Immediately — within 30 days</option>
                     <option>Within 60 days</option>
                     <option>Within 90 days</option>
                     <option>Flexible but want to move fast</option>
                 </select>
-                <label>What price are you hoping for?</label>
-                <input type="text" placeholder="e.g., $650,000 or 'not sure — need valuation'">
-                <label>Any additional details about your situation?</label>
-                <textarea rows="3" placeholder="Tell me anything helpful — why you're selling, condition of the property, etc."></textarea>
-                <button class="form-submit">Get My Fast Sale Consultation</button>
+                <label for="sq-price-hoped-for">What price are you hoping for?</label>
+                <input type="text" placeholder="e.g., $650,000 or 'not sure — need valuation'" id="sq-price-hoped-for" name="price_hoped_for">
+                <label for="sq-message">Any additional details about your situation?</label>
+                <textarea id="sq-message" name="message" rows="3" placeholder="Tell me anything helpful — why you're selling, condition of the property, etc."></textarea>
+                <button type="submit" class="form-submit">Get My Fast Sale Consultation</button>
                 <p class="form-note">100% free and confidential.</p>
-            </div>
+            </form>
         </div>
     </section>
 
@@ -308,7 +313,7 @@
   </div>
 </div>
 
-<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Gadura Real Estate, LLC | Nitin Gadura | Licensed NYS Real Estate Salesperson | Cell: (917) 705-0132 | Office: (917) 705-0132</p></div></div></footer>
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Gadura Real Estate, LLC | Nitin Gadura | Licensed NYS Real Estate Salesperson | Cell: (917) 705-0132 | Office: (718) 850-0010</p></div></div></footer>
     <script defer src="/js/main.js"></script>
     <div class="compliance-bar"><div class="compliance-inner"><div class="compliance-badges"><span class="compliance-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Equal Housing Opportunity</span><span class="compliance-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>NYS Licensed</span><span class="compliance-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Fair Housing Act</span></div><p class="compliance-text">Nitin Gadura and Gadura Real Estate, LLC are committed to full compliance with the Fair Housing Act, the New York State Human Rights Law, and all federal, state, and local fair housing regulations. We do not discriminate on the basis of race, color, religion, sex, national origin, familial status, disability, sexual orientation, gender identity, age, marital status, military status, citizenship status, or any other protected class.</p></div></div>
   <script src="/js/chat-widget.js?v=2" defer></script>
@@ -331,11 +336,11 @@
     </p>
 
     <p class="gre-lf-fh">
-      <strong>Equal Housing Opportunity.</strong> Gadura Real Estate, LLC complies with the federal Fair Housing Act (42 U.S.C. §§3601–3619), New York Human Rights Law §296, NY Executive Law §170-d (source of income), and NYC Administrative Code §8-107. We do not discriminate on the basis of race, color, creed, religion, national origin, citizenship or immigration status, sex, sexual orientation, gender identity or expression, age, marital status, familial status, pregnancy, disability, military status, domestic-violence-victim status, or lawful source of income including Section 8 vouchers, CityFHEPS, SSDI, or any other lawful subsidy. All licensees have completed NY DOS–required fair-housing and implicit-bias continuing education (19 NYCRR §177.9). <a href="/fair-housing.html">Fair Housing policy</a> · <a rel="nofollow" href="https://www.hud.gov/fairhousing">File a HUD complaint</a>.
+      <strong>Equal Housing Opportunity.</strong> Gadura Real Estate, LLC complies with the federal Fair Housing Act (42 U.S.C. §§3601–3619), New York Human Rights Law §296 (including lawful source of income), and NYC Administrative Code §8-107. We do not discriminate on the basis of race, color, creed, religion, national origin, citizenship or immigration status, sex, sexual orientation, gender identity or expression, age, marital status, familial status, pregnancy, disability, military status, domestic-violence-victim status, or lawful source of income including Section 8 vouchers, CityFHEPS, SSDI, or any other lawful subsidy. All licensees complete the fair housing and implicit-bias continuing education New York requires for license renewal (Real Property Law §441(3)). <a href="/fair-housing.html">Fair Housing policy</a> · <a rel="nofollow" href="https://www.hud.gov/fairhousing">File a HUD complaint</a>.
     </p>
 
     <p class="gre-lf-agency">
-      <strong>NY Agency Disclosure (RPL §443):</strong> <a href="/agency-disclosure.html">Read the disclosure</a> · <a rel="nofollow" href="https://dos.ny.gov/system/files/documents/2022/08/dos-1736-a-f-disclosure-regarding-real-estate-agency-relationship-for-buyer-and-seller.pdf">Download DOS-1736-a (PDF)</a>. <strong>Commissions are negotiable</strong> and are not set by law (19 NYCRR §175.7). Pursuant to the 2024 NAR settlement, written buyer-broker agreements are required prior to MLS-listed property tours. If you are currently represented by another broker, this is not a solicitation. <a href="/standard-operating-procedures.html">NY Standard Operating Procedures (RPL §442-h)</a>.
+      <strong>NY Agency Disclosure (RPL §443):</strong> <a href="/agency-disclosure.html">Read the disclosure</a> · <a rel="nofollow" href="https://dos.ny.gov/buyer-and-seller-disclosure-form-english">Download DOS-1736 (PDF)</a>. <strong>Commissions are negotiable</strong> and are not set by law. Pursuant to the 2024 NAR settlement, written buyer-broker agreements are required prior to MLS-listed property tours. If you are currently represented by another broker, this is not a solicitation. <a href="/standard-operating-procedures.html">NY Standard Operating Procedures (RPL §442-h)</a>.
     </p>
 
     <p class="gre-lf-dmca">
@@ -351,6 +356,7 @@
       <li><a href="/terms.html">Terms</a></li>
       <li><a href="/accessibility.html">Accessibility (WCAG 2.1 AA)</a></li>
       <li><a href="/fair-housing.html">Fair Housing</a></li>
+      <li><a rel="nofollow" href="https://dos.ny.gov/fair-housing-notice">NYS Housing and Anti-Discrimination Notice</a></li>
       <li><a href="/agency-disclosure.html">Agency Disclosure</a></li>
       <li><a href="/standard-operating-procedures.html">Standard Operating Procedures</a></li>
       <li><a href="/dmca.html">DMCA</a></li>

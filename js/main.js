@@ -82,6 +82,24 @@
 var greForm = (function(){
   var TIMEOUT_MS = 15000;
   var PHONE_RE = /\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/;
+  /* Wording: Spanish on pages marked lang="es", English everywhere else. */
+  var T = /^es\b/i.test(document.documentElement.getAttribute('lang') || '') ? {
+    sending: 'Enviando\u2026',
+    ok: 'Su solicitud fue enviada a nuestro servicio de formularios.',
+    okNote: 'Esto no confirma que haya llegado a nuestra oficina.',
+    okAlt: 'Si prefiere hablar ahora, o si no recibe respuesta,',
+    fail: 'No pudimos confirmar que su solicitud se haya enviado.',
+    failAlt: 'Int\u00e9ntelo de nuevo, o',
+    call: 'llame al ', or: ' o ', email: 'escriba a ', use: 'use nuestra ', page: 'p\u00e1gina de contacto'
+  } : {
+    sending: 'Sending\u2026',
+    ok: 'Your request was submitted to our form service.',
+    okNote: 'This does not confirm that it has reached our office.',
+    okAlt: 'If you would rather talk now, or you do not hear back,',
+    fail: 'We could not confirm that your request was submitted.',
+    failAlt: 'Please try again, or',
+    call: 'call ', or: ' or ', email: 'email ', use: 'use our ', page: 'contact page'
+  };
   function pageContacts(form){
     var out = {}, i, a, m, addr;
     var tels = document.querySelectorAll('a[href^="tel:"]');
@@ -109,10 +127,10 @@ var greForm = (function(){
   function altLine(c, lead){
     var p = document.createElement('p');
     p.appendChild(text(lead + ' '));
-    if (c.tel) { p.appendChild(text('call ')); p.appendChild(link(c.tel.href, c.tel.text)); }
-    if (c.tel && c.mail) p.appendChild(text(' or '));
-    if (c.mail) { p.appendChild(text('email ')); p.appendChild(link(c.mail.href, c.mail.text)); }
-    if (!c.tel && !c.mail) { p.appendChild(text('use our ')); p.appendChild(link('/contact.html', 'contact page')); }
+    if (c.tel) { p.appendChild(text(T.call)); p.appendChild(link(c.tel.href, c.tel.text)); }
+    if (c.tel && c.mail) p.appendChild(text(T.or));
+    if (c.mail) { p.appendChild(text(T.email)); p.appendChild(link(c.mail.href, c.mail.text)); }
+    if (!c.tel && !c.mail) { p.appendChild(text(T.use)); p.appendChild(link('/contact.html', T.page)); }
     p.appendChild(text('.'));
     return p;
   }
@@ -125,16 +143,16 @@ var greForm = (function(){
     var h = document.createElement('p');
     h.style.cssText = 'font-weight:700;margin:0 0 6px;';
     if (ok) {
-      h.textContent = 'Your request was submitted to our form service.';
+      h.textContent = T.ok;
       d.appendChild(h);
       var n = document.createElement('p');
-      n.textContent = 'This does not confirm that it has reached our office.';
+      n.textContent = T.okNote;
       d.appendChild(n);
-      d.appendChild(altLine(c, 'If you would rather talk now, or you do not hear back,'));
+      d.appendChild(altLine(c, T.okAlt));
     } else {
-      h.textContent = 'We could not confirm that your request was submitted.';
+      h.textContent = T.fail;
       d.appendChild(h);
-      d.appendChild(altLine(c, 'Please try again, or'));
+      d.appendChild(altLine(c, T.failAlt));
     }
     var ps = d.getElementsByTagName('p');
     for (var i = 1; i < ps.length; i++) ps[i].style.margin = '0 0 6px';
@@ -149,7 +167,7 @@ var greForm = (function(){
     var prior = form.querySelector('.form-outcome-fail');
     if (prior) prior.parentNode.removeChild(prior);
     var orig = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending…'; }
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = T.sending; }
     var done = false;
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); fail(); }, TIMEOUT_MS);
@@ -157,12 +175,24 @@ var greForm = (function(){
       if (done) return; done = true; clearTimeout(timer);
       form.removeAttribute('data-sending');
       if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = orig; }
-      form.appendChild(outcome(contacts, false));
+      var box = outcome(contacts, false);
+      form.appendChild(box);
+      /* Disabling the button dropped keyboard focus, so put it back. The message
+         goes below the button, which may be at the bottom of the screen. */
+      if (btn) btn.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center' });
     }
     function accepted(){
       if (done) return; done = true; clearTimeout(timer);
       while (form.firstChild) form.removeChild(form.firstChild);
-      form.appendChild(outcome(contacts, true));
+      /* The message is much shorter than the form it replaces, so on a phone it
+         can end up above the visible screen. Focus it and bring it into view. */
+      var box = outcome(contacts, true);
+      form.appendChild(box);
+      box.setAttribute('tabindex', '-1');
+      box.style.outline = 'none';
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: 'center' });
       if (onAccepted) onAccepted();
     }
     var opts = { method: 'POST', body: body, headers: { 'Accept': 'application/json' } };
@@ -172,15 +202,61 @@ var greForm = (function(){
       .then(function(d){ if (d && (d.success === true || d.success === 'true')) accepted(); else fail(); })
       .catch(fail);
   }
-  return { send: send };
+  function notice(form){ return outcome(pageContacts(form), true); }
+  return { send: send, notice: notice };
 })();
+
+/* ---- REQUIRED-FIELD CHECK (forms marked novalidate) ----
+   These forms carry novalidate, so the browser does not stop an empty or
+   malformed submit; the handler calls check() first and sends nothing when it
+   returns false. It applies only the rules already written in the form
+   (required, type=email); a required field holding only spaces counts as
+   empty. Each problem field gets aria-invalid and a short message tied to it
+   by aria-describedby, and focus moves to the first one. Values are never
+   changed, and nothing is sent or tracked here. */
+greForm.check = function(form){
+  var i, el, id, msg, v, blank, rest, first = null;
+  var marked = form.querySelectorAll('[data-gre-err]');
+  for (i = 0; i < marked.length; i++) {
+    el = marked[i]; id = el.getAttribute('data-gre-err');
+    msg = document.getElementById(id);
+    if (msg) msg.parentNode.removeChild(msg);
+    rest = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function(t){ return t && t !== id; }).join(' ');
+    if (rest) el.setAttribute('aria-describedby', rest); else el.removeAttribute('aria-describedby');
+    el.removeAttribute('aria-invalid'); el.removeAttribute('data-gre-err');
+  }
+  for (i = 0; i < form.elements.length; i++) {
+    el = form.elements[i];
+    if (!el.willValidate) continue;
+    v = el.validity; blank = el.required && !/\S/.test(el.value || '');
+    if (v.valid && !blank) continue;
+    id = (el.id || (form.id || 'form') + '-field' + i) + '-error';
+    msg = document.createElement('p');
+    msg.id = id; msg.className = 'form-field-error';
+    msg.style.cssText = 'margin:4px 0 8px;padding:4px 8px;border-radius:4px;font-size:.85rem;line-height:1.4;text-align:left;' +
+      'background:#fdecec;color:#5c1111;border:1px solid #e3a3a3;';
+    msg.textContent = (blank || v.valueMissing) ? 'Please fill in this field.' :
+      (v.typeMismatch && el.type === 'email') ? 'Please enter an email address like name@example.com.' :
+      (el.validationMessage || 'Please check this field.');
+    el.parentNode.insertBefore(msg, el.nextSibling);
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('data-gre-err', id);
+    el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + id).replace(/^\s+/, ''));
+    if (!first) first = el;
+  }
+  if (first) first.focus();
+  return !first;
+};
 
 /* ---- HOME VALUATION FORM ---- */
 (function(){
   const form = document.getElementById('valuation-form');
-  if(!form) return;
+  if(!form || form.tagName !== 'FORM') return;
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    /* The browser shows its own message, in the visitor's language, for an
+       empty required field; nothing is sent until the fields are filled in. */
+    if (form.reportValidity && !form.reportValidity()) return;
     var formData = new FormData(form);
     formData.append('_subject', 'Free Home Valuation Request \u2014 Gadura RE');
     formData.append('_template', 'table');
@@ -194,9 +270,29 @@ var greForm = (function(){
 /* ---- CONTACT FORM ---- */
 (function(){
   const form = document.getElementById('contact-form');
-  if(!form) return;
+  if(!form || form.tagName !== 'FORM') return; // some pages use this id on the section around the form
+  /* A submit the handler below did not catch (for example, one sent before
+     this script ran) posts natively, and the form service returns the
+     visitor here as contact.html?sent=true, the form's _next. Show the same
+     notice the handler shows after an accepted submit. Only the literal
+     sent=true is tested; nothing from the address is read into the page. */
+  if (/(?:^|[?&])sent=true(?:&|$)/.test(location.search)) {
+    var note = greForm.notice(form);
+    /* Anyone can open this address, so the first line says "if". */
+    note.firstChild.textContent = 'If you just sent us a message, it was submitted to our form service.';
+    var host = document.querySelector('#main .page-hero .container');
+    note.style.maxWidth = '560px';
+    /* The header's ".page-hero p" colour rules (near-white text) would beat
+       the colour set on the box, leaving its lines unreadable on the pale
+       green background. Pin each line to the box's own dark green; the
+       links already inherit from their line. */
+    Array.prototype.forEach.call(note.getElementsByTagName('p'), function(p){ p.style.color = 'inherit'; });
+    if (host) host.appendChild(note); else form.parentNode.insertBefore(note, form);
+    note.scrollIntoView({ block: 'center' });
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (!greForm.check(form)) return;
     var formData = new FormData(form);
     formData.append('_subject', 'New Contact Lead \u2014 Gadura RE');
     formData.append('_template', 'table');
@@ -204,6 +300,28 @@ var greForm = (function(){
     greForm.send(form, 'https://formsubmit.co/ajax/nitin@gadurarealestate.com', formData,
       form.querySelector('[type=submit]'),
       function(){ document.dispatchEvent(new CustomEvent('gadura:contact_submitted')); });
+  });
+})();
+
+/* ---- FORMS MARKED data-gre-form ----
+   The destination is the form's own action (a FormSubmit address written in the
+   page). The script sends the same fields to that same address's AJAX endpoint,
+   so the visitor stays on the page and sees the shared outcome above; without
+   JavaScript the form posts natively to the same address. No inbox is named here.
+   The browser's own required/type checks run before the submit event fires. */
+(function(){
+  var FS = 'https://formsubmit.co/';
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-gre-form]'), function(form){
+    var action = form.getAttribute('action') || '';
+    if (action.indexOf(FS) !== 0 || action.indexOf(FS + 'ajax/') === 0) return; // not a FormSubmit address: native behaviour
+    var url = FS + 'ajax/' + action.slice(FS.length);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var formData = new FormData(form);
+      if (!formData.get('_template')) formData.append('_template', 'table');
+      if (!formData.get('_captcha')) formData.append('_captcha', 'false');
+      greForm.send(form, url, formData, form.querySelector('[type=submit]'));
+    });
   });
 })();
 
@@ -409,7 +527,7 @@ var greForm = (function(){
 (function(){
   if(!document.getElementById('office-map')) return;
   if(typeof L === 'undefined') return;
-  var map = L.map('office-map').setView([40.6820, -73.8452], 16);
+  var map = L.map('office-map').setView([40.6871, -73.8369], 16);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:18, attribution:'\u00a9 <a href="https://openstreetmap.org">OpenStreetMap</a>'
   }).addTo(map);
@@ -417,7 +535,7 @@ var greForm = (function(){
     html: '<div style="background:#00A651;color:#fff;padding:6px 12px;border-radius:6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);">Gadura Real Estate</div>',
     iconAnchor:[60,30], className:''
   });
-  L.marker([40.6820, -73.8452], {icon}).addTo(map)
+  L.marker([40.6871, -73.8369], {icon}).addTo(map)
     .bindPopup('<strong>Gadura Real Estate LLC</strong><br>106-09 101st Ave<br>Ozone Park, NY 11416<br><a href="tel:+19177050132" style="color:#00A651;font-weight:700;">(917) 705-0132</a> — Nitin Gadura').openPopup();
 })();
 

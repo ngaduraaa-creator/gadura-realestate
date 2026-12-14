@@ -236,7 +236,7 @@
                     <p>I built this resource section because I've met too many sellers who were burned by bad advice, wrong pricing, or agents who disappeared after the listing agreement. My job isn't just to list your home — it's to sell it, for the most money, in the least amount of time.</p>
                     <p>I bring a 173-page SEO-optimized web presence, professional photography, deep community relationships across Queens' Indian, Guyanese, Caribbean, and diverse communities, and an active network of qualified buyers. Whether you need a fast sale or the highest price, I'll build the right strategy for your situation.</p>
                     <div class="contact-links">
-                        <a href="tel:+17188500010">Call: (917) 705-0132</a>
+                        <a href="tel:+17188500010">Call: (718) 850-0010</a>
                         <a href="mailto:info@gadurarealestate.com" class="green">Email Nitin</a>
                     </div>
                 </div>
@@ -248,34 +248,36 @@
         <div class="container">
             <h2>Get Your Free Home Selling Consultation</h2>
             <p>Tell me about your situation. I'll call you back with honest answers — no pressure, no obligation.</p>
-            <div class="lead-form">
+            <form class="lead-form" action="https://formsubmit.co/info@gadurarealestate.com" method="POST" data-gre-form>
+                <input type="hidden" name="_subject" value="New Seller Lead - Consultation Request">
+                <input type="hidden" name="_next" value="https://gadurarealestate.com/thank-you.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-row">
-                    <div><label>First Name</label><input type="text" placeholder="First Name"></div>
-                    <div><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                    <div><label for="sl-first-name">First Name *</label><input type="text" placeholder="First Name" id="sl-first-name" name="first_name" required autocomplete="given-name"></div>
+                    <div><label for="sl-last-name">Last Name</label><input type="text" placeholder="Last Name" id="sl-last-name" name="last_name" autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div><label>Phone Number</label><input type="tel" placeholder="(917) 000-0000"></div>
-                    <div><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+                    <div><label for="sl-phone">Phone Number *</label><input type="tel" placeholder="(917) 000-0000" id="sl-phone" name="phone" required autocomplete="tel"></div>
+                    <div><label for="sl-email">Email Address</label><input type="email" placeholder="your@email.com" id="sl-email" name="email" autocomplete="email"></div>
                 </div>
-                <label>Property Address</label>
-                <input type="text" placeholder="Street address, Queens or Long Island">
-                <label>What's your situation?</label>
-                <select>
+                <label for="sl-address">Property Address</label>
+                <input type="text" placeholder="Street address, Queens or Long Island" id="sl-address" name="address" autocomplete="address-line1">
+                <label for="sl-situation">What's your situation?</label>
+                <select id="sl-situation" name="situation">
                     <option value="">Select one...</option>
                     <option>My listing expired — I need a new agent</option>
                     <option>I'm trying to sell FSBO but struggling</option>
                     <option>My home isn't selling — not sure why</option>
                     <option>I need to sell fast</option>
                     <option>I inherited a property</option>
-                    <option>I'm going through a divorce</option>
-                    <option>I'm facing foreclosure</option>
-                    <option>I want a cash offer</option>
                     <option>Other — I'll explain below</option>
                 </select>
-                <label>Anything else you'd like to share?</label>
-                <textarea rows="3" placeholder="Optional — tell me more about your situation or timeline..."></textarea>
-                <button class="form-submit">Send My Free Consultation Request</button>
-            </div>
+                <label for="sl-message">Anything else you'd like to share?</label>
+                <textarea id="sl-message" name="message" rows="3" placeholder="Optional — tell me more about your situation or timeline..."></textarea>
+                <button type="submit" class="form-submit">Send My Free Consultation Request</button>
+            </form>
         </div>
     </section>
 
@@ -298,7 +300,7 @@
   </div>
 </div>
 
-<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Gadura Real Estate, LLC | Nitin Gadura | Licensed NYS Real Estate Salesperson | Cell: (917) 705-0132 | Office: (917) 705-0132</p></div></div></footer>
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Gadura Real Estate, LLC | Nitin Gadura | Licensed NYS Real Estate Salesperson | Cell: (917) 705-0132 | Office: (718) 850-0010</p></div></div></footer>
     <script defer src="/js/main.js"></script>
     <div class="compliance-bar"><div class="compliance-inner"><div class="compliance-badges"><span class="compliance-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Equal Housing Opportunity</span><span class="compliance-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>NYS Licensed</span><span class="compliance-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Fair Housing Act</span></div><p class="compliance-text">Nitin Gadura and Gadura Real Estate, LLC are committed to full compliance with the Fair Housing Act, the New York State Human Rights Law, and all federal, state, and local fair housing regulations. We do not discriminate on the basis of race, color, religion, sex, national origin, familial status, disability, sexual orientation, gender identity, age, marital status, military status, citizenship status, or any other protected class.</p></div></div>
   <script src="/js/chat-widget.js?v=2" defer></script>
@@ -321,11 +323,11 @@
     </p>
 
     <p class="gre-lf-fh">
-      <strong>Equal Housing Opportunity.</strong> Gadura Real Estate, LLC complies with the federal Fair Housing Act (42 U.S.C. §§3601–3619), New York Human Rights Law §296, NY Executive Law §170-d (source of income), and NYC Administrative Code §8-107. We do not discriminate on the basis of race, color, creed, religion, national origin, citizenship or immigration status, sex, sexual orientation, gender identity or expression, age, marital status, familial status, pregnancy, disability, military status, domestic-violence-victim status, or lawful source of income including Section 8 vouchers, CityFHEPS, SSDI, or any other lawful subsidy. All licensees have completed NY DOS–required fair-housing and implicit-bias continuing education (19 NYCRR §177.9). <a href="/fair-housing.html">Fair Housing policy</a> · <a rel="nofollow" href="https://www.hud.gov/fairhousing">File a HUD complaint</a>.
+      <strong>Equal Housing Opportunity.</strong> Gadura Real Estate, LLC complies with the federal Fair Housing Act (42 U.S.C. §§3601–3619), New York Human Rights Law §296 (including lawful source of income), and NYC Administrative Code §8-107. We do not discriminate on the basis of race, color, creed, religion, national origin, citizenship or immigration status, sex, sexual orientation, gender identity or expression, age, marital status, familial status, pregnancy, disability, military status, domestic-violence-victim status, or lawful source of income including Section 8 vouchers, CityFHEPS, SSDI, or any other lawful subsidy. All licensees complete the fair housing and implicit-bias continuing education New York requires for license renewal (Real Property Law §441(3)). <a href="/fair-housing.html">Fair Housing policy</a> · <a rel="nofollow" href="https://www.hud.gov/fairhousing">File a HUD complaint</a>.
     </p>
 
     <p class="gre-lf-agency">
-      <strong>NY Agency Disclosure (RPL §443):</strong> <a href="/agency-disclosure.html">Read the disclosure</a> · <a rel="nofollow" href="https://dos.ny.gov/system/files/documents/2022/08/dos-1736-a-f-disclosure-regarding-real-estate-agency-relationship-for-buyer-and-seller.pdf">Download DOS-1736-a (PDF)</a>. <strong>Commissions are negotiable</strong> and are not set by law (19 NYCRR §175.7). Pursuant to the 2024 NAR settlement, written buyer-broker agreements are required prior to MLS-listed property tours. If you are currently represented by another broker, this is not a solicitation. <a href="/standard-operating-procedures.html">NY Standard Operating Procedures (RPL §442-h)</a>.
+      <strong>NY Agency Disclosure (RPL §443):</strong> <a href="/agency-disclosure.html">Read the disclosure</a> · <a rel="nofollow" href="https://dos.ny.gov/buyer-and-seller-disclosure-form-english">Download DOS-1736 (PDF)</a>. <strong>Commissions are negotiable</strong> and are not set by law. Pursuant to the 2024 NAR settlement, written buyer-broker agreements are required prior to MLS-listed property tours. If you are currently represented by another broker, this is not a solicitation. <a href="/standard-operating-procedures.html">NY Standard Operating Procedures (RPL §442-h)</a>.
     </p>
 
     <p class="gre-lf-dmca">
@@ -341,6 +343,7 @@
       <li><a href="/terms.html">Terms</a></li>
       <li><a href="/accessibility.html">Accessibility (WCAG 2.1 AA)</a></li>
       <li><a href="/fair-housing.html">Fair Housing</a></li>
+      <li><a rel="nofollow" href="https://dos.ny.gov/fair-housing-notice">NYS Housing and Anti-Discrimination Notice</a></li>
       <li><a href="/agency-disclosure.html">Agency Disclosure</a></li>
       <li><a href="/standard-operating-procedures.html">Standard Operating Procedures</a></li>
       <li><a href="/dmca.html">DMCA</a></li>

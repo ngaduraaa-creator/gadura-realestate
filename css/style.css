@@ -37,6 +37,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
+/* Phones: the fixed Call bar is about 70px tall. Keep a focused field above it. */
+@media (max-width: 768px) { html { scroll-padding-bottom: 90px; } }
 body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.7; }
 img  { max-width: 100%; height: auto; display: block; }
 a    { text-decoration: none; color: inherit; }
@@ -336,8 +338,28 @@ h4 { font-size: 1rem; }
 .form-group label { display: block; font-size: .72rem; color: rgba(255,255,255,.68); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border-radius: 2px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); color: #fff; font-size: .86rem; font-family: 'Inter', sans-serif; transition: border-color .18s; }
 .form-group input::placeholder { color: rgba(255,255,255,.3); }
-.form-group input:focus, .form-group select:focus { border-color: var(--blue); outline: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 2px var(--blue); }
 .form-group select option { background: #222; }
+/* Light form cards: readable fields. The .form-group rules above are tuned for the dark .val-form-box;
+   inside white/light cards they rendered typed text, labels and placeholders white-on-white (unreadable).
+   Scoped to the light containers that use .form-group: .lead-card (sell-my-house, home-value), .ref-form
+   (referral), #valuation-form-es (Spanish homepage) and #mortgage-calc (resources page). Dark containers
+   are unaffected. */
+.lead-card .form-group label, .ref-form .form-group label, #valuation-form-es .form-group label, #mortgage-calc .form-group label { color: #4a5568; }
+.lead-card .form-group input, .lead-card .form-group select, .lead-card .form-group textarea,
+.ref-form .form-group input, .ref-form .form-group select, .ref-form .form-group textarea,
+#valuation-form-es .form-group input, #valuation-form-es .form-group select, #valuation-form-es .form-group textarea,
+#mortgage-calc .form-group input, #mortgage-calc .form-group select { background: #fff; color: #1a2744; }
+/* Border only on unfocused fields, so each page's own :focus border (or the base rule above) still shows. */
+.lead-card .form-group input:not(:focus), .lead-card .form-group select:not(:focus), .lead-card .form-group textarea:not(:focus),
+.ref-form .form-group input:not(:focus), .ref-form .form-group select:not(:focus), .ref-form .form-group textarea:not(:focus),
+#valuation-form-es .form-group input:not(:focus), #valuation-form-es .form-group select:not(:focus), #valuation-form-es .form-group textarea:not(:focus),
+#mortgage-calc .form-group input:not(:focus), #mortgage-calc .form-group select:not(:focus) { border-color: #8a94a3; }
+.lead-card .form-group input::placeholder, .lead-card .form-group textarea::placeholder,
+.ref-form .form-group input::placeholder, .ref-form .form-group textarea::placeholder,
+#valuation-form-es .form-group input::placeholder, #valuation-form-es .form-group textarea::placeholder,
+.lead-form .form-group input::placeholder, .lead-form .form-group textarea::placeholder { color: #6b7587; }
+.lead-card .form-group select option, .ref-form .form-group select option, #valuation-form-es .form-group select option, #mortgage-calc .form-group select option { background: #fff; color: #1a2744; }
 .form-submit { width: 100%; }
 
 /* CONCIERGE SECTION */
@@ -383,7 +405,9 @@ h4 { font-size: 1rem; }
 .contact-form-section .form-group select,
 .contact-form-section .form-group textarea { background: #fff; border: 1px solid var(--border); color: var(--text); }
 .contact-form-section .form-group input::placeholder { color: var(--mid-gray); }
-.contact-form-section .form-group input:focus { border-color: var(--blue); }
+.contact-form-section .form-group input:focus,
+.contact-form-section .form-group select:focus,
+.contact-form-section .form-group textarea:focus { border-color: var(--blue); }
 #office-map { height: 300px; border-radius: 2px; overflow: hidden; border: 1px solid var(--border); }
 
 /* RESOURCES */
