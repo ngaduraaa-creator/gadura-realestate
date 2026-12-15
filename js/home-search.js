@@ -23,17 +23,18 @@
 
   // "Inwood, Manhattan" must not open Inwood in Nassau: a place named with one of these uses ZIPS only.
   var CITY_BOROUGHS = { 'brooklyn': 1, 'manhattan': 1, 'bronx': 1, 'the bronx': 1, 'staten island': 1 };
-  var STATE = /[ ,]+(?:usa|us|ny|nyc|new york|new york city)$/;
+  var STATE = /[ ,]+(?:usa|us|united states|united states of america|ny|nyc|new york|new york city)$/;
   var REGION = /[ ,]+(queens|brooklyn|manhattan|the bronx|bronx|staten island|nassau county|nassau|suffolk county|suffolk|long island)$/;
   var SHORT = { 's': 'south', 'so': 'south', 'n': 'north', 'no': 'north', 'e': 'east', 'w': 'west', 'ft': 'fort', 'mt': 'mount', 'hts': 'heights', 'saint': 'st', 'pk': 'park', 'bch': 'beach', 'vlg': 'village', 'gdns': 'gardens' };
-  var STREET = /^(?:st|street|ave|av|avenue|rd|road|blvd|boulevard|pl|place|dr|drive|ln|lane|ct|court|ter|terrace|pkwy|parkway|tpke|tpk|turnpike|hwy|highway|way|expy|expressway|cir|circle|cres|crescent|loop|sq|square|plz|plaza|path|walk|row)$/;
+  var STREET = /^(?:st|street|ave|av|avenue|rd|road|blvd|boulevard|pl|place|dr|drive|ln|lane|ct|court|ter|terrace|pkwy|parkway|tpke|tpk|turnpike|hwy|highway|way|expy|expressway|cir|circle|cres|crescent|loop|sq|square|plz|plaza|path|walk|row|concourse)$/;
   // Listings spell street types both ways ("Linden Blvd", "Linden Boulevard"); the tool matches part of a word,
   // so send the letters both spellings share.
-  var SHARED = { st: 'st', street: 'st', ave: 'av', av: 'av', avenue: 'av', blvd: 'b', boulevard: 'b', rd: 'r', road: 'r', pl: 'pl', place: 'pl', ln: 'l', lane: 'l', ct: 'c', court: 'c', pkwy: 'p', parkway: 'p', tpke: 't', tpk: 't', turnpike: 't', hwy: 'h', highway: 'h', expy: 'exp', expressway: 'exp' };
+  var SHARED = { st: 'st', street: 'st', ave: 'av', av: 'av', avenue: 'av', blvd: 'b', boulevard: 'b', rd: 'r', road: 'r', pl: 'pl', place: 'pl', ln: 'l', lane: 'l', ct: 'c', court: 'c', pkwy: 'p', parkway: 'p', tpke: 't', tpk: 't', turnpike: 't', hwy: 'h', highway: 'h', expy: 'exp', expressway: 'exp', concourse: 'conc' };
+  var BEFORE_STREET = /^(?:on|near|at|in|off|around|by)$/;
   var ABOUT_HOMES = /\d|\b(?:homes?|houses?|condos?|co-?ops?|apartments?|family|sale|rent|rentals?|in|near)\b/;
 
   function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }
-  function list(name, values) { return values.split(',').map(function (v) { return name + '[]=' + v; }); }
+  function list(name, values) { return values.split(/[,|]/).map(function (v) { return name + '[]=' + v; }); }
   function tidy(text) {
     return text.toLowerCase().replace(/[.'’]/g, '').replace(/[\s,]*,[\s,]*/g, ',').replace(/\s+/g, ' ').replace(/^[ ,]+/, '').replace(/[ ,]+$/, '');
   }
@@ -59,12 +60,37 @@
         if (has(ZIPS, within)) return zipParams(ZIPS[within]);
         if (!has(CITY_BOROUGHS, region[1])) return named(rest);
         if (has(ZIPS, rest) || has(ZIPS, spelled(rest))) return zipParams(ZIPS[has(ZIPS, rest) ? rest : spelled(rest)]);
-        return lookup(region[1]);
+        return null;
       }
       if (!STATE.test(key)) return null;
       key = key.replace(STATE, '');
     }
     return null;
+  }
+  function inBorough(text) { // "Astoria, Brooklyn": not a place we know, so show the borough that was named
+    var key = tidy(text.replace(/-/g, ' '));
+    while (STATE.test(key)) key = key.replace(STATE, '');
+    var region = key.match(REGION);
+    return region ? lookup(region[1]) : null;
+  }
+  function several(text) { // "Queens and Brooklyn", "11416 / Astoria": all of them, when the tool can mix them
+    var parts = text.split(/\s+(?:and|or)\s+|\s*[&\/+;]\s*/i);
+    if (parts.length < 2) return null;
+    var found = parts.map(areaOf);
+    if (found.some(function (f) { return !f || f[0] !== found[0][0]; })) return [];
+    return [found[0][0]].concat(found.reduce(function (all, f) { return all.concat(f.slice(1)); }, []).filter(function (v, i, all) { return all.indexOf(v) === i; }));
+  }
+  function leadingPlace(text) { // "Ozone Park homes for sale" -> Ozone Park
+    var words = tidy(text).replace(/[,-]/g, ' ').split(' ');
+    for (var i = words.length - 1; i > 0; i--) {
+      var found = place(words.slice(0, i).join(' '));
+      if (found) return found;
+    }
+    return null;
+  }
+  function ordinal(n) { // the tool finds "106th St", not "106 St"
+    var tens = n % 100, ones = n % 10;
+    return n + (tens > 10 && tens < 14 ? 'th' : ones === 1 ? 'st' : ones === 2 ? 'nd' : ones === 3 ? 'rd' : 'th');
   }
   function trailingPlace(text) { // "3 bedroom Ozone Park" -> Ozone Park
     var words = tidy(text).replace(/[,-]/g, ' ').split(' ');
@@ -78,6 +104,11 @@
     var words = tidy(text.replace(/#.*$/, '')).replace(/,/g, ' , ').split(/ +/);
     var start = 0;
     if (/^(?:apt|apartment|unit)$/.test(words[0])) start = words.indexOf(',') + 1;
+    var type = words.findIndex(function (w, n) { return n > start && STREET.test(w); });
+    for (var b = type - 1; b >= start; b--) if (BEFORE_STREET.test(words[b])) { start = b + 1; break; } // "house on Liberty Ave"
+    if (/^\d{1,3}$/.test(words[start] || '') && STREET.test(words[start + 1] || '') && !/^[a-z]$/.test(words[start + 2] || '') && !STREET.test(words[start + 2] || '')) { // "101 Ave"
+      return { house: '', name: ordinal(+words[start]) + ' ' + words[start + 1], after: words.slice(start + 2).join(' ') };
+    }
     var house = /^\d[\d-]*[a-z]?$/.test(words[start] || '') ? words[start++] : '';
     for (var i = start; i < words.length; i++) {
       if (words[i] === ',') return null;
@@ -93,13 +124,16 @@
     var zips = text.match(/\b\d{5}\b/g);
     return zips ? zipParams(zips.join(',')) : place(text);
   }
-  function addressUrl(found) {
-    // Queens house numbers are stored both as 85-54 and 8554, so a hyphenated number searches its street instead.
-    var hyphen = found.house.indexOf('-') > 0;
-    var area = areaOf(found.after) || (hyphen ? lookup('queens') : null);
-    var name = found.name.replace(/ ([a-z]+)$/, function (all, type) { return has(SHARED, type) ? ' ' + SHARED[type] : all; });
-    var text = hyphen || !found.house ? name : found.house + ' ' + name;
-    return BASE + '?aw_address=' + encodeURIComponent(text) + (area && (hyphen || !found.house) ? '&' + area.join('&') : '');
+  function addressUrl(found, mode) {
+    // Listings store Queens house numbers both as 85-54 and 8554, and the tool only matches the exact spelling.
+    // So a number that could be either searches its whole street; a short one ("123 Main St") is searched as typed.
+    var exact = found.house && !/-|\d{4}/.test(found.house);
+    var area = areaOf(found.after) || inBorough(' ' + found.after) || trailingPlace('x ' + found.after);
+    if (!area && found.house.indexOf('-') > 0) area = lookup('queens');
+    var name = found.name.replace(/(^| )(\d{1,3})(?= [a-z]+$)/, function (all, gap, n) { return gap + ordinal(+n); }).replace(/^ave? (?=[a-z]$)/, 'avenue ')
+      .replace(/ ([a-z]+)$/, function (all, type) { return has(SHARED, type) ? ' ' + SHARED[type] : all; });
+    return BASE + '?aw_address=' + encodeURIComponent(exact ? found.house + ' ' + name : name) +
+      (area ? '&' + area.join('&') : '') + (found.house || !has(TYPES, mode) ? '' : '&' + TYPES[mode].join('&')); // one address: show it whatever its type
   }
   function url(input, mode) {
     var text = String(input || '').slice(0, 120).replace(/[\ud800-\udfff]/g, '').trim();
@@ -108,8 +142,11 @@
     var mls = text.replace(/[.\s]/g, '').match(/^(?:onekey)?(?:mls)?(?:id|no|number)?[#:]*(?:key)?(\d{6,8})$/i);
     if (mls) return BASE + '?csv_listingID=' + mls[1];
     var area = place(text), found = area ? null : street(text);
-    if (found) return addressUrl(found);
-    area = area || areaOf(text) || (ABOUT_HOMES.test(text.toLowerCase()) ? trailingPlace(text) : null);
+    if (found) return addressUrl(found, mode);
+    var both = area ? null : several(text);
+    if (both) area = both.length ? both : null;
+    else area = area || areaOf(text) || inBorough(text) ||
+      (ABOUT_HOMES.test(text.toLowerCase()) ? trailingPlace(text) || leadingPlace(text) : null);
     return area ? BASE + '?' + area.concat(extra).join('&') : ADVANCED; // unknown place: let the visitor choose
   }
   var api = { url: url };
