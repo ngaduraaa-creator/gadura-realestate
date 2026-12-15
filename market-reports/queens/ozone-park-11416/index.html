@@ -202,6 +202,16 @@ img{display:block;max-width:100%}
   .mr-shell{display:block}
   .mr-side{display:none}
 }
+/* Readable disclaimer, and tables that fit a phone */
+.compliance p,.mr-main .compliance p,.compliance .disclaimer,.mr-main .compliance .disclaimer{color:rgba(255,255,255,.88);overflow-wrap:anywhere}
+.compliance p a,.mr-main .compliance p a{color:#7be0ab;border-bottom:0;overflow-wrap:anywhere}
+.compliance p a:hover,.mr-main .compliance p a:hover{color:#fff;background:none}
+.mr-main p,.mr-main li a{overflow-wrap:anywhere}
+.compliance .eho{flex-direction:column;width:80px;height:auto;min-height:60px;padding:8px 4px;font-size:.5rem}
+@media(max-width:600px){
+.delta-tbl th,.delta-tbl td{padding:10px 6px;font-size:.78rem;overflow-wrap:break-word}
+.delta-tbl th{font-size:.6rem;letter-spacing:.02em}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
