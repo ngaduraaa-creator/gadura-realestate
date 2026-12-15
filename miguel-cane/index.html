@@ -681,6 +681,7 @@
       .journey-header,
       .bilingual-grid,
       .contact-layout { grid-template-columns: 1fr; }
+      .contact-layout > *, .contact-card > div { min-width: 0; overflow-wrap: anywhere; }
       .town-grid { grid-template-columns: 1fr 1fr; }
       .mortgage-steps { grid-template-columns: 1fr 1fr; }
     }
@@ -868,7 +869,7 @@
         </div>
       </div>
 
-      <table class="comparison-table" aria-label="Queens vs Long Island home comparison">
+      <div class="table-scroll" role="region" aria-label="Queens and Long Island home comparison" tabindex="0" style="overflow-x:auto;max-width:100%;"><table class="comparison-table" aria-label="Queens vs Long Island home comparison">
         <thead>
           <tr>
             <th>Factor</th>
@@ -915,7 +916,7 @@
             <td class="td-li">Both competitive</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 
