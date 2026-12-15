@@ -227,10 +227,14 @@ html,body{margin:0;padding:0;background:#fff}
     commercial: ['pt=3']
   };
 
-  var state = { type:'all', area:'all', zip:null };
+  var state = { type:'all', area:'all', zip:null, query:null };
 
   // The map page ignores the area in its address, so this opens the results page, which follows it.
   function buildUrl(){
+    if (state.query) { // a typed place keeps the chosen type of home; an address or MLS number shows that home
+      var all = TYPES.all.join('&');
+      return window.GREHomeSearch.url(state.query, 'buy').replace(all, TYPES[state.type].join('&'));
+    }
     var place = state.zip
       ? ['ccz=zipcode', 'zipcode[]=' + state.zip]
       : ['ccz=county'].concat(COUNTIES[state.area].map(function(id){ return 'county[]=' + id; }));
@@ -246,17 +250,28 @@ html,body{margin:0;padding:0;background:#fff}
     document.querySelectorAll('.chip[data-group="'+group+'"]').forEach(c => c.classList.remove('active'));
   }
 
+  function highlight(group, value){
+    clearActive(group);
+    document.querySelectorAll('.chip[data-group="'+group+'"]').forEach(function(c){
+      if (c.getAttribute('data-' + group) === value) c.classList.add('active');
+    });
+  }
+
+  function takesType(q){ return window.GREHomeSearch.url(q, 'buy').indexOf(TYPES.all.join('&')) > -1; }
+  function clearQuery(){ state.query = null; document.getElementById('gad-search-input').value = ''; }
+
   window.gadSetType = function(el, t){
+    if (state.query && !takesType(state.query)) { clearQuery(); highlight('area', 'all'); }
     clearActive('type'); el.classList.add('active'); state.type = t; refresh(); return false;
   };
   window.gadSetArea = function(el, a){
-    clearActive('area'); el.classList.add('active'); state.area = a;
+    clearActive('area'); el.classList.add('active'); state.area = a; clearQuery();
     // clear ZIP when an area is chosen
     clearActive('zip'); state.zip = null;
     refresh(); return false;
   };
   window.gadSetZip = function(el, z){
-    clearActive('zip'); el.classList.add('active'); state.zip = z;
+    clearActive('zip'); el.classList.add('active'); state.zip = z; clearQuery();
     // force area back to "all" visually because ZIP overrides
     clearActive('area');
     var allArea = document.querySelector('.chip[data-group="area"][data-area="all"]');
@@ -267,14 +282,14 @@ html,body{margin:0;padding:0;background:#fff}
   window.gadSearchSubmit = function(e){
     e.preventDefault();
     var q = (document.getElementById('gad-search-input').value || '').trim();
-    if (!q) { refresh(); return false; }
-    if (/^\d{5}$/.test(q)) {
-      state.zip = q;
-      refresh();
-    } else {
-      document.getElementById('mapLoading').style.display = 'flex';
-      document.getElementById('gadMap').src = window.GREHomeSearch.url(q, 'buy');
-    }
+    state.zip = /^\d{5}$/.test(q) ? q : null;
+    state.query = q && !state.zip ? q : null;
+    state.area = 'all';
+    highlight('zip', state.zip);
+    highlight('area', state.query ? null : 'all');
+    // an address, an MLS number or an unknown place ignores the type, so show "all" rather than a wrong one
+    if (state.query && !takesType(q)) { state.type = 'all'; highlight('type', 'all'); }
+    refresh();
     return false;
   };
 
