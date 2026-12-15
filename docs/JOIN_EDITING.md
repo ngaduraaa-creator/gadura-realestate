@@ -21,7 +21,7 @@ Do not add, without a written owner release:
 - lead provision, in any volume
 - production figures, sales volume, awards or rankings
 - language-capability claims
-- response-time promises — these were removed site-wide deliberately in A3.1
+- response-time promises
 - promises about who answers the phone, how fast, or in confidence
 - best / top / #1 / expert / leading / trusted — NY advertising substantiation
 
@@ -109,7 +109,9 @@ Where events run:
   recruiting block sends `recruitment_phone_click` with `page_type: about-us`.
   `about.html` and `meet-the-agents.html` load GA4 (`G-9TM4LDZ7DD`) through
   `js/main.js`, which sends a generic `click` event with category "Phone Call"
-  on any `tel:` tap. Those taps are not `recruitment_phone_click`, so the
+  on any `tel:` tap; `about.html` also loads `js/enhanced-tracking.js`, which
+  sends a `cta_click` event with category "Phone Click" on the same taps.
+  Neither is `recruitment_phone_click`, so the
   recruiting call count does not include them. Do not add an analytics tag to
   a page just for this.
 
@@ -152,7 +154,7 @@ is in `js/join-tools.js`. After any change to a tool, its page or a fee, run
 
 ## Approval state
 
-Tracked outside this repository, in the war-room register. Ask the owner.
+Approval state is not recorded in this repository.
 
 ## Build
 
