@@ -11,11 +11,13 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-URL = re.compile(r"https://homes\.gadurarealestate\.com/idx/[^\"'<>\s\\`]*")
+URL = re.compile(r"https://homes\.gadurarealestate\.com/(?:idx/|\?cityID)[^\"'<>\s\\`]*")
 
 
 def problem(raw):
     url = html.unescape(raw).replace("%5B", "[").replace("%5D", "]")
+    if "/?cityID" in url:
+        return "opens a blank search form; use /idx/results/listings"
     path, _, query = url.partition("/idx/")[2].replace("&", "?", 1).partition("?")
     if path == "map/mapsearch" and query:
         return "the map ignores filters; use /idx/results/listings"
@@ -40,8 +42,8 @@ def main():
             if why:
                 bad.append(f"{path.relative_to(ROOT)}: {why}\n    {match.group(0)[:160]}")
     for probe in ("map/mapsearch&ccz=zipcode&zipcode=11423", "results/listings?ccz=zipcode&zipcode=11416,11417",
-                  "results/listings?ccz=city&city[]=Ozone+Park", "search/map?idxID=a001"):
-        assert problem("https://homes.gadurarealestate.com/idx/" + probe), f"guard misses {probe}"
+                  "results/listings?ccz=city&city[]=Ozone+Park", "search/map?idxID=a001", "/?cityID=11418"):
+        assert problem("https://homes.gadurarealestate.com" + (probe if probe[0] == "/" else "/idx/" + probe)), f"guard misses {probe}"
     print("\n".join(bad[:40]))
     print(f"{'FAIL' if bad else 'PASS'}: {len(files)} files, {len(bad)} bad home-search links")
     return 1 if bad else 0
