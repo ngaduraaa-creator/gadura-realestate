@@ -1,8 +1,125 @@
 /* ==========================================================================
    GADURA REAL ESTATE — LEGAL FOOTER STYLES
    (Typography/size overrides previously in this file were rolled back at
-    client request on 2026-04-22. Only the legal footer styles remain.)
+    client request on 2026-04-22.)
+   Also holds the focus ring, form feedback, calculator motion and breadcrumb
+   spacing, because this file is loaded on almost every page. The scripts are
+   js/senior-tools.js and js/main.js.
    ========================================================================== */
+
+/* Focus ring for typing fields. Many page styles switch the browser's own ring
+   off, so this needs !important. It sits inside the field, where the background
+   is known, so it shows on light and dark pages. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gre-ring, #007d3c) !important;
+  outline-offset: -2px !important;
+}
+
+/* A field the visitor tried to send empty or with a mistake. Its focus ring turns
+   red too, and the inner line shows on fields that have no border of their own. */
+.gre-invalid, [aria-invalid="true"] {
+  --gre-ring: #d92d20;
+  border-color: #d92d20 !important;
+  box-shadow: inset 0 0 0 1px #d92d20 !important;
+}
+
+form[data-sending="1"] [aria-busy="true"] { cursor: progress; opacity: .85; }
+.gre-check { width: 22px; height: 22px; margin-right: 8px; vertical-align: -5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gre-shake { animation: gre-shake .34s ease-in-out; }
+  .gre-pop { animation: gre-pop .24s ease-out; }
+  .gre-check path { stroke-dasharray: 20; animation: gre-draw .4s .12s ease-out both; }
+}
+
+/* Breadcrumb links picked up the main menu's spacing on about 640 pages. */
+nav[data-gre-breadcrumb] a { margin: 0 !important; padding: 0 !important; font-size: inherit !important; }
+/* A phone number in a menu or top bar stays on one line. The smallest phones have no
+   room for that, so there it may still wrap. The market reports have their own rule below. */
+@media (min-width: 360px) {
+  nav:not(.mr-topnav) a[href^="tel:"],
+  header:not(.mr-topnav) a[href^="tel:"],
+  .top-bar a[href^="tel:"] { white-space: nowrap; }
+}
+/* Page styles turn links green, or put pale green behind them, when they are pointed at or tapped.
+   On the dark legal footer that hid them. */
+.gre-legal-footer p a:hover, .gre-legal-footer li a:hover { background: none; color: #fff; }
+
+/* Market reports on phones: name and phone number on the first row, the two page links under them. The phone
+   button used to break over two lines. The change badge now sits under the price, where nothing cuts it off. */
+.mr-topnav a { white-space: nowrap; }
+.mr-main p a[href^="tel:"], .ctab .ctab-val, .sellwin-cta strong, .stat-tile .val { white-space: nowrap; }
+@media (max-width: 560px) {
+  .mr-topnav { flex-wrap: wrap; gap: 0 16px; padding: 10px 18px 6px; }
+  .mr-topnav > div { display: contents !important; }
+  .mr-topnav .mr-phone { order: 1; padding: 9px 14px; font-size: .88rem; }
+  .mr-topnav::after { content: ""; order: 1; flex-basis: 100%; }
+  .mr-topnav > div a:not(.mr-phone) { order: 2; padding: 8px 0; font-size: .84rem; }
+  .mr-topnav > div a:nth-child(2) { margin-right: auto; }
+  .headline-hero { grid-template-columns: 1fr; gap: 18px; padding: 24px 20px; }
+  .headline-hero .hero-badge { min-width: 0; }
+}
+@media (max-width: 400px) {
+  .mr-topnav { gap: 0 10px; padding: 10px 14px 6px; }
+  .mr-topnav .mr-brand { font-size: .95rem; gap: 8px; }
+}
+@media (max-width: 374px) {
+  .mr-topnav { gap: 0 8px; padding: 10px 12px 6px; }
+  .mr-topnav .mr-brand { font-size: .88rem; gap: 7px; }
+  .mr-topnav .mr-phone { padding: 8px 9px; font-size: .82rem; letter-spacing: 0; }
+  .ctab { gap: 10px; padding: 14px; }
+  .ctab .ctab-ic { width: 36px; height: 36px; font-size: 1.25rem; }
+}
+/* The smallest words on the reports, and white words on bright green. */
+.delta-tbl th { font-size: .7rem; letter-spacing: 0; }
+@media (max-width: 400px) {
+  .delta-tbl th, .delta-tbl td { padding: 9px 4px; font-size: .76rem; }
+  .delta-tbl th { font-size: .68rem; }
+}
+@media (max-width: 350px) {
+  .delta-tbl { display: block; overflow-x: auto; }
+  .delta-tbl th, .delta-tbl td { padding: 9px 3px; }
+}
+.neighbor-tile .zip { font-size: .72rem; color: #5a6578; }
+.headline-hero .hero-badge .badge-lbl, .headline-hero .hero-badge .badge-sub { font-size: .7rem; letter-spacing: .06em; }
+.month-nav a:hover, .timeframe-tab.active { background: #007d3c; color: #fff; }
+/* Call buttons on the reports: the site's darker button green, so the white words can be read. Only the green
+   ones change; a button a report colors white stays white. The small labels were faded in the page itself. */
+.mr-topnav .mr-phone, .bio-cta.primary, .bio-cta-big.primary, .sellwin-cta.primary, .ctab.call, .cta-row a.primary { --green: #007d3c; }
+.bio-cta-big.primary .cta-big-sub, .ctab.call .ctab-lbl { opacity: 1 !important; }
+.ctab.wa:hover { color: #0b6b37; }
+/* On paper the green box around "A note from Nitin" is not printed, so its words have to be dark there. */
+@media print {
+  .mr-main .sellwin { background: none !important; box-shadow: none !important; border: 1px solid #007d3c; }
+  .mr-main .sellwin, .mr-main .sellwin * { color: #1a1a2e !important; text-shadow: none !important; }
+}
+/* A price gets smaller when its tile is narrow, so it is never cut off. */
+.stat-tile .val { font-size: 1rem; }
+@supports (width: 1cqi) {
+  .stat-tile { container-type: inline-size; }
+  .stat-tile .val { font-size: min(1.45rem, 16.5cqi); }
+}
+/* Links that faded when pointed at: paler green on the market reports, pale gold on white in the glossary. */
+.mr-main p a:hover, .glossary-hub ul li a:hover { color: #007d3c; }
+
+/* The last line in this box was written in white for a dark box, and most boxes are light. It now takes
+   the box's own text colour. */
+.cta-box > p[style*="color:rgba(255,255,255"], .cta-box > p[style*="color:rgba(255,255,255"] a { color: inherit !important; }
+/* Gold contact buttons on the fair housing page and two home value pages: white words on gold were too faint. */
+a.btn-gold { color: #1a1a2e; }
+
+/* Hindi and Bengali home pages: "Call now" and the line under it were black on black. */
+.hero-actions .btn-outline.btn-lg { border-color: rgba(255, 255, 255, .6); color: #fff; }
+.hero-trust > span { color: rgba(255, 255, 255, .8); }
+
+/* The page's own name at the end of the blog breadcrumb was almost invisible. */
+.article-breadcrumb span:last-child { color: rgba(255, 255, 255, .85) !important; opacity: 1 !important; }
+
+@keyframes gre-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes gre-pop { from { opacity: .35; transform: translateY(5px); } }
+@keyframes gre-draw { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
 
 .gre-legal-footer {
   background: #0b2545;
