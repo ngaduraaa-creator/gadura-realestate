@@ -46,7 +46,7 @@
   }
 
   // Digit grouping: a space between two digits counts as a comma, and commas must
-  // form thousands groups (85,000) or Indian groups (8,50,000). Returns the
+  // form thousands groups (85,000) or lakh-style groups (8,50,000). Returns the
   // string with the grouping removed, or null when the grouping is not valid.
   function ungroup(raw, groups) {
     var s = raw.replace(/(\d)\s+(?=\d)/g, '$1,').replace(/\s/g, '');
