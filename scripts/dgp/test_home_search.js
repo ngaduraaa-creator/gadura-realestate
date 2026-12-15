@@ -95,6 +95,8 @@ const cases = [
   ['3 bedroom St Albans', 'buy', zips(11412)],
   ['house for sale St. Albans NY', 'buy', zips(11412)],
   ['apartment with terrace Astoria', 'buy', city(1872)],
+  ['homes in Bed Stuy', 'buy', url('Bed Stuy', 'buy')],
+  ['Bath Beach condos', 'buy', url('Bath Beach', 'buy')],
   ['a place in Queens', 'buy', M + '?ccz=county&county[]=392' + BUY],
   ['homes in Astoria Queens', 'buy', city(1872)],
   ['houses for sale Howard Beach, Queens, NY', 'buy', city(21989)],

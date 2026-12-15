@@ -80,7 +80,7 @@
   function isType(words, i) { return STREET.test(words[i] || '') && !(words[i] === 'st' && SAINT.test(words[i + 1] || '')); }
   function core(text) { // "3 bedroom house for sale in Franklin Square" -> "franklin square"
     var words = tidy(text).replace(/,/g, ' , ').split(/ +/);
-    while (words.length > 1 && (words[0] === ',' || FILLER.test(words[0]) || (/^\d{1,2}$/.test(words[0]) && FILLER.test(words[1])))) words.shift();
+    while (words.length > 1 && !named(words.slice(0, 2).join(' ')) && (words[0] === ',' || FILLER.test(words[0]) || (/^\d{1,2}$/.test(words[0]) && FILLER.test(words[1])))) words.shift();
     while (words.length > 1 && FILLER.test(words[words.length - 1]) && !/^places?$/.test(words[words.length - 1])) words.pop();
     return words.join(' ').replace(/ , /g, ',');
   }
