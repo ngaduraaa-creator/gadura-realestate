@@ -253,6 +253,14 @@
       .sales-table { font-size: 12px; }
       .sales-table th, .sales-table td { padding: 9px 10px; }
     }
+    @media (max-width: 990px) {
+      .site-nav { display: none; }
+      .nav-ham { display: block; min-width: 44px; min-height: 44px; }
+      .site-nav.open { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 8px 24px 96px; max-height: calc(100vh - 66px); overflow-y: auto; box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+      .site-nav.open a { padding: 12px 8px; }
+      .site-nav.open .nav-cta { margin-top: 8px; text-align: center; }
+    }
+    .contact-strip-wrap > * { min-width: 0; overflow-wrap: anywhere; }
   </style>
   <meta property="og:site_name" content="Gadura Real Estate LLC">
   <meta name="twitter:card" content="summary_large_image">
@@ -320,7 +328,7 @@
 <header class="site-header">
   <div class="header-wrap">
     <a href="/"><img width="200" height="60" fetchpriority="high" src="/images/logo-full.png" alt="Gadura Real Estate LLC" style="height:42px;width:auto;"></a>
-    <nav class="site-nav">
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="/buy.html">Buy</a>
       <a href="/sell.html">Sell</a>
       <a href="/neighborhoods.html">Neighborhoods</a>
@@ -333,7 +341,7 @@
       <a href="/contact.html">Contact</a>
       <a href="/sell.html" class="nav-cta">Free Home Valuation</a>
     </nav>
-    <button class="nav-ham" aria-label="Menu">&#9776;</button>
+    <button class="nav-ham" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.getElementById('site-nav').classList.toggle('open'))">&#9776;</button>
   </div>
 </header>
 
@@ -386,7 +394,7 @@
       <h2 class="section-h2">Gaurav Bhardwaj's Recent Closed Transactions</h2>
       <p class="section-desc">A track record of successful closings across Queens, Nassau County, and Long Island — representing buyers, sellers, and both sides of multi-party transactions.</p>
     </div>
-    <table class="sales-table">
+    <div class="table-scroll" role="region" aria-label="Closed transactions" tabindex="0" style="overflow-x:auto;max-width:100%;"><table class="sales-table">
       <thead>
         <tr>
           <th>Property Address</th>
@@ -440,7 +448,7 @@
           <td><span class="sale-rep dual">For Sale</span></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
     <p style="font-size:13px;color:var(--muted);margin-top:16px;">Data sourced from <a href="https://www.zillow.com/profile/Gaurav2018" target="_blank" rel="noopener" style="color:var(--green);">Zillow profile</a> — 82 total sales across Queens, Brooklyn, Nassau &amp; Suffolk counties.</p>
   </div>
 </section>

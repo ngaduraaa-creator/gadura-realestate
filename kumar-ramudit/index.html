@@ -271,7 +271,7 @@
     .formula-top { font-family: var(--font-serif); font-size: 1.2rem; color: var(--accent-muted); border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 0.75rem; margin-bottom: 0.75rem; }
     .formula-bottom { font-family: var(--font-serif); font-size: 1.2rem; color: rgba(255,255,255,0.7); }
     .formula-equals { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-    .cap-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .cap-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; overflow-wrap: normal; }
     .cap-table th { text-align: left; padding: 0.6rem 0.75rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); border-bottom: 1px solid rgba(255,255,255,0.15); }
     .cap-table td { padding: 0.7rem 0.75rem; color: rgba(255,255,255,0.75); border-bottom: 1px solid rgba(255,255,255,0.08); }
     .cap-table td.good { color: #4ade80; font-weight: 600; }
@@ -410,6 +410,7 @@
       .hero-right { padding-top: 0; }
       .method-grid, .caprate-intro, .buyer-timeline, .hindi-grid, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
       .hood-grid { grid-template-columns: 1fr 1fr; }
+      .hero > *, .caprate-intro > *, .contact-layout > *, .c-card > div, .metric-card { min-width: 0; overflow-wrap: anywhere; }
     }
     @media (max-width: 640px) {
       .hood-grid { grid-template-columns: 1fr; }
@@ -607,7 +608,7 @@
             <div class="formula-bottom">Current Market Value</div>
             <div class="formula-equals">= Cap Rate</div>
           </div>
-          <table class="cap-table" aria-label="Cap rate benchmarks for Queens neighborhoods">
+          <div class="table-scroll" role="region" aria-label="Cap rate benchmarks" tabindex="0" style="overflow-x:auto;max-width:100%;"><table class="cap-table" aria-label="Cap rate benchmarks for Queens neighborhoods">
             <thead>
               <tr>
                 <th>Neighborhood</th>
@@ -623,7 +624,7 @@
               <tr><td>Flushing</td><td class="bad">3.0&ndash;3.8%</td><td class="bad">Thin</td></tr>
               <tr><td>Kew Gardens</td><td class="ok">3.5&ndash;4.8%</td><td class="ok">Moderate</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
       <div>
