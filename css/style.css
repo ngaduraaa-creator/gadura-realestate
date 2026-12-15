@@ -9,6 +9,9 @@
   --green:       #00A651;
   --green-dark:  #007d3c;
   --green-light: #e8f7ef;
+  /* White text on --green is only 3.2:1. Filled buttons use these two. */
+  --button:      #007d3c;
+  --button-hover:#00602e;
   --navy:        #1B2A6B;
   --navy-dark:   #0f1a44;
   --navy-light:  #eef0f8;
@@ -84,8 +87,8 @@ h4 { font-size: 1rem; }
   padding: 12px 24px; border-radius: 2px; border: 1.5px solid transparent;
   transition: all .18s; min-height: 44px; white-space: nowrap; letter-spacing: .2px;
 }
-.btn-primary        { background: var(--blue);       color: #fff; border-color: var(--blue); }
-.btn-primary:hover  { background: var(--blue-dark);  border-color: var(--blue-dark); }
+.btn-primary        { background: var(--button);       color: #fff; border-color: var(--button); }
+.btn-primary:hover  { background: var(--button-hover); border-color: var(--button-hover); }
 .btn-secondary      { background: var(--near-black); color: #fff; border-color: var(--near-black); }
 .btn-secondary:hover{ background: #333;              border-color: #333; }
 .btn-outline        { background: transparent; color: var(--near-black); border-color: var(--near-black); }
@@ -102,8 +105,8 @@ h4 { font-size: 1rem; }
 .top-bar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 .top-bar a { color: rgba(255,255,255,.72); transition: color .2s; }
 .top-bar a:hover { color: #fff; }
-.top-bar .phone-cta { background: var(--blue); color: #fff; padding: 4px 14px; border-radius: 2px; font-weight: 600; }
-.top-bar .phone-cta:hover { background: var(--blue-dark); }
+.top-bar .phone-cta { background: var(--button); color: #fff; padding: 4px 14px; border-radius: 2px; font-weight: 600; }
+.top-bar .phone-cta:hover { background: var(--button-hover); }
 .lang-switch { display: flex; gap: 6px; align-items: center; }
 .lang-switch a { font-size: .72rem; padding: 2px 8px; border-radius: 2px; border: 1px solid rgba(255,255,255,.18); }
 .lang-switch a:hover, .lang-switch a.active { background: rgba(255,255,255,.1); color: #fff; }
@@ -119,17 +122,33 @@ h4 { font-size: 1rem; }
 .site-nav { display: flex; align-items: center; gap: 0; }
 .site-nav a { font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 500; color: var(--text); padding: 10px 13px; letter-spacing: .1px; transition: color .18s; }
 .site-nav a:hover { color: var(--blue); }
-.site-nav .nav-sell { background: var(--blue); color: #fff; padding: 10px 18px; margin-left: 8px; border-radius: 2px; font-weight: 600; }
-.site-nav .nav-sell:hover { background: var(--blue-dark); }
+.site-nav .nav-sell { background: var(--button); color: #fff; padding: 10px 18px; margin-left: 8px; border-radius: 2px; font-weight: 600; }
+.site-nav .nav-sell:hover { background: var(--button-hover); }
 .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 8px; }
 .hamburger span { width: 22px; height: 1.5px; background: var(--near-black); display: block; transition: all .3s; }
+
+/* Pages with the older <header class="header"><nav class="nav"> markup had no desktop menu styles,
+   so the links ran together. Phones are handled by the #nav rules below. */
+@media (min-width: 769px) {
+  .header .header-inner > .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px 18px; }
+  .header .header-inner > .nav a { padding: 8px 0; color: var(--text); font-size: .8rem; font-weight: 500; white-space: nowrap; transition: color .18s; }
+  .header .header-inner > .nav a:hover { color: var(--green-dark); }
+  .header .header-inner > .nav > a.nav-cta { padding: 9px 16px; background: var(--button); color: #fff; border-radius: 2px; font-weight: 600; }
+  .header .header-inner > .nav > a.nav-cta:hover { background: var(--button-hover); }
+  .nav-dropdown { position: relative; }
+  .nav-dropdown-menu { visibility: hidden; opacity: 0; position: absolute; top: 100%; left: -16px; z-index: 600; display: flex; flex-direction: column; min-width: 200px; padding: 8px 16px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-md); transition: opacity .15s; }
+  .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { visibility: visible; opacity: 1; }
+}
+
+/* These banners are dark with white text, but the sitewide heading colour made their headlines dark too. */
+.nh-hero h1, .hv-hero h1, .hero-community h1, .fast-hero h1, .hub-hero h1, .fh-hero h1, .hfs-hero h1, .hb-hero h1, .sell-hero h1, .el-hero h1, .fsbo-hero h1, .sl-hero h1, .li-hero h1, .why-hero h1 { color: #fff; }
 
 /* MOBILE NAV */
 .mobile-nav { display: none; position: fixed; inset: 0; z-index: 490; background: #fff; padding: 70px 24px 24px; overflow-y: auto; }
 .mobile-nav.open, .mobile-nav.is-open { display: flex; flex-direction: column; gap: 2px; }
 .mobile-nav a { font-family: 'Inter', sans-serif; font-size: .92rem; font-weight: 500; color: var(--text); padding: 13px 16px; border-bottom: 1px solid var(--border); }
 .mobile-nav a:hover { color: var(--blue); }
-.mobile-nav .nav-sell { background: var(--blue); color: #fff; text-align: center; margin-top: 12px; border: none; border-radius: 2px; font-weight: 600; }
+.mobile-nav .nav-sell { background: var(--button); color: #fff; text-align: center; margin-top: 12px; border: none; border-radius: 2px; font-weight: 600; }
 .mobile-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.8rem; color: var(--text); padding: 8px; }
 /* Open overlay: never wider than the screen; once the menu script has bound it, it sits under the header (js sets top) and above the urgency bar and floating widgets (z 9998-10000) */
 .mobile-nav { max-width: 100vw; }
