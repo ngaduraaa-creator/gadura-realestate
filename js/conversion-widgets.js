@@ -71,14 +71,20 @@
         '<button type="submit" class="gre-qs-btn">Search</button>' +
       '</form>';
 
+    // js/home-search.js holds the search tool's area codes; load it only when someone starts to search.
+    var input = bar.querySelector('.gre-qs-input');
+    function loadSearch(){
+      if (window.GREHomeSearch || document.getElementById('gre-home-search-js')) return;
+      var sc = document.createElement('script');
+      sc.id = 'gre-home-search-js'; sc.src = '/js/home-search.js';
+      document.head.appendChild(sc);
+    }
+    input.addEventListener('focus', loadSearch);
     bar.querySelector('.gre-qs-form').addEventListener('submit', function(e){
       e.preventDefault();
-      var q = bar.querySelector('.gre-qs-input').value.trim();
-      var base = 'https://homes.gadurarealestate.com/idx/map/mapsearch';
-      var url;
-      if (!q) { url = base; }
-      else if (/^\d{5}$/.test(q)) { url = base + '&ccz=zipcode&zipcode=' + q + '&statusCategory=active&srt=newest'; }
-      else { url = base + '?city=' + encodeURIComponent(q) + '&statusCategory=active&srt=newest'; }
+      var q = input.value.trim();
+      var url = window.GREHomeSearch ? window.GREHomeSearch.url(q, 'buy')
+        : 'https://homes.gadurarealestate.com/idx/' + (q ? 'search/advanced' : 'map/mapsearch');
       window.open(url, '_blank', 'noopener');
     });
 
