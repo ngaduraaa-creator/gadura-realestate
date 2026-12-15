@@ -9,7 +9,8 @@ const BUY = '&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest';
 const RENT = '&pt=5&a_propStatus[]=Active&srt=newest';
 const ADV = 'https://homes.gadurarealestate.com/idx/search/advanced';
 const zips = (...z) => M + '?ccz=zipcode' + z.map((x) => '&zipcode[]=' + x).join('') + BUY;
-const city = (c) => M + '?ccz=city&city[]=' + c + BUY;
+const city = (...c) => M + '?ccz=city' + c.map((x) => '&city[]=' + x).join('') + BUY;
+const county = (...c) => M + '?ccz=county' + c.map((x) => '&county[]=' + x).join('') + BUY;
 const HOMES = '&pt[]=1&pt[]=7';
 const queens = '&ccz=county&county[]=392', brooklyn = '&ccz=county&county[]=2354';
 const street = (text, area) => M + '?aw_address=' + encodeURIComponent(text) + (area || '') + HOMES;
@@ -174,6 +175,47 @@ const cases = [
   ['11416-1234', 'buy', zips(11416)],
   ['Ozone Park 11416 2 family', 'buy', zips(11416)],
   ['homes for sale in Elmont', 'buy', url('Elmont', 'buy')],
+  // One link written out in full for each rule, so a broken rule cannot hide behind another search that breaks the same way
+  ['31st St and Broadway Astoria', 'buy', street('31st st', '&ccz=city&city[]=1872')],
+  ['Hillside Ave and 179th Jamaica', 'buy', street('hillside av', '&ccz=city&city[]=23004')],
+  ['Main St & Flushing', 'buy', street('main st', '&ccz=city&city[]=16277')],
+  ['Main St and Bayside', 'buy', street('main st')],
+  ['Fulton St and Bedford', 'buy', street('fulton st')],
+  ['Bedford Ave and Flushing', 'buy', street('bedford av')],
+  ['Main St and New Hempstead', 'buy', street('main st')],
+  ['Main St & South Floral Park', 'buy', street('main st')],
+  ['Main St and 11354', 'buy', street('main st', '&ccz=zipcode&zipcode[]=11354')],
+  ['Liberty Ave and Lefferts, New York', 'buy', street('liberty av')],
+  ['Liberty Ave and Lefferts Blvd, New York', 'buy', street('liberty av')],
+  ['Hillside & Parsons Blvd', 'buy', street('parsons b')],
+  ['corner of Liberty Ave', 'buy', street('liberty av')],
+  ['corner house Liberty Ave', 'buy', street('liberty av')],
+  ['101st Ave a nice house', 'buy', street('101st av')],
+  ['Avenue U, Brooklyn', 'buy', street('avenue u', brooklyn)],
+  ['Home St, Bronx', 'buy', street('home st', '&ccz=city&city[]=5815')],
+  ['home court st brooklyn', 'buy', street('court st', brooklyn)],
+  ['Park Lane South, Richmond Hill', 'buy', street('park l', '&ccz=zipcode&zipcode[]=11418&zipcode[]=11419')],
+  ['100 A St, Central Islip', 'buy', house('100 a st', '&ccz=city&city[]=8028')],
+  ['11416 a nice place', 'buy', zips(11416)],
+  ['apt 2F 123 Jamaica Avenue', 'buy', house('123 jamaica av')],
+  ['condo with terrace and pool Queens Blvd Forest Hills', 'buy', street('queens b', '&ccz=city&city[]=16399')],
+  ['house with pool, Garden City', 'buy', city(17454)],
+  ['homes around 11416, 11417', 'buy', zips(11416, 11417)],
+  ['homes around 11416, Queens', 'buy', zips(11416)],
+  ['around 11415 Kew Gardens', 'buy', zips(11415)],
+  ['homes around 500k Flushing', 'buy', city(16277)],
+  ['Main St and Central Islip', 'buy', street('main st')],
+  ['Nassau, Suffolk under 700k', 'buy', county(205, 175)],
+  ['Nassau, Suffolk under 700,000', 'buy', county(205, 175)],
+  ['Queens, Nassau 3 bedroom', 'buy', county(392, 205)],
+  ['Queens, Nassau, and Suffolk, NY', 'buy', county(392, 205, 175)],
+  ['Queens, Long Island', 'buy', county(392, 205, 175)],
+  ['Nassau, Long Island', 'buy', county(205)],
+  ['Queens, Bronx', 'buy', ADV],
+  ['houses in Ozone Park, Howard Beach', 'buy', city(35080, 21989)],
+  ['apartments in Astoria, Sunnyside, Woodside', 'rent', city(1872, 45361, 52603).replace(BUY, RENT)],
+  ['Astoria, Queens', 'buy', city(1872)],
+  ['Rosedale, Richmond Hill', 'buy', ADV],
   // MLS numbers
   ['MLS#: 1076812', 'buy', M + '?csv_listingID=1076812'],
   ['MLS ID 1076812', 'buy', M + '?csv_listingID=1076812'],

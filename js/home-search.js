@@ -82,8 +82,8 @@
   // the neighborhood. Anything else searches the whole street: too many homes is better than the wrong town.
   var NOT_A_STREET = /^(?:queens|brooklyn|(?:the )?bronx|manhattan|staten island|flushing|(?:south )?richmond hill|(?:south )?ozone park|forest hills|rego park|howard beach|kew gardens(?: hills)?|elmhurst|east elmhurst|jackson heights|queens village|st albans|middle village|glendale|long island city|whitestone|fresh meadows|jamaica (?:estates|hills)|rockaway park|far rockaway|cambria heights|laurelton|springfield gardens|bellerose|douglaston|briarwood|floral park|new hyde park|garden city|franklin square|valley stream|lynbrook)$/;
 // What people add around the place; the search has no box for these. Every repeat is bounded, so odd input stays fast.
-  var WITH_FEATURE = /\b(?:with|w\/) *(?:(?:and|&|an?|\d{1,2}|one|two|car|big|large|nice|private|finished|full|in|unit) +){0,6}(?:garages?|parking|pool|driveway|terrace|balcony|basement|yard|backyard|garden|views?|doorman|elevator|washer|dryer|laundry|fireplace|deck|patio)\b(?:(?: *, *| +and +| *& *)(?:an? +)?(?:garages?|parking|pool|driveway|terrace|balcony|basement|yard|backyard|garden|views?|doorman|elevator|washer|dryer|laundry|fireplace|deck|patio)\b){0,6}/gi;
-  var PRICE = /\b(?:under|below|over|above|up to|less than|max|around|about) +(?:\$ ?\d[\d,.]{0,12}|\d[\d,.]{5,12}|\d[\d.]{0,6}(?= ?[km]))(?: ?(?:k|m|mil|million|thousand)\b)?/gi;
+  var WITH_FEATURE = /\b(?:with|w\/) *(?:(?:and|&|an?|\d{1,2}|one|two|car|big|large|nice|private|finished|full|in|unit) +){0,6}(?:garages?|parking|pool|driveway|terrace|balcony|basement|yard|backyard|garden(?! city)|views?|doorman|elevator|washer|dryer|laundry|fireplace|deck|patio)\b(?:(?: *, *| +and +| *& *)(?:an? +)?(?:garages?|parking|pool|driveway|terrace|balcony|basement|yard|backyard|garden(?! city)|views?|doorman|elevator|washer|dryer|laundry|fireplace|deck|patio)\b){0,6}/gi;
+  var PRICE = /\b(?:under|below|over|above|up to|less than|max|around|about) +(?:\$ ?\d[\d,.]{0,12}|(?:\d{6,12}|\d{1,3}(?:,\d{3}){1,3})|(?!\d{5}(?!\d))\d[\d.]{0,6}(?= ?[km]))(?: ?(?:k|m|mil|million|thousand)\b)?/gi;
   function standsAlone(words, i) { // "Broadway", "Avenue U" (but "Liberty Ave a nice house" is Liberty Ave)
     if (words[i] === 'broadway') return true;
     var before = words[i - 1];
@@ -122,10 +122,16 @@
     for (var i = 0; i < words.length; i++) {
       var town = spelled(words.slice(i).join(' '));
       var flushingAve = i === 0 && town === 'flushing' && /(?:^broadway| ave?| avenue)$/.test(name); // "Bedford Ave and Flushing"
-      if (i > 0 && /^(?:north|south|east|west|[nsew])$/.test(words[i - 1])) continue; // "South Floral Park" is not Floral Park
+      if (i > 0 && /^(?:new|north|south|east|west|[nsew])$/.test(words[i - 1])) continue; // "South Floral Park" is not Floral Park
       if (NOT_A_STREET.test(town) && !flushingAve) return town;
+      if (i > 0 && !place(parts[0]) && place(town)) return town; // "and Broadway Astoria", "and 179th Jamaica"
     }
     return parts.slice(1).filter(function (part) { return !/^(?:new york(?: city)?|nyc?|usa?)$/.test(part); }).join(', ');
+  }
+  function towns(text) { // "Ozone Park, Howard Beach": both, or [] when the tool cannot mix them
+    var parts = text.split(/ *[,&\/+;] *| +(?:and|or) +/).map(core).filter(function (part) { return part && !STATE.test(' ' + part); });
+    if (parts.length < 2 || parts.some(function (part) { return has(COUNTIES, part) || has(CITY_BOROUGHS, part) || !named(part); })) return null;
+    return together(parts.map(named));
   }
   function several(text) { // "Queens and Brooklyn", "11416 / Astoria": all of them, when the tool can mix them
     var parts = text.split(/\s+(?:and|or)\s+|\s*[&\/+;]\s*/i);
@@ -204,7 +210,7 @@
     var group = counties(text) || counties(want);
     if (group && !group.length) return ADVANCED;
     var area = group || place(text) || place(want) || (zip && place(zip[1]) ? zipParams(zip[2]) : null);
-    var both = area ? null : several(want);
+    var both = area ? null : towns(want) || several(want);
     if (both && both.length) area = both;
     var found = area ? null : street(want);
     if (found) return addressUrl(found, mode);
