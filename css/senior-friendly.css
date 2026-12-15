@@ -16,9 +16,21 @@
 .gre-lf-identity p { margin: 0 0 1rem; }
 .gre-lf-logos { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
 .gre-lf-logo { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.08); padding: .5rem .75rem; border-radius: 4px; font-size: .85rem; }
-.gre-lf-idx, .gre-lf-fh, .gre-lf-agency, .gre-lf-dmca { margin: 1rem 0; font-size: .88rem; color: #d4d9e0; }
-.gre-lf-idx strong, .gre-lf-fh strong, .gre-lf-agency strong, .gre-lf-dmca strong { color: #fff; }
-.gre-lf-idx a, .gre-lf-fh a, .gre-lf-agency a, .gre-lf-dmca a, .gre-lf-links a { color: #e8c547; }
-.gre-lf-wire { background: #7f1d1d; color: #fff; padding: .85rem 1rem; border-radius: 4px; margin: 1rem 0; font-size: .9rem; }
+.gre-lf-idx, .gre-lf-fh, .gre-lf-agency, .gre-lf-dmca { margin: 1rem 0; font-size: .88rem; }
+.gre-lf-wire { background: #7f1d1d; padding: .85rem 1rem; border-radius: 4px; margin: 1rem 0; font-size: .9rem; }
 .gre-lf-links { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; font-size: .9rem; }
-.gre-lf-copy { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; color: #9faab8; }
+.gre-lf-copy { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; }
+
+/* Footer colors. Every selector starts with .gre-legal-footer so page themes
+   (for example ".v2-skin p") cannot override them and make the notices unreadable. */
+.gre-legal-footer p, .gre-legal-footer li, .gre-legal-footer span { color: #d4d9e0; }
+.gre-legal-footer strong { color: #fff; }
+.gre-legal-footer a { color: #e8c547; text-decoration: underline; }
+.gre-legal-footer .gre-lf-wire, .gre-legal-footer .gre-lf-wire strong { color: #fff; }
+
+/* Light answer box: set its own text color, because some pages place it inside a
+   dark hero whose text is white. */
+.ai-answer-first, .ai-answer-first p, .ai-answer-first li, .ai-answer-first strong { color: #1f2937; }
+
+/* Glossary links inside dark page headers take the header's text color. */
+.hero .glossary-link { color: inherit; text-decoration: underline; }
