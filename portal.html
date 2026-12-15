@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Real Estate Portal — Gadura Real Estate LLC | Gadura RE</title>
-  <meta name="description" content="Browse Gadura Real Estate's full property portal. View our sold track record, current featured listings, and explore the Queens & Long Island market.">
+  <meta name="description" content="See homes sold by Gadura Real Estate and search homes for sale in Queens, Brooklyn and Long Island by area and type.">
   <link rel="icon" href="/images/logo-icon.png" type="image/png">
   <link rel="shortcut icon" href="/images/logo-icon.png">
   <link rel="canonical" href="https://gadurarealestate.com/portal.html">
   <meta property="og:title" content="Real Estate Portal — Gadura Real Estate LLC">
-  <meta property="og:description" content="Sold properties, featured listings, and area market overview for Queens and Long Island.">
+  <meta property="og:description" content="Homes sold by our office, and searches for homes for sale in Queens, Brooklyn and Long Island.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gadurarealestate.com/portal.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,7 @@
 }
 .portal-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   max-width: 860px;
   margin: 0 auto;
   text-align: center;
@@ -130,7 +130,6 @@
 /* ── Portal Sections ──────────────────────────────── */
 .portal-section { padding: 80px 0; }
 .sec-sold     { background: var(--off-white); }
-.sec-featured { background: #fff; }
 .sec-area     { background: var(--light-gray); }
 
 /* Section header */
@@ -180,12 +179,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 26px;
 }
-.listings-grid--featured {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 860px;
-  margin: 0 auto;
-}
-.listings-grid--featured .listing-card { max-width: none; }
 
 /* ── Listing Card ─────────────────────────────────── */
 .listing-card {
@@ -464,10 +457,9 @@
 /* ── Responsive ───────────────────────────────────── */
 @media (max-width: 1024px) {
   .listings-grid { grid-template-columns: repeat(2, 1fr); }
-  .listings-grid--featured { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-  .listings-grid, .listings-grid--featured { grid-template-columns: 1fr; }
+  .listings-grid { grid-template-columns: 1fr; }
   .portal-jump-nav { gap: 0; flex-wrap: wrap; justify-content: stretch; }
   .portal-jump-nav a { flex: 1 1 auto; justify-content: center; padding: 12px 14px; font-size: .72rem; }
   .portal-stats-grid { grid-template-columns: 1fr; }
@@ -647,9 +639,8 @@ body { top: 0 !important; }
       <div class="section-label">Queens &amp; Long Island · Real Estate Portal</div>
       <h1>Your Complete<br><em>Property Portal</em></h1>
       <p class="portal-hero-sub">
-        Our full track record of sold properties, current featured listings,
-        and a live overview of what's available across Queens and Long Island —
-        all in one place.
+        Homes our office has sold, and searches for homes on the market
+        in Queens, Brooklyn and Long Island.
       </p>
     </div>
   </div>
@@ -661,15 +652,9 @@ body { top: 0 !important; }
       Sold by Gadura
       <span class="jump-count" id="jc-sold">6</span>
     </a>
-    <a href="#featured-section">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      Featured Listings
-      <span class="jump-count" id="jc-featured">0</span>
-    </a>
     <a href="#area-section">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      Explore Area
-      <span class="jump-count" id="jc-area">0</span>
+      Homes For Sale
     </a>
   </nav>
 </section>
@@ -685,10 +670,6 @@ body { top: 0 !important; }
       <div class="stat-item">
         <div class="stat-num">$5.1M+</div>
         <div class="stat-label">Closed Volume</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-active">0</div>
-        <div class="stat-label">Featured listings shown on this page</div>
       </div>
     </div>
   </div>
@@ -715,79 +696,59 @@ body { top: 0 !important; }
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     SECTION 2 — FEATURED LISTINGS
-═══════════════════════════════════════════════ -->
-<section class="portal-section sec-featured" id="featured-section" aria-labelledby="featured-heading">
-  <div class="container">
-    <header class="section-hdr">
-      <div class="section-label">Listings</div>
-      <h2 id="featured-heading">Featured Listings</h2>
-      <div class="section-hdr-accent"></div>
-      <p class="section-hdr-sub">
-        No listings are featured in this section.
-      </p>
-    </header>
-    <div class="listings-grid listings-grid--featured" id="featured-grid" role="list" aria-label="Featured listings">
-      <!-- Populated by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════
-     SECTION 3 — AREA LISTINGS
+     SECTION 2 — HOMES FOR SALE
 ═══════════════════════════════════════════════ -->
 <section class="portal-section sec-area" id="area-section" aria-labelledby="area-heading">
   <div class="container">
-
     <header class="section-hdr">
-      <div class="section-hdr-row">
-        <div>
-          <div class="section-label">Market Overview</div>
-          <h2 id="area-heading">Explore Area Listings</h2>
-          <div class="section-hdr-accent"></div>
-          <p class="section-hdr-sub">
-            Current market availability in Queens and Long Island. We can represent
-            you as a buyer's agent for any of these properties — at no extra cost to you.
-          </p>
-        </div>
-        <!-- Filters -->
-        <div class="area-filters" role="group" aria-label="Filter area listings">
-          <select class="filter-select" id="area-sort" aria-label="Sort listings">
-            <option value="newest">Sort: Newest</option>
-            <option value="price-asc">Price: Low → High</option>
-            <option value="price-desc">Price: High → Low</option>
-          </select>
-          <select class="filter-select" id="area-type" aria-label="Filter by type">
-            <option value="all">All Types</option>
-            <option value="1-Family">1-Family</option>
-            <option value="2-Family">2-Family</option>
-            <option value="Multi">Multi-Family</option>
-            <option value="Condo">Condo / Co-op</option>
-          </select>
-        </div>
-      </div>
-    </header>
-
-    <div class="listings-grid" id="area-grid" role="list" aria-label="Area listings">
-      <!-- Populated by JS -->
-    </div>
-
-    <!-- Area-only disclaimer -->
-    <aside class="area-disclaimer" aria-label="Third-party listing disclaimer">
-      <div class="area-disclaimer-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2A6B" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-      </div>
-      <p>
-        <strong>Third-Party Listing Disclosure:</strong> Area listing information is sourced from the OneKey® MLS IDX program and public property records. Links provided for reference purposes only.
-        Gadura Real Estate LLC is <em>not</em> the listing agent for these specific properties, but
-        can represent you as a buyer's agent. We do not charge buyers a separate fee for buyer representation
-        on MLS-listed properties. Contact us to arrange a showing for any property listed here.
-        All information is deemed reliable but not guaranteed. Square footage, taxes, and HOA data should be independently verified prior to making any purchase decision. This website is not affiliated with, endorsed by, or sponsored by Zillow Group, Inc., Redfin Corporation, or CoStar Group (Homes.com). External links to those platforms are provided as a convenience only.
+      <div class="section-label">For Sale Now</div>
+      <h2 id="area-heading">Homes For Sale by Area</h2>
+      <div class="section-hdr-accent"></div>
+      <p class="section-hdr-sub">
+        Choose an area and a type of home to see what is listed on OneKey® MLS, or see
+        <a href="/our-listings/" style="color:#007d3c;font-weight:700;">our office's own listings</a>.
       </p>
-    </aside>
-
+    </header>
+<style>
+.area-search{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.area-search>li{background:#fff;border:1px solid var(--border,#dfe3ea);border-top:4px solid #007d3c;border-radius:10px;padding:22px 20px}
+.area-search h3{margin:0 0 12px;font-size:1.15rem;color:#1B2A6B}
+.area-search a{display:block;padding:11px 0;border-top:1px solid #eceff4;color:#1B2A6B;font-weight:600;text-decoration:none}
+.area-search a:first-of-type{border-top:0;color:#007d3c}
+.area-search a:hover,.area-search a:focus-visible{text-decoration:underline}
+@media(max-width:560px){.area-search{grid-template-columns:1fr 1fr;gap:12px}.area-search>li{padding:16px 13px}.area-search a{font-size:.95rem}}
+</style>
+<ul class="area-search">
+  <li><h3>Queens</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Queens">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Queens">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Queens">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Queens">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Queens">Co-ops</a>
+  </li>
+  <li><h3>Brooklyn</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Brooklyn">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Brooklyn">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Brooklyn">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Brooklyn">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Brooklyn">Co-ops</a>
+  </li>
+  <li><h3>Nassau County</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Nassau County">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Nassau County">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Nassau County">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Nassau County">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Nassau County">Co-ops</a>
+  </li>
+  <li><h3>Suffolk County</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Suffolk County">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Suffolk County">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Suffolk County">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Suffolk County">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Suffolk County">Co-ops</a>
+  </li>
+</ul>
+    <p style="margin:24px 0 0;font-size:.9rem;line-height:1.6;color:#4a5160;">Most homes in these searches are listed by other brokerages. Information comes from the OneKey® MLS IDX program and is deemed reliable but not guaranteed.</p>
   </div>
 </section>
 
@@ -975,8 +936,6 @@ body { top: 0 !important; }
 
 /* ─────────────────────────────────────────────────
    DATA  — embedded local JSON
-   Active listings pull from data/listings.json shape.
-   Area listings sourced from OneKey® MLS IDX and public records.
 ───────────────────────────────────────────────── */
 const PORTAL_DATA = {
 
@@ -1048,13 +1007,7 @@ const PORTAL_DATA = {
       url: 'https://www.zillow.com/homedetails/10416-124th-St-South-Richmond-Hill-NY-11419/32127690_zpid/',
       agent: 'Nitin Gadura'
     }
-  ],
-
-  /* ── Section 2: Featured (our own active listings) ── */
-  featured: [],
-
-  /* ── Section 3: Area / MLS listings (OneKey® MLS market data) ── */
-  area: []
+  ]
 };
 
 /* ─────────────────────────────────────────────────
@@ -1147,29 +1100,12 @@ function extIcon() {
 
 /* ─────────────────────────────────────────────────
    CARD RENDERER
-   type: 'sold' | 'featured' | 'area'
+   type: 'sold'
 ───────────────────────────────────────────────── */
 function renderCard(listing, type) {
   const isSold     = type === 'sold';
-  const isFeatured = type === 'featured';
-  const isArea     = type === 'area';
 
-  /* Badge */
-  let badgeCls  = 'badge-area';
-  let badgeTxt  = 'MLS';
-  if (isSold)     { badgeCls = 'badge-sold';   badgeTxt = 'Sold'; }
-  if (isFeatured) {
-    const b = listing.badge || 'Featured';
-    badgeCls = b === 'Just Listed' ? 'badge-just-listed' :
-               b === 'Price Reduced' ? 'badge-price-reduced' : 'badge-featured';
-    badgeTxt = b;
-  }
-  if (isArea && listing.daysOnMarket <= 5) {
-    badgeCls = 'badge-new';
-    badgeTxt = 'New';
-  }
-
-  const badge = `<div class="card-badge ${badgeCls}" aria-label="${badgeTxt}">${badgeTxt}</div>`;
+  const badge = isSold ? '<div class="card-badge badge-sold" aria-label="Sold">Sold</div>' : '';
 
   /* SOLD ribbon */
   const soldRibbon = isSold
@@ -1177,11 +1113,7 @@ function renderCard(listing, type) {
     : '';
 
   /* Price sub-label */
-  const priceSub = isSold
-    ? `<div class="card-price-sub">Sold ${listing.soldDate}</div>`
-    : isArea
-    ? `<div class="card-price-sub">${listing.source || 'MLS'} · ${listing.daysOnMarket} days on mkt</div>`
-    : `<div class="card-price-sub">Listed by ${listing.agent || 'GRE'}</div>`;
+  const priceSub = isSold ? `<div class="card-price-sub">Sold ${listing.soldDate}</div>` : '';
 
   /* Details row */
   const details = `
@@ -1194,23 +1126,8 @@ function renderCard(listing, type) {
     </div>`;
 
   /* Card meta footer */
-  let metaHTML = '';
-  if (isSold) {
-    metaHTML = `<div class="card-meta">Closed by <strong>${listing.agent}</strong> &mdash; <strong>${listing.soldDate}</strong></div>`;
-  } else if (isFeatured) {
-    metaHTML = `<div class="card-meta">Listed by <strong>${listing.agent}</strong> &mdash; Gadura Real Estate LLC</div>`;
-  } else {
-    metaHTML = `<div class="card-meta">
-      <span class="dom-chip">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        ${listing.daysOnMarket} days on market
-      </span>
-    </div>`;
-  }
-
-  /* Description (featured only) */
-  const desc = (isFeatured && listing.description)
-    ? `<p class="card-desc">${listing.description}</p>`
+  const metaHTML = isSold
+    ? `<div class="card-meta">Closed by <strong>${listing.agent}</strong> &mdash; <strong>${listing.soldDate}</strong></div>`
     : '';
 
   /* CTA + View buttons */
@@ -1229,7 +1146,7 @@ function renderCard(listing, type) {
   const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23eef0f8'/%3E%3C/svg%3E";
 
   return `
-<article class="listing-card card-${type}" role="listitem" data-id="${listing.id}" data-price="${listing.price}" data-type="${listing.type}" data-dom="${listing.daysOnMarket || 0}">
+<article class="listing-card card-${type}" role="listitem" data-id="${listing.id}" data-price="${listing.price}" data-type="${listing.type}">
   <div class="card-img-wrap">
     ${soldRibbon}
     ${badge}
@@ -1238,7 +1155,7 @@ function renderCard(listing, type) {
       src="${placeholder}"
       data-src="${listing.photo || ''}"
       data-fallback="${listing.fallbackPhoto || listing.photo || ''}"
-      alt="${listing.address}, ${listing.city}, ${listing.state} — ${isSold ? 'Sold' : isFeatured ? 'For Sale' : 'Area listing'}"
+      alt="${listing.address}, ${listing.city}, ${listing.state} — Sold"
       width="800" height="600"
       loading="lazy" decoding="async">
     <div class="card-price">
@@ -1251,7 +1168,6 @@ function renderCard(listing, type) {
     <div class="card-location">${listing.city}, ${listing.state} ${listing.zip}</div>
     ${details}
     <div class="card-type-tag">${listing.type}</div>
-    ${desc}
     ${metaHTML}
     <div class="card-actions">
       ${ctaBtn}
@@ -1284,37 +1200,10 @@ function renderSection(gridId, items, type) {
 }
 
 /* ─────────────────────────────────────────────────
-   AREA LISTING FILTERS  (sort + type)
-───────────────────────────────────────────────── */
-function applyAreaFilters() {
-  const sortVal = document.getElementById('area-sort')?.value || 'newest';
-  const typeVal = document.getElementById('area-type')?.value || 'all';
-
-  let data = [...PORTAL_DATA.area];
-
-  // Type filter
-  if (typeVal !== 'all') {
-    data = data.filter(l => l.type.toLowerCase().includes(typeVal.toLowerCase()));
-  }
-
-  // Sort
-  if      (sortVal === 'price-asc')  data.sort((a, b) => a.price - b.price);
-  else if (sortVal === 'price-desc') data.sort((a, b) => b.price - a.price);
-  else                               data.sort((a, b) => a.daysOnMarket - b.daysOnMarket);
-
-  renderSection('area-grid', data, 'area');
-}
-
-function initFilters() {
-  document.getElementById('area-sort')?.addEventListener('change', applyAreaFilters);
-  document.getElementById('area-type')?.addEventListener('change', applyAreaFilters);
-}
-
-/* ─────────────────────────────────────────────────
    SCROLL SPY  — update active tab in jump nav
 ───────────────────────────────────────────────── */
 function initScrollSpy() {
-  const sections = ['sold-section', 'featured-section', 'area-section'];
+  const sections = ['sold-section', 'area-section'];
   const tabs = document.querySelectorAll('.portal-jump-nav a');
 
   const io = new IntersectionObserver(entries => {
@@ -1347,126 +1236,16 @@ function initSmoothScroll() {
 }
 
 /* ─────────────────────────────────────────────────
-   MLS JSON → PORTAL DATA  transformer
-   Converts data/listings.json schema to portal card format
+   INIT
 ───────────────────────────────────────────────── */
-function formatSoldDate(dateStr) {
-  // "2026-03" → "March 2026"
-  if (!dateStr) return '';
-  const parts = dateStr.split('-');
-  if (parts.length < 2) return dateStr;
-  const months = ['','January','February','March','April','May','June',
-                  'July','August','September','October','November','December'];
-  return (months[parseInt(parts[1])] || '') + ' ' + parts[0];
-}
-
-function mlsJsonToPortalData(json) {
-  const active = (json.activeListings || []).map(l => ({
-    id:          l.id,
-    address:     l.address,
-    city:        l.city, state: l.state, zip: l.zip,
-    price:       l.price,
-    beds:        l.beds, baths: l.baths, sqft: l.sqft,
-    type:        l.type || 'Residential',
-    badge:       l.badge || 'For Sale',
-    photo:       l.photo,
-    fallbackPhoto: (l.photos && l.photos[1]) || l.photo,
-    description: l.description || '',
-    agent:       l.agent || 'Gadura Real Estate LLC',
-    url:         l.url || 'contact.html',
-    mlsNumber:   l.mlsNumber || '',
-    source:      l.source || 'OneKey® MLS',
-  }));
-
-  const area = (json.areaListings || []).map(l => ({
-    id:          l.id,
-    address:     l.address,
-    city:        l.city, state: l.state, zip: l.zip,
-    price:       l.price,
-    beds:        l.beds, baths: l.baths, sqft: l.sqft,
-    type:        l.type || 'Residential',
-    daysOnMarket: l.daysOnMarket || 0,
-    photo:       l.photo,
-    fallbackPhoto: (l.photos && l.photos[1]) || l.photo,
-    url:         l.url || '#',
-    source:      l.source || 'OneKey® MLS',
-  }));
-
-  const sold = (json.soldListings || []).map(l => ({
-    id:          l.id,
-    address:     l.address,
-    city:        l.city, state: l.state, zip: l.zip,
-    price:       l.price,
-    beds:        l.beds, baths: l.baths, sqft: l.sqft,
-    type:        l.type || 'Residential',
-    soldDate:    formatSoldDate(l.soldDate),
-    photo:       l.photo,
-    fallbackPhoto: (l.photos && l.photos[1]) || l.photo,
-    agent:       l.agent || 'Gadura Real Estate LLC',
-    url:         l.url || 'map-sold.html',
-    source:      l.source || 'OneKey® MLS',
-  }));
-
-  return { featured: active, area, sold };
-}
-
-/* ─────────────────────────────────────────────────
-   INIT  — fetches live MLS data then renders
-   Falls back to hardcoded PORTAL_DATA on error
-───────────────────────────────────────────────── */
-function renderPortal(data) {
-  renderSection('sold-grid',     data.sold,     'sold');
-  renderSection('featured-grid', data.featured, 'featured');
-  renderSection('area-grid',     data.area,     'area');
-
-  const jcSold     = document.getElementById('jc-sold');
-  const jcFeatured = document.getElementById('jc-featured');
-  const jcArea     = document.getElementById('jc-area');
-  const statSold   = document.getElementById('stat-sold');
-  const statActive = document.getElementById('stat-active');
-
-  if (jcSold)     jcSold.textContent     = data.sold.length;
-  if (jcFeatured) jcFeatured.textContent = data.featured.length;
-  if (jcArea)     jcArea.textContent     = data.area.length;
-  if (statSold)   statSold.textContent   = data.sold.length;
-  if (statActive) statActive.textContent = data.featured.length;
-
-  // Show MLS data freshness if available
-  const tsEl = document.getElementById('listings-updated-ts');
-  if (tsEl && window._mlsLastUpdated) {
-    const d = new Date(window._mlsLastUpdated);
-    const label = isNaN(d) ? '' : d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-    if (label) tsEl.textContent = 'Data current as of ' + label;
-  }
-
-  initFilters();
+document.addEventListener('DOMContentLoaded', () => {
+  renderSection('sold-grid', PORTAL_DATA.sold, 'sold');
+  ['jc-sold', 'stat-sold'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = PORTAL_DATA.sold.length;
+  });
   initScrollSpy();
   initSmoothScroll();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  // Try to fetch live data/listings.json (updated by GitHub Actions every 4h)
-  fetch('data/listings.json?v=' + Date.now())
-    .then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(json => {
-      window._mlsLastUpdated = json.lastUpdated || '';
-      const liveData = mlsJsonToPortalData(json);
-
-      // Merge: prefer live data, fall back to hardcoded if live is empty
-      const merged = {
-        featured: liveData.featured.length > 0 ? liveData.featured : PORTAL_DATA.featured,
-        area:     liveData.area.length     > 0 ? liveData.area     : PORTAL_DATA.area,
-        sold:     liveData.sold.length     > 0 ? liveData.sold     : PORTAL_DATA.sold,
-      };
-      renderPortal(merged);
-    })
-    .catch(() => {
-      // Fall back to hardcoded data if fetch fails (e.g. opening file:// locally)
-      renderPortal(PORTAL_DATA);
-    });
 });
 </script>
 

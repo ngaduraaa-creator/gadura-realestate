@@ -261,65 +261,61 @@ body { top: 0 !important; }
 })();
 </script>
 
-<!-- GRE FEATURED LISTINGS (from data/listings.json) -->
+<!-- SEARCH BY AREA -->
 <section class="section" id="gre-listings" style="background:var(--light-gray);">
   <div class="container">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
       <div>
-        <span class="section-label">Gadura Real Estate Listings</span>
-        <h2 class="section-title" style="margin-bottom:0;">Our Featured Properties</h2>
-        <p style="color:var(--mid-gray);font-size:.88rem;margin-top:6px;">Personally represented by our agents — contact us for showings</p>
+        <span class="section-label">Search by Area</span>
+        <h2 class="section-title" style="margin-bottom:0;">Homes For Sale by Area</h2>
+        <p style="color:#4a5160;font-size:.95rem;margin-top:6px;">Prefer a list to a map? Choose an area and a type of home.</p>
       </div>
-      <a href="buy.html" class="btn btn-outline">View All Listings →</a>
+      <a href="/our-listings/" class="btn btn-outline">See Our Office's Listings →</a>
     </div>
-    <div id="map-listings-grid" class="grid-3"></div>
-    <div id="map-listings-empty" style="display:none;text-align:center;padding:48px;color:var(--mid-gray);">
-      <p>For current listings, call <a href="tel:+17188500010" style="color:var(--green);font-weight:700;">(718) 850-0010</a> or visit <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=zipcode&zipcode[]=11580&zipcode[]=11040&zipcode[]=11010&zipcode[]=11003&zipcode[]=11001&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;">our featured listings →</a></p>
-    </div>
-    <div style="margin-top:28px;padding:14px 18px;background:#fff;border-radius:var(--radius);border:1px solid var(--border);font-size:.78rem;color:var(--mid-gray);line-height:1.6;">
+<style>
+.area-search{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.area-search>li{background:#fff;border:1px solid var(--border,#dfe3ea);border-top:4px solid #007d3c;border-radius:10px;padding:22px 20px}
+.area-search h3{margin:0 0 12px;font-size:1.15rem;color:#1B2A6B}
+.area-search a{display:block;padding:11px 0;border-top:1px solid #eceff4;color:#1B2A6B;font-weight:600;text-decoration:none}
+.area-search a:first-of-type{border-top:0;color:#007d3c}
+.area-search a:hover,.area-search a:focus-visible{text-decoration:underline}
+@media(max-width:560px){.area-search{grid-template-columns:1fr 1fr;gap:12px}.area-search>li{padding:16px 13px}.area-search a{font-size:.95rem}}
+</style>
+<ul class="area-search">
+  <li><h3>Queens</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Queens">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Queens">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Queens">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Queens">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Queens">Co-ops</a>
+  </li>
+  <li><h3>Brooklyn</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Brooklyn">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Brooklyn">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Brooklyn">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Brooklyn">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=2354&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Brooklyn">Co-ops</a>
+  </li>
+  <li><h3>Nassau County</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Nassau County">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Nassau County">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Nassau County">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Nassau County">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=205&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Nassau County">Co-ops</a>
+  </li>
+  <li><h3>Suffolk County</h3>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="All homes for sale in Suffolk County">All homes for sale</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=1&a_propSubType[]=Single+Family+Residence&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Single-family homes for sale in Suffolk County">Single-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=7&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Two- to four-family homes for sale in Suffolk County">Two- to four-family</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=1&a_propSubType[]=Condominium&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Condos for sale in Suffolk County">Condos</a>
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=175&pt=1&a_propSubType[]=Stock+Cooperative&a_propStatus[]=Active&srt=newest" target="_blank" rel="noopener" aria-label="Co-ops for sale in Suffolk County">Co-ops</a>
+  </li>
+</ul>
+    <div style="margin-top:28px;padding:14px 18px;background:#fff;border-radius:var(--radius);border:1px solid var(--border);font-size:.78rem;color:#4a5160;line-height:1.6;">
       <strong>IDX Disclaimer:</strong> Information Copyright 2026, OneKey® MLS. All Rights Reserved. Listings deemed reliable but not guaranteed. For the most current information, contact Gadura Real Estate LLC directly at (718) 850-0010.
     </div>
   </div>
 </section>
-<script>
-(function(){
-  var grid = document.getElementById('map-listings-grid');
-  var empty = document.getElementById('map-listings-empty');
-  if (!grid) return;
-  function fmt(n){ return '$' + Number(n).toLocaleString(); }
-  function card(l){
-    var photo = l.photo ? '<img src="'+l.photo+'" alt="'+l.address+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;" decoding="async">'
-      : '<div style="width:100%;height:100%;background:linear-gradient(135deg,#1B2A6B,#2d4a9b);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Montserrat,sans-serif;font-weight:800;">'+(l.city||'')+'</div>';
-    var badge = l.badge||l.status||'';
-    return '<div class="listing-card">'
-      + '<div class="listing-img" style="position:relative;">'+photo
-      + (badge ? '<span class="listing-badge just-listed" style="position:absolute;top:12px;left:12px;">'+badge+'</span>' : '')
-      + '</div>'
-      + '<div class="listing-body">'
-      + '<div class="listing-price">'+fmt(l.price)+'</div>'
-      + '<div class="listing-address">'+l.address+', '+l.city+', '+l.state+' '+l.zip+'</div>'
-      + '<div class="listing-meta">'
-      + (l.beds ? '<span>🛏 '+l.beds+' Bd</span>' : '')
-      + (l.baths ? '<span>🚿 '+l.baths+' Ba</span>' : '')
-      + (l.sqft ? '<span>📐 '+Number(l.sqft).toLocaleString()+' sqft</span>' : '')
-      + '</div>'
-      + '<div class="listing-badge" style="background:#e8f0fb;color:#1B2A6B;">'+l.type+'</div>'
-      + '</div>'
-      + '<div class="listing-footer">'
-      + '<a href="'+(l.url||'contact.html')+'" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Details</a>'
-      + '<a href="tel:+17188500010" class="btn btn-outline btn-sm">Call</a>'
-      + '</div></div>';
-  }
-  fetch('data/listings.json?v='+Date.now())
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      var items = (d.activeListings||[]).slice(0,6);
-      if (items.length) { grid.innerHTML = items.map(card).join(''); }
-      else { grid.style.display='none'; empty.style.display=''; }
-    })
-    .catch(function(){ grid.style.display='none'; empty.style.display=''; });
-})();
-</script>
 
 <!-- CONNECT CTA -->
 <section class="section" style="background:linear-gradient(135deg,var(--navy),var(--dark-navy));text-align:center;">
@@ -421,198 +417,6 @@ body { top: 0 !important; }
 </footer>
 
 <script defer src="js/main.js"></script>
-<script>
-/* ═══════════════════════════════════════════════════════
-   GADURA REAL ESTATE — map-available.html scripts
-   IDX map now powered by IDX Broker live embed above
-   ═══════════════════════════════════════════════════════ */
-
-/* Leaflet/LISTINGS removed — IDX Broker handles live listings */
-var LISTINGS_UNUSED = [
-  {
-    lat: 40.6902, lng: -73.8537,
-    address: '103-17 101st Ave, Ozone Park, NY 11416',
-    price: '$689,000', beds: 4, baths: 2, sqft: '1,800',
-    type: 'single', label: 'Single Family',
-    neighborhood: 'Ozone Park'
-  },
-  {
-    lat: 40.6958, lng: -73.8325,
-    address: '118-22 Liberty Ave, Richmond Hill, NY 11419',
-    price: '$785,000', beds: 6, baths: 3, sqft: '2,400',
-    type: 'multi', label: 'Multi Family',
-    neighborhood: 'Richmond Hill'
-  },
-  {
-    lat: 40.7045, lng: -73.7820,
-    address: '168-12 Hillside Ave, Jamaica, NY 11432',
-    price: '$1,450,000', beds: null, baths: 2, sqft: '4,200',
-    type: 'commercial', label: 'Commercial',
-    neighborhood: 'Jamaica'
-  },
-  {
-    lat: 40.6768, lng: -73.8238,
-    address: '131-45 S Conduit Ave, South Ozone Park, NY 11420',
-    price: '$625,000', beds: 3, baths: 2, sqft: '1,650',
-    type: 'single', label: 'Single Family',
-    neighborhood: 'South Ozone Park'
-  },
-  {
-    lat: 40.6938, lng: -73.8492,
-    address: '88-14 91st St, Woodhaven, NY 11421',
-    price: '$570,000', beds: 3, baths: 1, sqft: '1,400',
-    type: 'single', label: 'Single Family',
-    neighborhood: 'Woodhaven'
-  },
-  {
-    lat: 40.7112, lng: -73.8288,
-    address: '85-10 118th St, Kew Gardens, NY 11415',
-    price: '$920,000', beds: 8, baths: 4, sqft: '3,100',
-    type: 'multi', label: 'Multi Family',
-    neighborhood: 'Kew Gardens'
-  },
-  {
-    lat: 40.6785, lng: -73.8652,
-    address: '107-42 Lefferts Blvd, South Richmond Hill, NY 11419',
-    price: '$710,000', beds: 5, baths: 2, sqft: '2,100',
-    type: 'multi', label: 'Multi Family',
-    neighborhood: 'South Richmond Hill'
-  },
-  {
-    lat: 40.7190, lng: -73.7965,
-    address: '89-23 Parsons Blvd, Jamaica Estates, NY 11432',
-    price: '$1,150,000', beds: 5, baths: 3, sqft: '2,800',
-    type: 'single', label: 'Single Family',
-    neighborhood: 'Jamaica Estates'
-  },
-  {
-    lat: 40.6595, lng: -73.8358,
-    address: '148-22 Rockaway Blvd, Howard Beach, NY 11414',
-    price: '$799,000', beds: 4, baths: 2, sqft: '1,950',
-    type: 'single', label: 'Single Family',
-    neighborhood: 'Howard Beach'
-  },
-  {
-    lat: 40.7220, lng: -73.8422,
-    address: '95-11 Queens Blvd, Rego Park, NY 11374',
-    price: '$2,100,000', beds: null, baths: 3, sqft: '6,500',
-    type: 'commercial', label: 'Commercial',
-    neighborhood: 'Rego Park'
-  }
-];
-
-/* ── Marker colors ────────────────────────────────────── */
-var COLORS = { single: '#00A651', multi: '#1B2A6B', commercial: '#e67e22' };
-
-function makeIcon(type) {
-  var color = COLORS[type] || '#999';
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="42" viewBox="0 0 32 42">'
-    + '<path d="M16 0C7.163 0 0 7.163 0 16c0 10 16 26 16 26S32 26 32 16C32 7.163 24.837 0 16 0z" fill="' + color + '" stroke="white" stroke-width="2"/>'
-    + '<circle cx="16" cy="16" r="7" fill="white" opacity="0.9"/>'
-    + '</svg>';
-  return L.divIcon({
-    html: svg,
-    iconSize: [32, 42],
-    iconAnchor: [16, 42],
-    popupAnchor: [0, -44],
-    className: ''
-  });
-}
-
-function makePopup(l) {
-  var bedsRow = l.beds ? ('<span>🛏 ' + l.beds + ' Beds</span>') : '';
-  return '<div style="font-family:Inter,Arial,sans-serif;min-width:220px;">'
-    + '<div style="background:' + (COLORS[l.type]||'#333') + ';color:#fff;padding:10px 14px;margin:-1px -1px 0;border-radius:4px 4px 0 0;">'
-    + '<strong style="font-size:.95rem;">' + l.price + '</strong>'
-    + '<div style="font-size:.75rem;opacity:.85;margin-top:2px;">' + l.neighborhood + '</div>'
-    + '</div>'
-    + '<div style="padding:12px 14px;">'
-    + '<div style="font-size:.82rem;color:#333;margin-bottom:10px;line-height:1.4;">📍 ' + l.address + '</div>'
-    + '<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;color:#555;margin-bottom:12px;">'
-    + bedsRow
-    + '<span>🚿 ' + l.baths + ' Bath' + (l.baths !== 1 ? 's' : '') + '</span>'
-    + '<span>📐 ' + l.sqft + ' sqft</span>'
-    + '</div>'
-    + '<div style="display:flex;gap:8px;">'
-    + '<a href="contact.html" style="flex:1;background:#1B2A6B;color:#fff;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:.78rem;font-weight:700;text-align:center;">Schedule Showing</a>'
-    + '<a href="tel:+17188500010" style="background:#00A651;color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.78rem;font-weight:700;">Call</a>'
-    + '</div>'
-    + '</div>'
-    + '</div>';
-}
-
-/* ── Init map ─────────────────────────────────────────── */
-var map = L.map('available-map', {
-  center: [40.695, -73.830],
-  zoom: 12,
-  zoomControl: true,
-  scrollWheelZoom: false   // prevent scroll hijacking on mobile
-});
-
-/* Enable scroll zoom on click/touch inside map */
-map.on('focus', function() { map.scrollWheelZoom.enable(); });
-map.on('blur',  function() { map.scrollWheelZoom.disable(); });
-
-/* Force tile re-render after DOM fully settles */
-setTimeout(function() { map.invalidateSize(); }, 200);
-
-/* OpenStreetMap tiles — free, no API key */
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
-  maxZoom: 19
-}).addTo(map);
-
-/* ── Add markers ──────────────────────────────────────── */
-var markers = [];
-LISTINGS.forEach(function(l) {
-  var m = L.marker([l.lat, l.lng], { icon: makeIcon(l.type) })
-    .bindPopup(makePopup(l), { maxWidth: 280, className: 'gre-popup' })
-    .addTo(map);
-  m._greType = l.type;
-  markers.push(m);
-});
-
-/* Update listing count */
-document.getElementById('avail-count').textContent = LISTINGS.length;
-
-/* ── Filter buttons ───────────────────────────────────── */
-document.querySelectorAll('.map-filter[data-type]').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var type = this.getAttribute('data-type');
-
-    /* update button styles */
-    document.querySelectorAll('.map-filter[data-type]').forEach(function(b) {
-      b.style.background = '#fff';
-      b.style.color = 'var(--navy)';
-      b.style.border = '2px solid var(--border)';
-      b.classList.remove('active');
-    });
-    this.style.background = 'var(--navy)';
-    this.style.color = '#fff';
-    this.style.border = '2px solid var(--navy)';
-    this.classList.add('active');
-
-    /* show/hide markers */
-    var visible = 0;
-    markers.forEach(function(m) {
-      if (type === 'all' || m._greType === type) {
-        if (!map.hasLayer(m)) map.addLayer(m);
-        visible++;
-      } else {
-        if (map.hasLayer(m)) map.removeLayer(m);
-      }
-    });
-    document.getElementById('avail-count').textContent = visible;
-  });
-});
-
-/* ── Popup style injection ─────────────────────────────── */
-var style = document.createElement('style');
-style.textContent = '.gre-popup .leaflet-popup-content-wrapper{padding:0;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);}'
-  + '.gre-popup .leaflet-popup-content{margin:0;}'
-  + '.gre-popup .leaflet-popup-tip{display:none;}';
-document.head.appendChild(style);
-</script>
   <script src="/js/chat-widget.js?v=2" defer></script>
   <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,es,hi,pa,ur,bn',autoDisplay:false},'google_translate_element');}</script>
   <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
