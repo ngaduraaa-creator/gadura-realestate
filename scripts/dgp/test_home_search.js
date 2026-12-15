@@ -86,7 +86,58 @@ const cases = [
   ['58 St Marks Ave, Brooklyn', 'buy', house('58 st marks av', brooklyn)],
   ['600 St Johns Pl, Brooklyn', 'buy', house('600 st johns pl', brooklyn)],
   ['12 Miller Place', 'buy', house('12 miller pl')],
-  ['11527 lefferts', 'buy', house('lefferts', queens)],
+  ['11416 two family', 'buy', zips(11416)],
+  ['11801 two family', 'buy', zips(11801)],
+  ['11706 bayshore', 'buy', zips(11706)],
+  ['11416 new construction', 'buy', zips(11416)],
+  ['11416 apartments with terrace', 'buy', zips(11416)],
+  ['11416 a nice place', 'buy', zips(11416)],
+  ['Broadway in Franklin Square', 'buy', url('Broadway, Franklin Square', 'buy')],
+  ['11375 one bedroom', 'rent', url('11375', 'rent')],
+  ['10701 liberty', 'buy', zips(10701)],
+  ['Main St & Flushing', 'buy', url('Main St, Flushing', 'buy')],
+  ['Jamaica Ave at Richmond Hill', 'buy', url('Jamaica Ave, Richmond Hill', 'buy')],
+  ['Queens Blvd and Forest Hills', 'buy', url('Queens Blvd, Forest Hills', 'buy')],
+  ['Fulton St and Bedford', 'buy', url('Fulton St', 'buy')],
+  ['Eastern Pkwy and Albany', 'rent', url('Eastern Pkwy', 'rent')],
+  ['Church Ave and Coney Island', 'buy', url('Church Ave', 'buy')],
+  ['Fulton St & Nassau', 'buy', url('Fulton St', 'buy')],
+  ['Bedford Ave and Flushing', 'buy', url('Bedford Ave', 'buy')],
+  ['Main St and Roosevelt Flushing', 'buy', url('Main St, Flushing', 'buy')],
+  ['Beach 116th St at Rockaway Park', 'buy', url('Beach 116th St, Rockaway Park', 'buy')],
+  ['Jamaica Ave and Jamaica Estates', 'buy', url('Jamaica Ave, Jamaica Estates', 'buy')],
+  ['Main St and 11354', 'buy', url('Main St 11354', 'buy')],
+['100 A St, Central Islip', 'buy', house('100 a st', url('100 B St, Central Islip', 'buy').match(/&ccz=.*$/)[0])],
+  ['101st Ave a nice house', 'buy', url('101st Ave', 'buy')],
+  ['Liberty Ave a 2 family house', 'buy', url('Liberty Ave', 'buy')],
+  ['home court st brooklyn', 'buy', url('Court St, Brooklyn', 'buy')],
+  ['house with garage Liberty Ave Ozone Park', 'buy', url('Liberty Ave, Ozone Park', 'buy')],
+  ['condo with terrace and pool Queens Blvd Forest Hills', 'buy', url('Queens Blvd, Forest Hills', 'buy')],
+  ['apt 2F 123 Jamaica Avenue', 'buy', url('123 Jamaica Avenue', 'buy')],
+  ['Queens, Nassau and Suffolk, NY', 'buy', url('Queens, Nassau, Suffolk', 'buy')],
+  ['Queens NY, Nassau', 'buy', url('Queens, Nassau', 'buy')],
+  ['Nassau County-Suffolk County', 'buy', url('Nassau, Suffolk', 'buy')],
+  ['Brooklyn, Queens, Long Island', 'buy', url('Brooklyn, Queens, Nassau, Suffolk', 'buy')],
+  ['Queens, Long Island', 'buy', url('Queens, Nassau, Suffolk', 'buy')],
+  ['Park Lane South, Richmond Hill', 'buy', house('park l', url('Richmond Hill', 'buy').match(/&?(ccz=.*)&a_prop/)[1].replace(/^/, '&'))],
+  ['Liberty Ave South Ozone Park', 'buy', url('Liberty Ave, South Ozone Park', 'buy')],
+  ['Hillside & Parsons Blvd', 'buy', url('Parsons Blvd', 'buy')],
+  ['Northern and Bell Blvd Bayside', 'buy', url('Bell Blvd, Bayside', 'buy')],
+  ['Hillside/168th St Jamaica', 'buy', url('168th St, Jamaica', 'buy')],
+  ['corner of Liberty Ave and Lefferts Blvd', 'buy', url('Liberty Ave', 'buy')],
+  ['corner house Liberty Ave', 'buy', url('Liberty Ave', 'buy')],
+  ['between Liberty Ave and 101 Ave', 'buy', url('Liberty Ave', 'buy')],
+  ['Liberty Ave and Lefferts, New York, NY', 'buy', url('Liberty Ave', 'buy')],
+  ['Main St & South Floral Park', 'buy', url('Main St', 'buy')],
+  ['Queens, Nassau with garage', 'buy', url('Queens, Nassau', 'buy')],
+  ['Queens, Nassau 3 bedroom', 'buy', url('Queens, Nassau', 'buy')],
+  ['Nassau, Suffolk under 700k', 'buy', url('Nassau, Suffolk', 'buy')],
+  ['Queens and Long Island homes under $500,000', 'buy', url('Queens, Nassau, Suffolk', 'buy')],
+  ['Queens, Bronx', 'buy', url('Queens and Bronx', 'buy')],
+  ['Queens Blvd and Woodhaven', 'buy', url('Queens Blvd', 'buy')],
+  ['100 Avenue A', 'buy', house('100 avenue a')],
+  ['Home St Bronx', 'buy', url('Home St, Bronx', 'buy')],
+  ['co-op city homes', 'buy', zips(10475)],
   // Places whose names contain a street word
   ['homes in Franklin Square', 'buy', url('Franklin Square', 'buy')],
   ['Franklin Square, NY 11010', 'buy', zips(11010)],
@@ -104,6 +155,9 @@ const cases = [
   // More than one place, or words after the place
   ['Queens, Nassau', 'buy', M + '?ccz=county&county[]=392&county[]=205' + BUY],
   ['Queens, Nassau, Suffolk', 'buy', M + '?ccz=county&county[]=392&county[]=205&county[]=175' + BUY],
+  ['Queens, Nassau, and Suffolk', 'buy', url('Queens, Nassau, Suffolk', 'buy')],
+  ['homes in Queens, Nassau and Suffolk', 'buy', url('Queens, Nassau, Suffolk', 'buy')],
+  ['Queens, Brooklyn and Long Island', 'buy', url('Queens, Brooklyn, Nassau, Suffolk', 'buy')],
   ['Nassau, Long Island', 'buy', M + '?ccz=county&county[]=205' + BUY],
   ['Queens and Brooklyn', 'buy', M + '?ccz=county&county[]=392&county[]=2354' + BUY],
   ['Queens & Long Island', 'buy', M + '?ccz=county&county[]=392&county[]=205&county[]=175' + BUY],
@@ -129,7 +183,10 @@ const cases = [
 assert(url('Jackson Heights', 'buy') !== ADV && url('Jamaica', 'buy') !== ADV && url('Elmont', 'buy') !== ADV);
 const began = Date.now();
 url(','.repeat(5000) + 'x', 'buy'); url('a '.repeat(5000), 'buy'); url('\ud800', 'buy');
-assert(Date.now() - began < 200, 'long input is slow');
+for (const part of ['1', '11418 ', 'and ', 'with ', 'with 1 ', 'with a, ', 'st ', 'ave a ', ', ', '& ', '/', 'under 1', 'south ', 'queens ', '-', '# ', 'apt 1 ']) {
+  for (const lead of ['', 'house with ', 'Main St and ', 'under $']) url(lead + part.repeat(120), 'buy');
+}
+assert(Date.now() - began < 400, 'long input is slow');
 let bad = 0;
 for (const [q, mode, want] of cases) {
   try { assert.strictEqual(url(q, mode), want); } catch (e) { bad++; console.error(`FAIL ${JSON.stringify(q)}\n  got  ${url(q, mode)}\n  want ${want}`); }

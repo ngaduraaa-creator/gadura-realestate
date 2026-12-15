@@ -30,7 +30,7 @@
   // Listings spell street types both ways ("Linden Blvd", "Linden Boulevard"); the tool matches part of a word,
   // so send the letters both spellings share.
   var SHARED = { st: 'st', street: 'st', ave: 'av', av: 'av', avenue: 'av', blvd: 'b', boulevard: 'b', rd: 'r', road: 'r', pl: 'pl', place: 'pl', ln: 'l', lane: 'l', ct: 'c', court: 'c', pkwy: 'p', parkway: 'p', tpke: 't', tpk: 't', turnpike: 't', hwy: 'h', highway: 'h', expy: 'exp', expressway: 'exp', concourse: 'conc' };
-  var BEFORE_STREET = /^(?:on|near|at|in|off|around|by)$/;
+  var BEFORE_STREET = /^(?:on|near|at|in|off|around|by|of|between|corner|intersection|and|&|\/)$/; // "Hillside & Parsons Blvd": the street with a type
   // "St Albans" and "St Marks Ave" are names, not "<something> Street".
   var SAINT = /^(?:albans|james|george|johns?|marks|nicholas|pauls?|peters?|felix|edwards?|francis|charles|lukes|anns|marys|theresas?)$/;
   // Words people put around a place: "3 bedroom house for sale in ..."
@@ -78,23 +78,59 @@
     return region ? lookup(region[1]) : null;
   }
   function isType(words, i) { return STREET.test(words[i] || '') && !(words[i] === 'st' && SAINT.test(words[i + 1] || '')); }
+  // After "Main St and ..." a bare name is usually the cross street ("Fulton St and Bedford"), so only these count as
+  // the neighborhood. Anything else searches the whole street: too many homes is better than the wrong town.
+  var NOT_A_STREET = /^(?:queens|brooklyn|(?:the )?bronx|manhattan|staten island|flushing|(?:south )?richmond hill|(?:south )?ozone park|forest hills|rego park|howard beach|kew gardens(?: hills)?|elmhurst|east elmhurst|jackson heights|queens village|st albans|middle village|glendale|long island city|whitestone|fresh meadows|jamaica (?:estates|hills)|rockaway park|far rockaway|cambria heights|laurelton|springfield gardens|bellerose|douglaston|briarwood|floral park|new hyde park|garden city|franklin square|valley stream|lynbrook)$/;
+// What people add around the place; the search has no box for these. Every repeat is bounded, so odd input stays fast.
+  var WITH_FEATURE = /\b(?:with|w\/) *(?:(?:and|&|an?|\d{1,2}|one|two|car|big|large|nice|private|finished|full|in|unit) +){0,6}(?:garages?|parking|pool|driveway|terrace|balcony|basement|yard|backyard|garden|views?|doorman|elevator|washer|dryer|laundry|fireplace|deck|patio)\b(?:(?: *, *| +and +| *& *)(?:an? +)?(?:garages?|parking|pool|driveway|terrace|balcony|basement|yard|backyard|garden|views?|doorman|elevator|washer|dryer|laundry|fireplace|deck|patio)\b){0,6}/gi;
+  var PRICE = /\b(?:under|below|over|above|up to|less than|max|around|about) +(?:\$ ?\d[\d,.]{0,12}|\d[\d,.]{5,12}|\d[\d.]{0,6}(?= ?[km]))(?: ?(?:k|m|mil|million|thousand)\b)?/gi;
+  function standsAlone(words, i) { // "Broadway", "Avenue U" (but "Liberty Ave a nice house" is Liberty Ave)
+    if (words[i] === 'broadway') return true;
+    var before = words[i - 1];
+    return /^ave(?:nue)?$/.test(words[i] || '') && /^[a-z]$/.test(words[i + 1] || '') && (!before || before === ',' || /^\d[\d-]*[a-z]?$/.test(before) || FILLER.test(before));
+  }
   function core(text) { // "3 bedroom house for sale in Franklin Square" -> "franklin square"
     var words = tidy(text).replace(/,/g, ' , ').split(/ +/);
-    while (words.length > 1 && !named(words.slice(0, 2).join(' ')) && (words[0] === ',' || FILLER.test(words[0]) || (/^\d{1,2}$/.test(words[0]) && FILLER.test(words[1])))) words.shift();
-    while (words.length > 1 && FILLER.test(words[words.length - 1]) && !/^places?$/.test(words[words.length - 1])) words.pop();
+    while (words.length > 1 && !named(words.slice(0, 2).join(' ').replace(/-/g, ' ')) && !(words[0] === 'home' && isType(words, 1) && !isType(words, 2)) && (words[0] === ',' || FILLER.test(words[0]) || (/^\d{1,2}$/.test(words[0]) && FILLER.test(words[1])))) words.shift();
+    var size = /^(?:bedrooms?|beds?|br|bd|baths?|ba|family|families|units?)$/, last;
+    while (words.length > 1 && FILLER.test(words[words.length - 1]) && !standsAlone(words, words.length - 2) && !/^places?$/.test(words[words.length - 1])) {
+      last = words.pop();
+      if (size.test(last) && words.length > 1 && /^\d{1,2}$/.test(words[words.length - 1])) words.pop(); // "Queens, Nassau 3 bedroom"
+    }
     return words.join(' ').replace(/ , /g, ',');
   }
-  function counties(text) { // "Queens, Nassau"
-    var key = tidy(text).replace(/ county/g, '');
-    if (!/^(?:queens|brooklyn|nassau|suffolk)(?:[ ,]+(?:queens|brooklyn|nassau|suffolk))+$/.test(key)) return null;
-    return ['ccz=county'].concat(list('county', key.split(/[ ,]+/).map(function (k) { return COUNTIES[k]; }).join(',')));
+  function counties(text) { // "Queens, Nassau", "Queens, Nassau, and Suffolk, NY"
+    var key = core(text.replace(/-/g, ' '));
+    key = key.replace(/\b(?:county|counties|ny|nyc|new york(?: city)?)\b/g, ' ').replace(/[,&\/+;]|\b(?:and|or|the)\b/g, ' ').replace(/ +/g, ' ').trim();
+    key = key.replace(/\blong island\b/, /nassau|suffolk/.test(key) ? '' : 'nassau suffolk').replace(/ +/g, ' ').trim(); // "Nassau, Long Island" is Nassau
+    key = key.replace(/staten island/g, 'staten_island');
+    if (!/^(?:queens|brooklyn|nassau|suffolk|bronx|manhattan|staten_island)(?: (?:queens|brooklyn|nassau|suffolk|bronx|manhattan|staten_island))+$/.test(key)) return null;
+    return together(key.split(' ').map(function (k) { return lookup(k.replace('_', ' ')); }));
+  }
+  function together(found) { // one search for several areas, or [] when the tool cannot mix them ("Queens, Bronx")
+    if (found.some(function (f) { return !f || f[0] !== found[0][0]; })) return [];
+    return [found[0][0]].concat(found.reduce(function (all, f) { return all.concat(f.slice(1)); }, []).filter(function (v, i, all) { return all.indexOf(v) === i; }));
+  }
+  function afterCorner(name, after) { // the area after a cross street: "and Roosevelt Ave, Flushing" -> "flushing"
+    var corner = after.match(/^(?:and|&|at|\/) +(.+)$/);
+    if (!corner) return after;
+    var typed = corner[1].match(/^(?:[^, ]+ +)+?(?:st|street|ave?|avenue|rd|road|blvd|boulevard|pl|place|pkwy|parkway|tpke|turnpike|dr|drive|ln|lane|hwy|highway|expy|expressway)\b(.*)$/);
+    if (typed) return typed[1].replace(/, *(?:new york(?: city)?|nyc?) *(?=,|$)/g, ''); // the state, not Manhattan
+    var zip = corner[1].match(/\b\d{5}\b/);
+    if (zip) return zip[0];
+    var parts = corner[1].split(/ *, */), words = parts[0].replace(STATE, '').split(' ');
+    for (var i = 0; i < words.length; i++) {
+      var town = spelled(words.slice(i).join(' '));
+      var flushingAve = i === 0 && town === 'flushing' && /(?:^broadway| ave?| avenue)$/.test(name); // "Bedford Ave and Flushing"
+      if (i > 0 && /^(?:north|south|east|west|[nsew])$/.test(words[i - 1])) continue; // "South Floral Park" is not Floral Park
+      if (NOT_A_STREET.test(town) && !flushingAve) return town;
+    }
+    return parts.slice(1).filter(function (part) { return !/^(?:new york(?: city)?|nyc?|usa?)$/.test(part); }).join(', ');
   }
   function several(text) { // "Queens and Brooklyn", "11416 / Astoria": all of them, when the tool can mix them
     var parts = text.split(/\s+(?:and|or)\s+|\s*[&\/+;]\s*/i);
     if (parts.length < 2) return null;
-    var found = parts.map(areaOf);
-    if (found.some(function (f) { return !f || f[0] !== found[0][0]; })) return [];
-    return [found[0][0]].concat(found.reduce(function (all, f) { return all.concat(f.slice(1)); }, []).filter(function (v, i, all) { return all.indexOf(v) === i; }));
+    return together(parts.map(areaOf));
   }
   function leadingPlace(text) { // "Ozone Park homes for sale" -> Ozone Park
     var words = tidy(text).replace(/[,-]/g, ' ').split(' ');
@@ -117,22 +153,26 @@
     return null;
   }
   function street(text) { // { house, name, after } for "85-54 106th St Richmond Hill NY", or null
-    var words = tidy(text.replace(/#\s*[\w-]*/g, ' ')).replace(/,/g, ' , ').split(/ +/);
+    var words = tidy(text.replace(/#\s*[\w-]*/g, ' ').replace(/ *& */g, ' & ').replace(/([a-z]) *\/ *(?=[a-z\d])/gi, '$1 / ')).replace(/,/g, ' , ').split(/ +/);
     var start = 0;
     if (/^(?:apt|apartment|unit)$/.test(words[0])) start = words.indexOf(',') + 1;
-    var type = words.findIndex(function (w, n) { return n > start && isType(words, n); });
+    var type = words.findIndex(function (w, n) { return standsAlone(words, n) || (n > start && isType(words, n)); });
     for (var b = type - 1; b >= start; b--) if (BEFORE_STREET.test(words[b])) { start = b + 1; break; } // "house on Liberty Ave"
+    while (type > start + 1 && FILLER.test(words[start]) && !/^\d/.test(words[start])) start++; // "corner house Liberty Ave"
     if (/^\d{1,3}$/.test(words[start] || '') && isType(words, start + 1) && !/^[a-z]$/.test(words[start + 2] || '') && !isType(words, start + 2)) { // "101 Ave"
       return { house: '', name: ordinal(+words[start]) + ' ' + words[start + 1], after: words.slice(start + 2).join(' ') };
     }
     var house = /^\d[\d-]*[a-z]?$/.test(words[start] || '') ? words[start++] : '';
     for (var i = start; i < words.length; i++) {
       if (words[i] === ',') return null;
-      var alone = words[i] === 'broadway' || (/^ave(?:nue)?$/.test(words[i]) && /^[a-z]$/.test(words[i + 1] || ''));
+      var alone = standsAlone(words, i);
       if (!alone && !(i > start && isType(words, i))) continue;
       var end = alone && words[i] !== 'broadway' ? i + 2 : i + 1;
+      if (/^an? (?!(?:st|street)$)|\bwith\b/.test(words.slice(start, end).join(' '))) return null; // "a nice place", "condo with terrace"
       for (var n = start + (house ? 1 : 0); n < end - 1; n++) if (named(words.slice(n, end).join(' '))) return null; // "... Franklin Square" is a town
-      return { house: house, name: words.slice(start, end).join(' '), after: words.slice(end).join(' ') };
+      var name = words.slice(start, end).join(' ');
+      var way = /^(?:north|south|east|west|[nsew])$/.test(words[end] || '') && (words[end + 1] === undefined || words[end + 1] === ',' || /^park (?:lane|ln)$/.test(name)); // "Park Lane South, Richmond Hill"
+      return { house: house, name: name, after: words.slice(way ? end + 1 : end).join(' ') };
     }
     if (house && /^\d+(?:st|nd|rd|th)$/.test(words[start] || '')) return { house: house, name: words[start], after: words.slice(start + 1).join(' ') };
     return null;
@@ -145,7 +185,7 @@
     // Listings store Queens house numbers both as 85-54 and 8554, and the tool only matches the exact spelling.
     // So a number that could be either searches its whole street; a short one ("123 Main St") is searched as typed.
     var exact = found.house && !/-|\d{4}/.test(found.house);
-    var after = found.after.replace(/^(?:and|&|at|\/) +(?:[^, ]+ +(?:st|street|ave?|avenue|rd|road|blvd|boulevard|pl|place|pkwy|parkway|tpke|turnpike)\b|[^, ]+)/, ''); // cross street
+    var after = afterCorner(found.name, found.after);
     var area = areaOf(after) || inBorough(' ' + after) || trailingPlace('x ' + after);
     if (!area && found.house.indexOf('-') > 0) area = lookup('queens');
     var name = found.name.replace(/(^| )(\d{1,3})(?= [a-z]+$)/, function (all, gap, n) { return gap + ordinal(+n); }).replace(/^ave? (?=[a-z]$)/, 'avenue ')
@@ -160,16 +200,14 @@
     if (!text) return mode === 'rent' ? BASE + '?' + extra.join('&') : MAP;
     var mls = text.replace(/[.\s]/g, '').match(/^(?:onekey)?(?:mls)?(?:id|no|number)?[#:]*(?:key)?(\d{6,8})$/i);
     if (mls) return BASE + '?csv_listingID=' + mls[1];
-    var want = core(text.replace(/^(?:apt|apartment|unit)\s*#?[\w-]+\s*,\s*/i, '')), zip = want.match(/^(.+?)[ ,]+(\d{5})(?:-\d{4})?$/);
-    var area = counties(text) || place(text) || place(want) || (zip && place(zip[1]) ? zipParams(zip[2]) : null);
+    var want = core((text.replace(WITH_FEATURE, ' ').replace(PRICE, ' ').trim() || text).replace(/^(?:apt|apartment|unit)\s*#?(?:[\w-]+\s*,\s*|(?:\d+[a-z]?|[a-z])\s+(?=\d))/i, '')), zip = want.match(/^(.+?)[ ,]+(\d{5})(?:-\d{4})?$/);
+    var group = counties(text) || counties(want);
+    if (group && !group.length) return ADVANCED;
+    var area = group || place(text) || place(want) || (zip && place(zip[1]) ? zipParams(zip[2]) : null);
     var both = area ? null : several(want);
     if (both && both.length) area = both;
     var found = area ? null : street(want);
     if (found) return addressUrl(found, mode);
-    var bare = area ? null : want.match(/^\d{5} ([a-z]+(?: [a-z]+)?)$/); // "10701 Liberty": a Queens house number, not a ZIP
-    if (bare && !place(bare[1]) && !STATE.test(' ' + bare[1]) && !FILLER.test(bare[1].split(' ')[0])) {
-      return BASE + '?aw_address=' + encodeURIComponent(bare[1]) + '&' + lookup('queens').join('&');
-    }
     if (!area && !both) {
       area = areaOf(want) || (ABOUT_HOMES.test(text.toLowerCase()) || inBorough(want) ? trailingPlace(want) || leadingPlace(want) : null) || inBorough(want);
     }
