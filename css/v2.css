@@ -91,9 +91,9 @@ p { margin: 0 0 1rem; }
 }
 .btn .plus { color: var(--accent); font-size: 1.2em; font-weight: 400; line-height: 0; transition: transform .25s var(--ease); }
 .btn:hover .plus { transform: rotate(90deg); }
-.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary { background: #007d3c; color: #fff; border-color: #007d3c; }
 .btn-primary .plus { color: #fff; }
-.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: translateY(-2px); }
+.btn-primary:hover { background: #00602e; border-color: #00602e; transform: translateY(-2px); }
 .btn-outline { background: transparent; color: var(--navy-900); border-color: rgba(11,34,64,.35); }
 .btn-outline:hover { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
 .btn-ghost-dark { background: var(--navy-800); color: #fff; border-color: rgba(255,255,255,.18); }
