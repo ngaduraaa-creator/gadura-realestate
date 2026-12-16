@@ -183,8 +183,8 @@
       <input type="number" id="hoa" value="3000" step="100" min="0">
     </div>
     <div>
-      <label for="commission">Commission When You Sell (%)</label>
-      <input type="number" id="commission" value="5" step="0.25" min="0">
+      <label for="commission">Commission When You Sell (%, negotiable)</label>
+      <input type="number" id="commission" placeholder="Type your own" step="0.25" min="0">
     </div>
     <div>
       <label for="appr">Your Guess: Home Price Change (% a year)</label>
@@ -207,6 +207,7 @@
   <h2 id="vAnswer">Calculating...</h2>
   <div class="answer" id="vDelta">—</div>
   <div class="delta" id="vBreak"></div>
+  <div class="delta" id="vNote"></div>
 </div>
 
 <div class="breakdown" id="breakdownContainer">
@@ -223,7 +224,7 @@
 <section style="margin:8px 0 24px">
   <h2 style="font-family:Montserrat;color:var(--navy);font-size:22px;margin-bottom:8px">How the Math Works</h2>
   <p>Both sides start with the same savings and spend the same money each month. If owning costs more than renting, the renter saves the difference. If renting costs more, the renter takes the difference out of those savings. "Growth" is what the savings could earn. Rent, property tax, insurance and upkeep all rise each year by your rent guess. The loan payment stays the same.</p>
-  <p style="margin-top:10px">Buying costs include the mortgage recording tax, the mansion tax from $1 million, and the same estimates the <a href="/calculators/closing-costs.html" style="text-decoration:underline">closing costs calculator</a> uses for title insurance, the attorney, lender fees, inspection, appraisal and recording. Selling costs include your commission, the transfer taxes and $2,500 for an attorney. With less than 20% down, the page adds mortgage insurance at 0.6% a year until the loan falls to 78% of the price.</p>
+  <p style="margin-top:10px">Buying costs include the mortgage recording tax, the mansion tax from $1 million, and the same estimates the <a href="/calculators/closing-costs.html" style="text-decoration:underline">closing costs calculator</a> uses for title insurance, the attorney, lender fees, inspection, appraisal and recording. Selling costs include the transfer taxes and the commission you type. They leave out your attorney's fee when you sell. With less than 20% down, the page adds mortgage insurance at 0.6% a year until the loan falls to 78% of the price.</p>
   <p style="margin-top:10px">Nobody can promise the three guesses. Try lower and higher numbers before you decide. Income tax effects, co-op flip taxes and the Peconic Bay tax in five East End towns of Suffolk are not counted.</p>
   <p style="margin-top:10px">Tax rates: <a href="https://www.tax.ny.gov/pdf/current_forms/mortgage/mt15.pdf" rel="noopener" style="text-decoration:underline">Form MT-15</a>, the <a href="https://www.tax.ny.gov/bus/transfer/rptidx.htm" rel="noopener" style="text-decoration:underline">New York State Tax Department</a> and the <a href="https://www.nyc.gov/site/finance/property/property-real-property-transfer-tax-rptt.page" rel="noopener" style="text-decoration:underline">New York City Department of Finance</a>. Checked December 11, 2026.</p>
 </section>
@@ -273,7 +274,7 @@ function compare(home){
       savings = savings * Math.pow(1 + home.earn, 1 / 12) + own - rent; putIn += own - rent;   // the yearly guess, earned monthly
     }
     const value = home.price * Math.pow(1 + home.change, year);
-    const selling = value * (home.commission / 100 + T.stateTransferRate(value, home.place) + T.cityTransferRate(value, home.place)) + 2500;
+    const selling = value * (home.commission / 100 + T.stateTransferRate(value, home.place) + T.cityTransferRate(value, home.place));
     const growth = savings - putIn, back = value - selling - balance;
     list.push({down, buying, paidToOwn, rentPaid, growth, value, selling, balance, back,
       renting: rentPaid - growth, owning: down + buying + paidToOwn - back});
@@ -284,7 +285,7 @@ function compare(home){
 function run(){
   const missing = !num('price') ? 'a home price' : !num('rent') ? 'a monthly rent' : el('rate').value === '' ? 'an interest rate' : '';
   if (missing) {
-    el('vAnswer').textContent = 'Type ' + missing; el('vDelta').textContent = '—'; el('vBreak').textContent = 'Then the answer shows here.';
+    el('vAnswer').textContent = 'Type ' + missing; el('vDelta').textContent = '—'; el('vBreak').textContent = 'Then the answer shows here.'; el('vNote').textContent = '';
     el('rentTable').innerHTML = ''; el('buyTable').innerHTML = '';
     el('rentScenario').classList.remove('win'); el('buyScenario').classList.remove('win');
     return;
@@ -304,6 +305,7 @@ function run(){
   el('vBreak').textContent = !first ? 'With these numbers, buying does not cost less at any point in 30 years.'
     : stop < 0 ? 'With these numbers, buying starts to cost less in year ' + first + '.'
     : 'With these numbers, buying costs less ' + (stop === first ? 'only in year ' + first : 'from year ' + first + ' to year ' + stop) + '. After that, renting costs less.';
+  el('vNote').textContent = el('commission').value === '' ? 'This leaves out the commission when you sell. Type one above to add it.' : '';
   el('rentScenario').classList.toggle('win', !buyWins);
   el('buyScenario').classList.toggle('win', buyWins);
 
@@ -318,7 +320,7 @@ let wait;
 document.querySelectorAll('input,select').forEach(box => box.addEventListener('input', () => {
   run();
   clearTimeout(wait);
-  wait = setTimeout(() => { el('said').textContent = el('vAnswer').textContent + ': ' + el('vDelta').textContent + '. ' + el('vBreak').textContent; }, 1000);
+  wait = setTimeout(() => { el('said').textContent = el('vAnswer').textContent + ': ' + el('vDelta').textContent + '. ' + el('vBreak').textContent + ' ' + el('vNote').textContent; }, 1000);
 }));
 run();
 </script>
