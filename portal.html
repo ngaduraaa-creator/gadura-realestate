@@ -232,6 +232,11 @@
 .card-img.img-error    { object-fit: contain; padding: 24px; background: var(--off-white); opacity: 1; }
 .listing-card:hover .card-img { transform: scale(1.05); }
 
+/* No photo: plain navy panel with a house outline */
+.card-img-wrap.no-photo { aspect-ratio: 2 / 1; background: linear-gradient(160deg, #2c3f8f 0%, var(--navy) 70%); }
+.card-img-wrap.no-photo::before { display: none; }
+.no-photo-icon { position: absolute; top: 14%; left: 50%; width: 54px; height: 54px; margin-left: -27px; color: rgba(255,255,255,.38); }
+
 /* Skeleton shimmer while loading */
 .card-img-wrap::before {
   content: '';
@@ -659,7 +664,7 @@ body { top: 0 !important; }
     <a href="#sold-section" class="active">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
       Sold by Gadura
-      <span class="jump-count" id="jc-sold">6</span>
+      <span class="jump-count" id="jc-sold">5</span>
     </a>
     <a href="#featured-section">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -679,11 +684,11 @@ body { top: 0 !important; }
   <div class="container">
     <div class="portal-stats-grid">
       <div class="stat-item">
-        <div class="stat-num" id="stat-sold">6</div>
+        <div class="stat-num" id="stat-sold">5</div>
         <div class="stat-label">Properties Sold</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">$5.1M+</div>
+        <div class="stat-num">$4.1M+</div>
         <div class="stat-label">Closed Volume</div>
       </div>
       <div class="stat-item">
@@ -839,7 +844,7 @@ body { top: 0 !important; }
   </h2>
   <p style="color:#555;font-size:.92rem;margin:0 0 14px;">
     Full MLS access powered by OneKey® MLS via IDX Broker.
-    <a href="https://homes.gadurarealestate.com/idx/map/mapsearch&county=Queens&statusCategory=active&srt=newest&statusCategory=active&srt=newest"
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&county[]=205&county[]=175&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest"
        target="_blank" rel="noopener" style="color:#00A651;font-weight:600;"> View full search →</a> ·
     <a href="/map-available.html" style="color:#1B2A6B;">Map search →</a>
   </p>
@@ -850,7 +855,7 @@ body { top: 0 !important; }
 
   <iframe
     id="idx-frame-portal"
-    src="https://homes.gadurarealestate.com/idx/map/mapsearch&statusCategory=active&srt=newest&srt=newest"
+    src="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&county[]=205&county[]=175&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest"
     width="100%" height="820" frameborder="0" scrolling="yes"
     title="Live MLS Search — Queens & Long Island"
     style="display:none;border:none;width:100%;height:820px;border-radius:8px;"
@@ -860,7 +865,7 @@ body { top: 0 !important; }
   <div id="idx-fall-portal" style="display:none;background:#f8f9ff;border:1px solid #dce4ff;border-radius:10px;padding:28px;text-align:center;">
     <p style="font-size:1.05rem;color:#1B2A6B;font-weight:700;margin:0 0 8px;">Live MLS Search — Queens & Long Island</p>
     <p style="color:#555;font-size:.9rem;margin:0 0 18px;">Full MLS access powered by OneKey® MLS via IDX Broker.</p>
-    <a href="https://homes.gadurarealestate.com/idx/map/mapsearch&county=Queens&statusCategory=active&srt=newest&srt=newest"
+    <a href="https://homes.gadurarealestate.com/idx/results/listings?ccz=county&county[]=392&county[]=205&county[]=175&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest"
        target="_blank" rel="noopener"
        style="display:inline-block;background:#00A651;color:#fff;padding:12px 28px;border-radius:6px;font-weight:700;text-decoration:none;font-size:1rem;margin:4px;">
       View Active Listings →
@@ -981,16 +986,16 @@ body { top: 0 !important; }
 const PORTAL_DATA = {
 
   /* ── Section 1: Sold by Gadura Real Estate ── */
+  /* Add photo: only with a picture of that house that we may use. Without one, the card shows a plain panel. */
   sold: [
     {
       id: 'sold-1',
-      address: '87-16 Liberty Ave',
-      city: 'Ozone Park', state: 'NY', zip: '11417',
+      address: '104-16 124th St',
+      city: 'South Richmond Hill', state: 'NY', zip: '11419',
       price: 870000, beds: 4, baths: 3, sqft: 1248,
-      type: '1-Family',
+      type: '2-Family',
       soldDate: 'March 2026',
-      photo: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80&fit=crop',
-      url: 'https://www.zillow.com/homedetails/8716-Liberty-Ave-Ozone-Park-NY-11417/32114564_zpid/',
+      url: 'https://www.zillow.com/homedetails/10416-124th-St-South-Richmond-Hill-NY-11419/32127690_zpid/',
       agent: 'Gaurav Bhardwaj'
     },
     {
@@ -1000,7 +1005,6 @@ const PORTAL_DATA = {
       price: 947000, beds: 7, baths: 4, sqft: 1967,
       type: 'Multi-Family',
       soldDate: 'March 2026',
-      photo: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80&fit=crop',
       url: 'https://www.zillow.com/homedetails/60-Gotham-Ave-Elmont-NY-11003/31178317_zpid/',
       agent: 'Gaurav Bhardwaj'
     },
@@ -1011,7 +1015,6 @@ const PORTAL_DATA = {
       price: 785000, beds: 3, baths: 2, sqft: 1630,
       type: '1-Family',
       soldDate: 'January 2026',
-      photo: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80&fit=crop',
       url: 'https://www.zillow.com/homedetails/9742-85th-St-Ozone-Park-NY-11416/32112533_zpid/',
       agent: 'Gaurav Bhardwaj'
     },
@@ -1022,7 +1025,6 @@ const PORTAL_DATA = {
       price: 720000, beds: 4, baths: 3, sqft: 1100,
       type: '1-Family',
       soldDate: 'December 2025',
-      photo: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&fit=crop',
       url: 'https://www.zillow.com/homedetails/21928-141st-Rd-Springfield-Gardens-NY-11413/32202674_zpid/',
       agent: 'Gaurav Bhardwaj'
     },
@@ -1033,20 +1035,8 @@ const PORTAL_DATA = {
       price: 806000, beds: 4, baths: 3, sqft: 1406,
       type: '1-Family',
       soldDate: 'November 2025',
-      photo: 'https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80&fit=crop',
       url: 'https://www.zillow.com/homedetails/55-Elizabeth-St-Valley-Stream-NY-11580/31235687_zpid/',
       agent: 'Gaurav Bhardwaj'
-    },
-    {
-      id: 'sold-6',
-      address: '104-16 124th St',
-      city: 'South Richmond Hill', state: 'NY', zip: '11419',
-      price: 1150000, beds: 5, baths: 3, sqft: 2100,
-      type: 'Multi-Family',
-      soldDate: 'October 2025',
-      photo: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80&fit=crop',
-      url: 'https://www.zillow.com/homedetails/10416-124th-St-South-Richmond-Hill-NY-11419/32127690_zpid/',
-      agent: 'Nitin Gadura'
     }
   ],
 
@@ -1214,8 +1204,9 @@ function renderCard(listing, type) {
     : '';
 
   /* CTA + View buttons */
-  const ctaBtn = `<a href="${PHONE}" class="btn-cta" aria-label="Call about ${listing.address}">
-    ${phoneIcon()}Interested in seeing this house? Call our office
+  const ctaText = isSold ? 'Selling a home? Call our office' : 'Interested in seeing this house? Call our office';
+  const ctaBtn = `<a href="${PHONE}" class="btn-cta"${isSold ? '' : ` aria-label="Call about ${listing.address}"`}>
+    ${phoneIcon()}${ctaText}
   </a>`;
 
   const viewBtn = listing.url
@@ -1228,11 +1219,15 @@ function renderCard(listing, type) {
   /* Lazy-load placeholer src = tiny transparent SVG */
   const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23eef0f8'/%3E%3C/svg%3E";
 
+  /* Shown when we have no photo of the house */
+  const noPhoto = `<svg class="no-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
+
   return `
 <article class="listing-card card-${type}" role="listitem" data-id="${listing.id}" data-price="${listing.price}" data-type="${listing.type}" data-dom="${listing.daysOnMarket || 0}">
-  <div class="card-img-wrap">
+  <div class="card-img-wrap${listing.photo ? '' : ' no-photo'}">
     ${soldRibbon}
     ${badge}
+    ${listing.photo ? `
     <img
       class="card-img lazy-img"
       src="${placeholder}"
@@ -1240,7 +1235,7 @@ function renderCard(listing, type) {
       data-fallback="${listing.fallbackPhoto || listing.photo || ''}"
       alt="${listing.address}, ${listing.city}, ${listing.state} — ${isSold ? 'Sold' : isFeatured ? 'For Sale' : 'Area listing'}"
       width="800" height="600"
-      loading="lazy" decoding="async">
+      loading="lazy" decoding="async">` : noPhoto}
     <div class="card-price">
       ${fmt(listing.price)}
       ${priceSub}

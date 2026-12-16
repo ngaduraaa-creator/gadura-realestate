@@ -1408,10 +1408,10 @@ function submitAgentForm(e, formId, interest, agentName) {
       <p style="color:#666;font-size:.9rem;">Closed transactions representing buyers and sellers across Queens, Brooklyn, and Long Island.</p>
     </div>
     <div style="background:#f8f9fa;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;min-height:480px;">
-      <iframe src="https://homes.gadurarealestate.com/idx/results/soldpending?status[]=sold" width="100%" height="480" frameborder="0" scrolling="auto" title="Sold Properties" loading="lazy" style="display:block;"></iframe>
+      <iframe src="https://homes.gadurarealestate.com/idx/soldpending" width="100%" height="480" frameborder="0" scrolling="auto" title="Sold Properties" loading="lazy" style="display:block;"></iframe>
     </div>
     <div style="text-align:center;margin-top:20px;">
-      <a href="https://homes.gadurarealestate.com/idx/results/soldpending" target="_blank" rel="noopener" style="display:inline-block;background:#1B2A6B;color:#fff;padding:10px 28px;border-radius:4px;font-weight:600;font-size:.9rem;text-decoration:none;">View All Sold →</a>
+      <a href="https://homes.gadurarealestate.com/idx/soldpending" target="_blank" rel="noopener" style="display:inline-block;background:#1B2A6B;color:#fff;padding:10px 28px;border-radius:4px;font-weight:600;font-size:.9rem;text-decoration:none;">View All Sold →</a>
     </div>
   </div>
 </section>
@@ -1460,7 +1460,7 @@ function submitAgentForm(e, formId, interest, agentName) {
   var entry = zips[day % zips.length];
   var iframe = document.getElementById('featured-zip-iframe');
   var label = document.getElementById('featured-zip-label');
-  if (iframe) iframe.src = 'https://homes.gadurarealestate.com/idx/search/advanced?zipcodeInput[]=' + entry.zip;
+  if (iframe) iframe.src = 'https://homes.gadurarealestate.com/idx/results/listings?ccz=zipcode&zipcode[]=' + entry.zip + '&pt[]=1&pt[]=7&a_propStatus[]=Active&srt=newest';
   if (label) label.textContent = '📍 ' + entry.name + ' (' + entry.zip + ')';
 })();
 </script>

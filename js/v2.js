@@ -83,16 +83,18 @@
     });
   }
 
-  /* ---- IDX search ----
-     NOTE: This IDX Broker account ignores URL filter params on both the map
-     (/idx/map/mapsearch) and results (/idx/results/listings) endpoints —
-     verified 2026-06-25: city / county / bd / tb / hp / pt all return the same
-     unfiltered ~500-listing regional map, and the results endpoint returns a
-     2-listing fallback. So the homepage search is a GATEWAY: the Buy/Rent forms
-     submit natively to the live map search where users refine with the IDX's
-     own (working) in-page filters. To enable true filtered deep-links, fix the
-     IDX Broker account (searchable Areas / Saved Links / MLS feed permissions).
-  */
+  /* ---- Home search ----
+     The search tool ignores area names in the address (city=Ozone+Park), so the typed text is turned into
+     its area codes by js/home-search.js and opened on the results page. Without that script the form still
+     opens the live map search. */
+  document.querySelectorAll('form.hsearch-panel[action*="/idx/map/mapsearch"]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      var field = form.querySelector('input[name="city"]');
+      if (!field || !window.GREHomeSearch) return;
+      e.preventDefault();
+      window.location.href = window.GREHomeSearch.url(field.value, form.getAttribute('data-panel') === 'rent' ? 'rent' : 'buy');
+    });
+  });
 
   /* ---- Scroll reveal ---- */
   var reveals = document.querySelectorAll('.reveal');
