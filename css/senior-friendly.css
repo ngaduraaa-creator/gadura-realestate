@@ -110,9 +110,8 @@ nav[data-gre-breadcrumb] a { margin: 0 !important; padding: 0 !important; font-s
 /* Gold contact buttons on the fair housing page and two home value pages: white words on gold were too faint. */
 a.btn-gold { color: #1a1a2e; }
 
-/* Hindi and Bengali home pages: "Call now" and the line under it were black on black. */
+/* Hindi and Bengali home pages: "Call now" was black on black. */
 .hero-actions .btn-outline.btn-lg { border-color: rgba(255, 255, 255, .6); color: #fff; }
-.hero-trust > span { color: rgba(255, 255, 255, .8); }
 
 /* The page's own name at the end of the blog breadcrumb was almost invisible. */
 .article-breadcrumb span:last-child { color: rgba(255, 255, 255, .85) !important; opacity: 1 !important; }
