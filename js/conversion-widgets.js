@@ -71,15 +71,35 @@
         '<button type="submit" class="gre-qs-btn">Search</button>' +
       '</form>';
 
+    // js/home-search.js holds the search tool's area codes. It loads when someone reaches for the box,
+    // and a search sent before it arrives waits for it.
+    var input = bar.querySelector('.gre-qs-input');
+    var ADVANCED = 'https://homes.gadurarealestate.com/idx/search/advanced';
+    function withSearch(done){
+      if (window.GREHomeSearch) { done(); return; }
+      var sc = document.getElementById('gre-home-search-js');
+      if (!sc) {
+        sc = document.createElement('script');
+        sc.id = 'gre-home-search-js'; sc.src = '/js/home-search.js';
+        sc.addEventListener('error', function(){ sc.remove(); });
+        document.head.appendChild(sc);
+      }
+      sc.addEventListener('load', done);
+      sc.addEventListener('error', done);
+    }
+    ['focus', 'pointerenter', 'touchstart'].forEach(function(type){
+      input.addEventListener(type, function(){ withSearch(function(){}); }, { once: true, passive: true });
+    });
     bar.querySelector('.gre-qs-form').addEventListener('submit', function(e){
       e.preventDefault();
-      var q = bar.querySelector('.gre-qs-input').value.trim();
-      var base = 'https://homes.gadurarealestate.com/idx/map/mapsearch';
-      var url;
-      if (!q) { url = base; }
-      else if (/^\d{5}$/.test(q)) { url = base + '&ccz=zipcode&zipcode=' + q + '&statusCategory=active&srt=newest'; }
-      else { url = base + '?city=' + encodeURIComponent(q) + '&statusCategory=active&srt=newest'; }
-      window.open(url, '_blank', 'noopener');
+      var q = input.value;
+      if (window.GREHomeSearch) { window.open(window.GREHomeSearch.url(q, 'buy'), '_blank', 'noopener'); return; }
+      var tab = window.open('', '_blank'); // opened now, while the browser still allows it
+      if (tab) tab.opener = null;
+      withSearch(function(){
+        var url = window.GREHomeSearch ? window.GREHomeSearch.url(q, 'buy') : ADVANCED;
+        if (tab) tab.location.replace(url); else window.location.href = url;
+      });
     });
 
     // place directly after the header
@@ -175,6 +195,24 @@
     if(hero && hero.nextSibling){
       hero.parentNode.insertBefore(container, hero.nextSibling);
     }
+  })();
+
+  /* ---- EMBEDDED HOME SEARCH ----
+     These frames start hidden and lazy, and Chrome never loads a hidden lazy frame, so they never appeared.
+     Load each one when its section comes near the screen; the page's own script then shows it. */
+  (function(){
+    var frames = document.querySelectorAll('iframe[loading="lazy"][src*="homes.gadurarealestate.com"]');
+    if (!frames.length || !window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        entry.target.querySelectorAll('iframe[loading="lazy"][src*="homes.gadurarealestate.com"]').forEach(function(f){
+          if (getComputedStyle(f).display === 'none') f.loading = 'eager';
+        });
+      });
+    }, { rootMargin: '300px 0px' });
+    frames.forEach(function(f){ if (getComputedStyle(f).display === 'none') io.observe(f.parentElement); });
   })();
 
   /* ---- 5. GA4 TRACKING FOR WIDGETS ---- */
