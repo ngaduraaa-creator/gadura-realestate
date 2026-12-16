@@ -342,7 +342,7 @@ def build_faq(neighborhood: str, month_name: str, year: int, median: int, dom: i
         ),
         (
             f"Who is the best real estate agent for {neighborhood}?",
-            f"Nitin Gadura at Gadura Real Estate LLC is a NYS-licensed agent, client-reviewed on Google and Zillow, and deep {neighborhood} experience. Multilingual representation (English, Hindi, Punjabi, Guyanese Creole). Family-owned brokerage since 2006. Free 30-minute consultation: {PHONE_DISPLAY}.",
+            f"Nitin Gadura at Gadura Real Estate LLC is a NYS-licensed agent, client-reviewed on Google and Zillow. Multilingual representation (English, Hindi, Punjabi, Guyanese Creole). Family-owned brokerage since 2006. Free 30-minute consultation: {PHONE_DISPLAY}.",
         ),
     ]
     html_parts = []
