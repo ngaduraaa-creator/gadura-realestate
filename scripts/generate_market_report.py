@@ -293,7 +293,7 @@ For a free market analysis on a specific {neighborhood} home or block, call <str
   <img src="/images/nitin-gadura-headshot.jpg" alt="Nitin Gadura, Licensed NYS Real Estate Salesperson">
   <div>
     <h3 style="color:var(--navy);margin-bottom:8px;">Want a Free CMA on Your {neighborhood} Home?</h3>
-    <p style="margin-bottom:14px;color:#555;">Nitin Gadura — Licensed NYS Real Estate Salesperson · Gadura Real Estate, LLC<br>Multilingual: English · Hindi · Punjabi · Guyanese Creole<br>Client reviews · $100M+ closed · 500+ families served</p>
+    <p style="margin-bottom:14px;color:#555;">Nitin Gadura — Licensed NYS Real Estate Salesperson · Gadura Real Estate, LLC<br>Multilingual: English · Hindi · Punjabi · Guyanese Creole</p>
     <a class="btn" href="tel:{phone_tel}">📞 Call {phone_display}</a>
   </div>
 </div>
