@@ -33,7 +33,7 @@
 
     var bar = document.createElement('div');
     bar.className = 'urgency-bar';
-    bar.innerHTML = '<span class="urgency-bar__text">Queens &amp; Long Island homes are selling quickly. <a href="/sell.html">Request your complimentary home valuation →</a></span><button class="urgency-bar__close" aria-label="Dismiss">×</button>';
+    bar.innerHTML = '<span class="urgency-bar__text">Thinking of selling in Queens or on Long Island? <a href="/sell.html">Request your complimentary home valuation →</a></span><button class="urgency-bar__close" aria-label="Dismiss">×</button>';
 
     var header = document.querySelector('.site-header') || document.querySelector('header');
     if(header && header.parentNode){

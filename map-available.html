@@ -205,8 +205,8 @@ body { top: 0 !important; }
     <!-- Loading / fallback state -->
     <div id="idx-map-loader" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;background:#f0f4f8;text-align:center;padding:40px;">
       <div style="width:64px;height:64px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:20px;">🗺️</div>
-      <h3 style="color:var(--dark-navy);font-size:1.15rem;margin-bottom:10px;font-family:'Montserrat',sans-serif;">Loading Live MLS Map…</h3>
-      <p style="color:var(--mid-gray);font-size:.88rem;max-width:360px;line-height:1.6;margin-bottom:24px;">Every active listing in Queens &amp; Long Island — updated daily from OneKey® MLS. Filter by price, beds, and property type.</p>
+      <h3 style="color:var(--dark-navy);font-size:1.15rem;margin-bottom:10px;font-family:'Montserrat',sans-serif;">Loading the map…</h3>
+      <p style="color:var(--mid-gray);font-size:.88rem;max-width:360px;line-height:1.6;margin-bottom:24px;">Homes for sale in Queens &amp; Long Island, from OneKey® MLS. Filter by price, beds, and property type.</p>
       <a href="https://homes.gadurarealestate.com/idx/map/mapsearch" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Open Live Map Search →</a>
       <a href="https://homes.gadurarealestate.com/idx/search/advanced" target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="margin-top:10px;">Advanced Search →</a>
     </div>
@@ -219,7 +219,7 @@ body { top: 0 !important; }
       height="820"
       frameborder="0"
       scrolling="yes"
-      title="Live MLS Map Search — Queens &amp; Long Island Homes For Sale"
+      title="Map of Homes For Sale — Queens &amp; Long Island"
       style="display:block;border:none;width:100%;height:820px;position:relative;z-index:3;"
       loading="eager"
       allow="geolocation"
@@ -250,8 +250,8 @@ body { top: 0 !important; }
     if (loader.style.display !== 'none') {
       loader.innerHTML = '<div style="text-align:center;padding:20px;">'
         + '<div style="font-size:3rem;margin-bottom:16px;">🏠</div>'
-        + '<h3 style="color:var(--dark-navy);margin-bottom:10px;font-family:Montserrat,sans-serif;">Live MLS Map Search</h3>'
-        + '<p style="color:var(--mid-gray);margin-bottom:20px;max-width:380px;margin-left:auto;margin-right:auto;line-height:1.6;">Search every active listing in Queens &amp; Long Island — with real-time price, bedroom, and property type filters.</p>'
+        + '<h3 style="color:var(--dark-navy);margin-bottom:10px;font-family:Montserrat,sans-serif;">Map Search</h3>'
+        + '<p style="color:var(--mid-gray);margin-bottom:20px;max-width:380px;margin-left:auto;margin-right:auto;line-height:1.6;">Search homes for sale in Queens &amp; Long Island by price, bedrooms and property type.</p>'
         + '<a href="https://homes.gadurarealestate.com/idx/map/mapsearch" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="display:inline-block;margin-bottom:10px;">Open Live Map Search →</a><br>'
         + '<a href="https://homes.gadurarealestate.com/idx/search/advanced" target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="display:inline-block;">Advanced Search →</a>'
         + '<p style="margin-top:20px;font-size:.75rem;color:var(--mid-gray);">Powered by IDX Broker · OneKey® MLS · Data updates daily</p>'
