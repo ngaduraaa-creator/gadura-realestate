@@ -306,7 +306,7 @@ For a free market analysis on a specific {neighborhood} home or block, call <str
   <li><a href="/neighborhoods/{borough_slug}/{slug}.html">{neighborhood} neighborhood guide</a></li>
   <li><a href="/market-reports/">All market reports</a></li>
   <li><a href="/buy.html">First-time buyer guide for {borough_name}</a></li>
-  <li><a href="/sell.html">Selling your {borough_name} home — full-service vs flat-fee</a></li>
+  <li><a href="/sell.html">Selling your {borough_name} home</a></li>
 </ul>
 
 </div>

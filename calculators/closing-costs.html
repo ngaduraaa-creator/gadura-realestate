@@ -118,8 +118,10 @@
   <input type="text" inputmode="numeric" id="loan" placeholder="$600,000" autocomplete="off">
   <label for="loc">Where is the home?</label>
   <select id="loc"><option value="nyc">New York City (five boroughs)</option><option value="li">Nassau or Suffolk County</option></select>
-  <label for="commission">Commission in the seller's agreement, in percent (negotiable; 5 is only an example)</label>
-  <input type="text" inputmode="decimal" id="commission" value="5" autocomplete="off">
+  <label for="commission">Commission in the seller's listing agreement, in percent (negotiable)</label>
+  <input type="text" inputmode="decimal" id="commission" placeholder="From the listing agreement" autocomplete="off">
+  <label for="lawyer">Seller's attorney fee, in dollars (ask for it in writing)</label>
+  <input type="text" inputmode="numeric" id="lawyer" placeholder="From the attorney" autocomplete="off">
   <div id="flip-box" hidden>
     <label for="flip">Co-op flip tax, in percent (ask the building)</label>
     <input type="text" inputmode="decimal" id="flip" placeholder="0" autocomplete="off">
@@ -136,12 +138,13 @@
       <h3>Seller-Side Costs</h3>
       <div class="total" id="seller-total"></div>
       <div id="seller-rows"></div>
+      <p id="seller-note" style="font-size:14px;margin-top:10px"></p>
     </div>
   </div>
 </div>
 
 <article>
-<p>The taxes follow the official rates. Every other amount on this page is our own planning estimate, not a quote. The totals leave out the down payment, the property tax and insurance your lender collects in advance, and fees that a co-op or condo building charges.</p>
+<p>The taxes follow the official rates. The commission, the seller's attorney fee and any flip tax are the amounts you type. Every other amount on this page is our own planning estimate, not a quote. The totals leave out the down payment, the property tax and insurance your lender collects in advance, and fees that a co-op or condo building charges.</p>
 
 <h2>What the Buyer Pays</h2>
 <table>
@@ -163,10 +166,10 @@
 <h2>What the Seller Pays</h2>
 <table>
   <tr><th>Item</th><th>What to expect</th></tr>
-  <tr><td>New York City transfer tax (RPTT)</td><td>1% of the whole price if it is $500,000 or less. 1.425% of the whole price if it is more than $500,000. Not charged in Nassau or Suffolk.</td></tr>
+  <tr><td>New York City transfer tax (RPTT)</td><td>For one- to three-family homes, condos and co-ops: 1% of the whole price if it is $500,000 or less, or 1.425% if it is more. Not charged in Nassau or Suffolk.</td></tr>
   <tr><td>New York State transfer tax</td><td>0.4% of the price, or 0.65% for a New York City home at $3 million or more</td></tr>
-  <tr><td>Commission</td><td>Negotiable. You agree on it in writing when you list.</td></tr>
-  <tr><td>Seller's attorney</td><td>$1,500–$3,500</td></tr>
+  <tr><td>Broker commission</td><td>Negotiable, and set by your listing agreement</td></tr>
+  <tr><td>Seller's attorney</td><td>Set by the attorney. Ask for the fee in writing before you hire one.</td></tr>
   <tr><td>Co-op flip tax</td><td>Set by the building, if it has one. Ask the managing agent.</td></tr>
   <tr><td>Paying off your loan</td><td>The balance, plus small payoff and recording fees</td></tr>
 </table>
@@ -210,7 +213,7 @@ function showFlip(){el('flip-box').hidden=el('type').value!=='coop';}
 function calc(){
   var p=T.amount(el('price').value),l=T.amount(el('loan').value);
   var type=el('type').value,loc=el('loc').value,coop=type==='coop';
-  var pct=T.amount(el('commission').value),flip=coop?T.amount(el('flip').value):0;
+  var pct=T.amount(el('commission').value),lawyer=T.amount(el('lawyer').value),flip=coop?T.amount(el('flip').value):0;
   var typed=el('loan').value.trim(),unread=typed&&!l&&!/^(\$?0*|none)$/i.test(typed);
   var problem=!p?'Please type the purchase price as a number, for example 800,000.':unread?'Please type the loan as a number, for example 600,000. Leave it empty if you pay cash.':l>p?'The loan is larger than the price. Please check both numbers.':'';
   el('buyer-card').classList.toggle('show',!problem);
@@ -226,8 +229,10 @@ function calc(){
   var seller=[
     ['State transfer tax',p*T.stateTransferRate(p,loc)],
     ['Commission at '+pct+'% (negotiable)',p*pct/100],
-    ['Attorney (estimate)',2500]
+    ['Attorney',lawyer]
   ];
+  // We don't guess these two. Until they are typed, say that the total leaves them out. A typed 0 counts as an answer.
+  var left=[['commission','the commission'],['lawyer',"the attorney's fee"]].filter(function(r){return !T.amount(el(r[0]).value)&&!/^[$\s]*0[.,0]*\s*%?$/.test(el(r[0]).value);}).map(function(r){return r[1];}).join(' and ');
   if(loc==='nyc')seller.unshift(['City transfer tax',p*T.cityTransferRate(p,loc)]);
   if(flip)seller.push(['Co-op flip tax at '+flip+'%',p*flip/100]);
 
@@ -235,7 +240,8 @@ function calc(){
   el('buyer-rows').innerHTML=list(buyer);
   el('seller-total').textContent=fmt(sum(seller));
   el('seller-rows').innerHTML=list(seller);
-  el('said').textContent='Estimate: the buyer pays about '+fmt(sum(buyer))+' and the seller about '+fmt(sum(seller))+'.';
+  el('seller-note').textContent=left?'Not counted yet: '+left+'. Type your own numbers above to add them.':'';
+  el('said').textContent='Estimate: the buyer pays about '+fmt(sum(buyer))+' and the seller about '+fmt(sum(seller))+(left?', not counting '+left:'')+'.';
 }
 el('type').addEventListener('change',showFlip);
 showFlip();
