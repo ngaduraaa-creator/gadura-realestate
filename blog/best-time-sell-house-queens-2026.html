@@ -182,9 +182,9 @@
 .site-nav .logo-link{color:#fff;font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;text-decoration:none;letter-spacing:.01em}
 .site-nav .nav-links{display:flex;align-items:center;gap:1.5rem}
 .site-nav .nav-links a{color:rgba(255,255,255,.85);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:500;text-decoration:none;transition:color .2s}
-.site-nav .nav-links a:hover{color:#22c55e}
-.site-nav .phone-btn{background:#22c55e;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;padding:8px 18px;border-radius:6px;text-decoration:none;white-space:nowrap;transition:background .2s}
-.site-nav .phone-btn:hover{background:#16a34a}
+.site-nav .nav-links a:not(.phone-btn):hover{color:#22c55e}
+.site-nav .phone-btn{background:#15803d;color:#fff!important;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;padding:8px 18px;border-radius:6px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.site-nav .phone-btn:hover{background:#166534;color:#fff}
 .hamburger-btn{display:none;background:none;border:none;cursor:pointer;padding:6px}
 .hamburger-btn span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;border-radius:2px;transition:all .25s}
 
@@ -210,7 +210,7 @@
 .blog-article h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:#1a1f36;margin:1.75rem 0 .75rem;line-height:1.3}
 .blog-article p{margin:0 0 1.15rem}
 .blog-article a{color:#1a1f36;font-weight:600;text-decoration:underline;text-decoration-color:#22c55e;text-underline-offset:3px;transition:color .2s}
-.blog-article a:hover{color:#22c55e}
+.blog-article a:hover{color:#15803d}
 .blog-article ul,.blog-article ol{margin:0 0 1.15rem;padding-left:1.5rem}
 .blog-article li{margin:.4rem 0}
 
@@ -220,7 +220,7 @@
 .toc ul{margin:.75rem 0 0;padding-left:1.25rem}
 .toc li{margin:.4rem 0}
 .toc a{color:#1a1f36;text-decoration:none;font-weight:500;font-size:.95rem}
-.toc a:hover{color:#22c55e;text-decoration:underline}
+.toc a:hover{color:#15803d;text-decoration:underline}
 
 /* Season Cards */
 .season-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:1.25rem 1.5rem;margin:1rem 0}
@@ -237,7 +237,7 @@
 /* Nitin Box */
 .nitin-box{background:linear-gradient(135deg,#1a1f36,#0f1729);color:#fff;padding:1.5rem;border-radius:10px;margin:2rem 0;box-shadow:0 4px 20px rgba(26,31,54,.2)}
 .nitin-box a{color:#22c55e;font-weight:700;text-decoration:none}
-.nitin-box a:hover{text-decoration:underline}
+.blog-article .nitin-box a:hover,.nitin-box a:hover{color:#22c55e;text-decoration:underline}
 
 /* Table */
 table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}
@@ -267,6 +267,7 @@ tr:nth-child(even){background:#f8fafc}
 .btn-cma:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .btn-call{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:#fff;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;padding:12px 28px;border-radius:8px;text-decoration:none;border:2px solid rgba(255,255,255,.7);transition:background .2s,border-color .2s}
 .btn-call:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.blog-article .cta-buttons .btn-call:hover{color:#1a1f36}
 
 /* Footer */
 .site-footer{background:#1a1f36;color:rgba(255,255,255,.7);font-family:'Inter',sans-serif;font-size:.85rem;padding:2.5rem 0 1.5rem;line-height:1.7}

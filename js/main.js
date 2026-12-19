@@ -134,9 +134,25 @@ var greForm = (function(){
     p.appendChild(text('.'));
     return p;
   }
+  /* A drawn check mark. Used only after the form service has accepted a request. */
+  function check(){
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'gre-check');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    path.setAttribute('d', 'M5 13l4.5 4.5L19 8');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '3');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+    return svg;
+  }
   function outcome(c, ok){
     var d = document.createElement('div');
-    d.className = 'form-outcome ' + (ok ? 'form-outcome-ok' : 'form-outcome-fail');
+    d.className = 'form-outcome ' + (ok ? 'form-outcome-ok' : 'form-outcome-fail gre-shake');
     d.setAttribute('role', ok ? 'status' : 'alert');
     d.style.cssText = 'margin-top:12px;padding:16px;border-radius:6px;text-align:left;' +
       (ok ? 'background:#eef6f0;color:#14361f;border:1px solid #9cc7a8;' : 'background:#fdecec;color:#5c1111;border:1px solid #e3a3a3;');
@@ -188,6 +204,7 @@ var greForm = (function(){
       /* The message is much shorter than the form it replaces, so on a phone it
          can end up above the visible screen. Focus it and bring it into view. */
       var box = outcome(contacts, true);
+      box.firstChild.insertBefore(check(), box.firstChild.firstChild);
       form.appendChild(box);
       box.setAttribute('tabindex', '-1');
       box.style.outline = 'none';
@@ -240,6 +257,7 @@ greForm.check = function(form){
       (el.validationMessage || 'Please check this field.');
     el.parentNode.insertBefore(msg, el.nextSibling);
     el.setAttribute('aria-invalid', 'true');
+    el.classList.add('gre-shake'); // senior-tools.js removes it when the movement ends
     el.setAttribute('data-gre-err', id);
     el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + id).replace(/^\s+/, ''));
     if (!first) first = el;

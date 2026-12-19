@@ -98,8 +98,8 @@
   background: transparent !important; color: var(--navy-800) !important; border: 1.5px solid var(--navy-800) !important;
 }
 .v2-skin .btn-secondary:hover, .v2-skin .btn-outline:hover { background: var(--navy-800) !important; color: #fff !important; transform: translateY(-2px); }
-.v2-skin .page-hero .btn-secondary, .v2-skin .page-hero .btn-outline { color: #fff !important; border-color: rgba(255,255,255,.5) !important; }
-.v2-skin .page-hero .btn-secondary:hover { background: #fff !important; color: var(--navy-900) !important; }
+.v2-skin .page-hero .btn-secondary, .v2-skin .page-hero .btn-outline, .v2-skin .rev-contact-card .btn-secondary { color: #fff !important; border-color: rgba(255,255,255,.5) !important; }
+.v2-skin .page-hero .btn-secondary:hover, .v2-skin .rev-contact-card .btn-secondary:hover { background: #fff !important; color: var(--navy-900) !important; }
 
 /* ── Cards — refined surface + lift ───────────────────────────── */
 .v2-skin .platform-card, .v2-skin .testimonial-card, .v2-skin .card,
@@ -126,7 +126,8 @@
 .v2-skin .cta-band, .v2-skin .section[style*="background:#1B2A6B"], .v2-skin .section[style*="background:#0"] {
   background: linear-gradient(135deg, var(--navy-900), var(--navy-700)) !important;
 }
-.v2-skin a:not(.btn):hover { color: var(--gold-dp); }
+/* Not on the green buttons and in the bars, where this green hid the phone number and Call Now. */
+.v2-skin a:not(.btn, .nav-sell, .top-bar a, .floating-cta a, .urgency-bar a, .gre-legal-footer a):hover { color: var(--gold-dp); }
 
 /* ── Convert legacy green accents to v2 gold (consistency on re-skinned pages) ── */
 .v2-skin .page-hero [style*="color:#00A651"], .v2-skin .page-hero [style*="color:#00a651"],
