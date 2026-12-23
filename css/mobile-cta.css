@@ -31,7 +31,7 @@
 }
 
 .floating-cta .cta-call {
-  background: #00A651;
+  background: #007d3c;
   color: #fff;
 }
 
@@ -47,6 +47,15 @@
   }
   body {
     padding-bottom: 70px;
+  }
+  /* Eight Hicksville and Levittown pages: the header wraps on a phone, so let it grow instead of covering the page. */
+  div.gre-top {
+    position: relative;
+  }
+  div.gre-top .gre-wrap {
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 }
 
