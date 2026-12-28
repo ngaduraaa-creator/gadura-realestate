@@ -126,6 +126,9 @@
   padding: 16px 24px;
 }
 
+/* neighborhood-pages.css makes .trust-badge white for dark heroes; this bar is light. */
+.trust-badges .trust-badge { color: #1f2937; }
+
 .trust-badges__inner {
   display: flex;
   align-items: center;
