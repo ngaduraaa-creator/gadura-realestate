@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission Split Calculator: Compare Brokerage Arrangements</title>
+  <meta name="description" content="Compare up to three brokerage arrangements: split, cap, per-deal and monthly fees. Your numbers stay in your browser. Not an offer or an income estimate.">
+  <link rel="canonical" href="https://gadurarealestate.com/join/commission-calculator/">
+  <link rel="icon" href="/images/logo-icon.png" type="image/png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/senior-friendly.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Commission Split Calculator: Compare Brokerage Arrangements">
+  <meta property="og:description" content="Compare up to three brokerage arrangements: split, cap, per-deal and monthly fees. Your numbers stay in your browser. Not an offer or an income estimate.">
+  <meta property="og:url" content="https://gadurarealestate.com/join/commission-calculator/">
+  <meta property="og:site_name" content="Gadura Real Estate">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Editing a /join/ page? See docs/JOIN_EDITING.md in the repository first. -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://gadurarealestate.com/#organization","name":"Gadura Real Estate, LLC","url":"https://gadurarealestate.com/","telephone":"+17188500010","email":"info@gadurarealestate.com","address":{"@type":"PostalAddress","streetAddress":"106-09 101st Ave","addressLocality":"Ozone Park","addressRegion":"NY","postalCode":"11416","addressCountry":"US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gadurarealestate.com/"},{"@type":"ListItem","position":2,"name":"Careers for Agents","item":"https://gadurarealestate.com/join/"},{"@type":"ListItem","position":3,"name":"Commission calculator","item":"https://gadurarealestate.com/join/commission-calculator/"}]}]}</script>
+  <style>
+    .jn-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .jn-narrow{max-width:760px}
+
+    .jn-hero{background:linear-gradient(165deg,#1B2A6B 0%,#0f1a44 100%);color:#fff;padding:clamp(40px,6.5vw,78px) 0 clamp(36px,5.5vw,64px)}
+    .jn-hero .jn-eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#9fb3d9;margin:0 0 16px;font-weight:600}
+    .jn-hero h1{font-size:clamp(1.8rem,4.4vw,3.05rem);line-height:1.11;margin:0 0 18px;max-width:22ch;font-weight:700;letter-spacing:-.015em;color:#fff}
+    .jn-hero .jn-sub{font-size:clamp(1rem,1.8vw,1.17rem);line-height:1.6;color:#dce4f2;max-width:58ch;margin:0 0 10px}
+    .jn-hero .jn-sub strong{color:#fff;font-weight:600}
+    .jn-hero a{color:#9fe6bd}
+    .jn-hero a.jn-btn{color:#fff}
+
+    .jn-paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(26px,3.6vw,38px)}
+    .jn-path{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:22px;text-decoration:none;color:#fff;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .jn-path:hover,.jn-path:focus-visible{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.45);transform:translateY(-2px);color:#fff}
+    .jn-path:focus-visible{outline:3px solid #fff;outline-offset:2px}
+    .jn-path .jn-pt{display:block;font-size:1.1rem;font-weight:700;margin-bottom:7px;letter-spacing:-.01em}
+    .jn-path .jn-pd{display:block;font-size:.92rem;line-height:1.55;color:#cfdaef}
+    .jn-path .jn-pa{display:inline-block;margin-top:13px;font-size:.87rem;font-weight:600;color:#7fe3a8}
+
+    .jn-sec{padding:clamp(36px,5.5vw,62px) 0;border-bottom:1px solid #dde3ec}
+    .jn-sec:last-of-type{border-bottom:0}
+    .jn-sec h2{font-size:clamp(1.32rem,2.8vw,1.9rem);line-height:1.2;margin:0 0 10px;color:#1B2A6B;letter-spacing:-.012em}
+    .jn-sec h3{font-size:clamp(1.05rem,1.9vw,1.22rem);color:#1B2A6B;margin:30px 0 10px}
+    .jn-sec .jn-lead{font-size:1.03rem;line-height:1.68;max-width:68ch;margin:0 0 22px}
+    .jn-sec p,.jn-sec li{line-height:1.7;max-width:68ch}
+    .jn-sec ul,.jn-sec ol{padding-left:1.2rem}
+    .jn-sec li{margin-bottom:7px}
+
+    .jn-plain{background:#f8f9fb;border-left:4px solid #00A651;border-radius:0 12px 12px 0;padding:22px 24px;margin:24px 0 0;max-width:72ch}
+    .jn-plain h3{margin:0 0 12px;font-size:1.04rem;color:#1B2A6B}
+    .jn-plain ul{margin:0;padding-left:1.15rem;line-height:1.8}
+    .jn-plain li{margin-bottom:6px}
+
+    .jn-note{background:#fffaf0;border-left:4px solid #d9a21b;border-radius:0 12px 12px 0;padding:18px 22px;margin:22px 0;max-width:72ch;font-size:.96rem;line-height:1.65}
+    .jn-note strong{color:#7a5a08}
+
+    .jn-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(282px,1fr));gap:18px;margin-top:8px}
+    .jn-card{background:#fff;border:1px solid #dde3ec;border-radius:14px;padding:23px;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(27,42,107,.07);transition:box-shadow .18s ease,transform .18s ease,border-color .18s ease}
+    .jn-card:hover,.jn-card:focus-visible{box-shadow:0 4px 18px rgba(27,42,107,.12);transform:translateY(-3px);border-color:#00A651}
+    .jn-card:focus-visible{outline:3px solid #00A651;outline-offset:2px}
+    .jn-card .jn-tag{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;color:#007d3c;font-weight:700;margin-bottom:10px}
+    .jn-card h3{margin:0 0 9px;font-size:1.08rem;color:#1B2A6B;line-height:1.32}
+    .jn-card p{margin:0;font-size:.93rem;line-height:1.6;color:#5c6475;flex:1;max-width:none}
+    .jn-card .jn-go{margin-top:14px;font-weight:600;color:#007d3c;font-size:.89rem}
+
+    .jn-tbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem}
+    .jn-tbl caption{text-align:left;font-size:.86rem;color:#5c6475;padding-bottom:9px}
+    .jn-tbl th,.jn-tbl td{text-align:left;padding:11px 13px;border-bottom:1px solid #dde3ec;vertical-align:top}
+    .jn-tbl th{background:#eef0f8;color:#1B2A6B;font-weight:700;font-size:.88rem}
+    .jn-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .jn-tbl tr.total td{font-weight:700;background:#f8f9fb;border-top:2px solid #1B2A6B}
+    .jn-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+    .jn-lead-card{display:flex;gap:18px;align-items:flex-start;background:#eef0f8;border-radius:14px;padding:23px 25px;max-width:72ch}
+    .jn-lead-card .jn-init{flex:0 0 56px;height:56px;border-radius:50%;background:#1B2A6B;color:#fff;display:grid;place-items:center;font-size:1.22rem;font-weight:700}
+    .jn-lead-card h3{margin:0 0 4px;font-size:1.08rem;color:#1B2A6B}
+    .jn-lead-card .jn-role{margin:0 0 11px;font-size:.87rem;color:#5c6475;font-weight:600}
+    .jn-lead-card p{margin:0;font-size:.96rem;line-height:1.65}
+
+    .jn-cta{background:#1B2A6B;color:#fff;border-radius:16px;padding:clamp(28px,4.2vw,42px);margin:clamp(32px,4.6vw,50px) 0;text-align:center}
+    .jn-explorer-nudge{margin:14px 0 0;font-size:.95rem;line-height:1.6;opacity:.92}
+    .jn-explorer-nudge a{font-weight:700;text-decoration:underline}
+    .jn-cta h2{color:#fff;margin:0 0 12px;font-size:clamp(1.28rem,2.6vw,1.8rem)}
+    .jn-cta p{color:#dce4f2;max-width:52ch;margin:0 auto 22px;line-height:1.65}
+    .jn-btn{display:inline-block;background:#007d3c;color:#fff;font-weight:700;font-size:1.02rem;padding:15px 34px;border-radius:10px;text-decoration:none;transition:background .18s ease,transform .18s ease;border:0;cursor:pointer}
+    .jn-btn:hover,.jn-btn:focus-visible{background:#00612f;transform:translateY(-1px);color:#fff}
+    .jn-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .jn-cta .jn-alt{display:block;margin-top:16px;font-size:.91rem;color:#aebfdd}
+    .jn-cta .jn-alt a{color:#fff;text-decoration:underline}
+
+    .jn-crumb{font-size:.84rem;color:#5c6475;padding:12px 20px 4px;max-width:1120px;margin:0 auto}
+    .jn-crumb a{color:#1B2A6B}
+
+    .jn-q{border-bottom:1px solid #dde3ec;padding:20px 0}
+    .jn-q:last-child{border-bottom:0}
+    .jn-q h3{margin:0 0 9px;font-size:1.07rem;color:#1B2A6B}
+    .jn-q p{margin:0 0 10px}
+    .jn-q p:last-child{margin-bottom:0}
+
+    .jn-steps{counter-reset:s;list-style:none;padding:0;margin:20px 0}
+    .jn-steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:20px;max-width:68ch}
+    .jn-steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:31px;height:31px;border-radius:50%;background:#1B2A6B;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.92rem}
+    .jn-steps li strong{display:block;color:#1B2A6B;margin-bottom:4px}
+
+    .jn-src{font-size:.88rem;color:#5c6475;line-height:1.6;margin-top:26px;padding-top:18px;border-top:1px solid #dde3ec;max-width:72ch}
+
+    @media (max-width:640px){
+      .jn-paths{grid-template-columns:1fr}
+      .jn-lead-card{flex-direction:column;gap:14px}
+      .jn-plain,.jn-note{border-radius:12px}
+      .jn-steps li{padding-left:40px}
+    }
+  </style>
+  <style>
+    /* /join/ tools: the commission calculator and the first-year planner (same block on both pages). */
+    .jt-tool{max-width:780px;margin:8px 0 0}
+    .jt-tool[hidden],.jt-tool [hidden],.jt-out[hidden]{display:none!important}
+    .jt-set{border:1px solid #c5ccd8;border-radius:12px;padding:16px 20px 6px;margin:0 0 18px;min-width:0}
+    .jt-set legend{font-weight:700;color:#1B2A6B;font-size:1.04rem;padding:0 6px}
+    .jt-field{margin:0 0 16px}
+    .jt-field label{display:block;font-weight:600;line-height:1.45;margin:0 0 4px;max-width:60ch}
+    .jt-hint{display:block;margin:0 0 6px;font-size:.92rem;line-height:1.5;color:#5c6475;max-width:60ch}
+    .jt-warn{color:#7a5a08;font-weight:700}
+    .jt-in{display:flex;align-items:center;gap:8px;max-width:24rem}
+    .jt-in span{font-weight:700;color:#5c6475}
+    .jt-tool input[type=text],.jt-tool select{width:100%;max-width:24rem;min-height:44px;padding:8px 12px;font:inherit;font-size:1rem;color:#1a1a2e;background:#fff;border:2px solid #6b7587;border-radius:8px}
+    .jt-tool input:focus,.jt-tool select:focus{outline:3px solid #00A651;outline-offset:2px}
+    .jt-check{display:flex;align-items:center;gap:12px;min-height:44px;margin:0 0 6px}
+    .jt-check input{flex:0 0 auto;width:24px;height:24px;margin:0;accent-color:#007d3c}
+    .jt-check label{font-weight:600;cursor:pointer;padding:8px 0}
+    .jt-msg{display:block;margin:0 0 6px;color:#b3261e;font-weight:700}
+    .jt-err{border-left:4px solid #b3261e;padding-left:12px}
+    .jt-err input[type=text]{border-color:#b3261e}
+    .jt-errsum{border:3px solid #b3261e;border-radius:10px;padding:16px 20px;margin:0 0 20px;background:#fff}
+    .jt-errsum:focus{outline:3px solid #1B2A6B;outline-offset:3px}
+    .jt-errsum h3{margin:0 0 8px;color:#b3261e;font-size:1.1rem}
+    .jt-errsum ul{margin:0;padding-left:1.2rem;list-style:disc}
+    .jt-errsum a{color:#b3261e;font-weight:700;text-decoration:underline}
+    .jt-actions{display:flex;flex-wrap:wrap;gap:16px 24px;margin:6px 0 14px}
+    .jt-btn{min-height:48px;padding:10px 22px;font:inherit;font-weight:700;font-size:1rem;line-height:1.3;border-radius:10px;border:2px solid #007d3c;background:#007d3c;color:#fff;cursor:pointer}
+    .jt-btn:hover{background:#00612f;border-color:#00612f;color:#fff}
+    .jt-btn:focus-visible{outline:3px solid #1B2A6B;outline-offset:3px}
+    .jt-btn.jt-alt{background:#fff;color:#007d3c}
+    .jt-btn.jt-alt:hover{background:#e8f7ef;color:#00612f}
+    .jt-tool details{margin:0 0 18px}
+    .jt-tool summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700;color:#1B2A6B}
+    .jt-tool summary:focus-visible{outline:3px solid #00A651;outline-offset:2px}
+    .jt-small{font-size:.92rem;color:#5c6475;max-width:68ch;margin:16px 0 0}
+    .jt-status{margin:18px 0 0;font-weight:600;color:#1B2A6B;max-width:68ch}
+    .jt-status:empty{margin:0}
+    .jt-banner{background:#fffaf0;border-left:4px solid #d9a21b;border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0 0;max-width:72ch;font-weight:600}
+    .jt-list{list-style:disc;padding-left:1.3rem}
+    .jt-stack p+p{margin-top:10px}
+    .jt-links a,.jt-call-alt a{color:#1B2A6B;font-weight:600;text-decoration:underline}
+    .jn-tbl tbody th{background:transparent;color:inherit;font-weight:400;font-size:inherit}
+    .jn-tbl tr.jt-sub th,.jn-tbl tr.jt-sub td{font-weight:700}
+    .jn-tbl tr.jt-total th,.jn-tbl tr.jt-total td{font-weight:700;background:#f8f9fb;border-top:2px solid #1B2A6B}
+    .jt-cmp th[scope=row]{min-width:12rem}
+    .jt-cmp td{min-width:8.5rem}
+    .jt-pct{display:block;white-space:normal;font-weight:400;font-size:.86rem;color:#5c6475}
+    .jt-call .jt-call-lead,.jt-call .jt-call-alt{flex:1 1 100%;margin:0;max-width:none}
+    .jt-call .jt-call-lead{font-weight:600}
+    .jt-call .jn-btn:focus-visible{outline-color:#1B2A6B}
+    .jt-nowrap{white-space:nowrap}
+    .jt-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width:640px){.jt-set{padding:14px 14px 4px}.jt-cmp th[scope=row]{position:sticky;left:0;z-index:1;min-width:9rem;background:#fff;box-shadow:1px 0 0 #dde3ec}.jt-cmp caption{position:sticky;left:0;max-width:calc(100vw - 40px)}}
+    @media (forced-colors:active){.jt-set,.jt-errsum,.jt-btn,.jt-tool input[type=text],.jt-tool select{border:2px solid CanvasText}.jt-err{border-left-color:CanvasText}}
+    @media (scripting:none){.jt-fallback{display:none}}
+    @media print{
+      html,body{background:#fff!important;color:#000!important}
+      body{padding-bottom:0!important}
+      #header,.jn-crumb,.jn-callbar,.jt-actions{display:none!important}
+      a{color:#000!important}
+      .jn-hero{background:none!important;color:#000!important}
+      .jn-hero h1,.jn-hero .jn-eyebrow,.jn-hero .jn-sub{color:#000!important}
+      .jn-call,.jn-cta{background:none!important;box-shadow:none!important;border:1px solid #000!important;color:#000!important;break-inside:avoid;page-break-inside:avoid}
+      .jn-call .jn-call-line,.jn-cta h2,.jn-cta p,.jn-cta .jn-alt{color:#000!important}
+      .jn-call .jn-call-num,.jn-btn{background:none!important;color:#000!important;padding:0!important;min-height:0!important;font-weight:700}
+      .jn-scroll{overflow:visible!important}
+      .jt-cmp th[scope=row]{position:static!important;box-shadow:none!important}
+      .jn-tbl tr,.jt-banner,.jt-status{break-inside:avoid;page-break-inside:avoid}
+      .gre-legal-footer{background:none!important;color:#000!important;border-top:1px solid #000}
+      .gre-legal-footer *{color:#000!important;background:none!important}
+    }
+  </style>
+<!-- GRE_GA4_START -->
+<!-- GA4 analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9TM4LDZ7DD"></script>
+<script>
+  var GA_ID = 'G-9TM4LDZ7DD';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', GA_ID, {
+    anonymize_ip: true,
+    send_page_view: true,
+    cookie_flags: 'SameSite=None;Secure'
+  });
+</script>
+<!-- GRE_GA4_END -->
+
+  <style>
+    /* Phone-first call block, end-of-path call block and small-screen call bar.
+       Recruiting pages only. Every tel: link dials the office line and shows the
+       number it dials (scripts/dgp/test_phone_consistency.py). */
+    .jn-call{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;color:#0f1c2e;border-left:5px solid #00A651;border-radius:0 14px 14px 0;padding:16px 20px;margin:26px 0 0;max-width:660px;box-shadow:0 6px 22px rgba(10,20,60,.18)}
+    .jn-call .jn-call-line{flex:1 1 250px;margin:0;max-width:none;font-size:1.04rem;line-height:1.5;font-weight:600;color:#1B2A6B}
+    .jn-call .jn-call-num{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:10px;background:#007d3c;color:#fff;font-size:1.32rem;font-weight:800;line-height:1.2;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+    .jn-call .jn-call-num:hover{background:#00612f;color:#fff}
+    .jn-call .jn-call-num:focus-visible{outline:3px solid #1B2A6B;outline-offset:3px;background:#00612f;color:#fff}
+    .jn-call-path{margin-top:30px;background:#f8f9fb;border:1px solid #dde3ec;border-left:5px solid #00A651;box-shadow:none}
+    .jn-btn-call{background:#007d3c;font-size:1.18rem;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+    .jn-btn-call:hover,.jn-btn-call:focus-visible{background:#00612f}
+    .jn-callbar{display:none}
+    @media (max-width:760px){
+      .jn-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#1B2A6B;color:#fff;box-shadow:0 -4px 16px rgba(5,12,40,.25)}
+      .jn-callbar p{margin:0;max-width:none;font-size:.88rem;line-height:1.3;font-weight:600;color:#fff}
+      .jn-callbar a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:9px;background:#007d3c;color:#fff;font-size:1rem;font-weight:800;text-decoration:none;white-space:nowrap}
+      .jn-callbar a:hover{background:#00612f;color:#fff}
+      .jn-callbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+      body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+      html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+      html.nav-open .jn-callbar{display:none}
+      body:has(input:focus,select:focus,textarea:focus) .jn-callbar{display:none}
+      html.jn-field-focus .jn-callbar{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .jn-call .jn-call-num,.jn-btn-call{transition:none}
+      .jn-btn-call:hover,.jn-btn-call:focus-visible{transform:none}
+      .jn-path,.jn-card,.jn-btn{transition:none;transform:none!important}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img width="200" height="60" fetchpriority="high" src="/images/logo-full.png" alt="Gadura Real Estate LLC" style="height:44px;width:auto;">
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/neighborhoods/">Neighborhoods</a>
+      <a href="/long-island/">Long Island</a>
+      <a href="/homes-for-sale/queens-homes-for-sale.html">Homes For Sale</a>
+      <a href="/home-value/">Home Value</a>
+      <a href="/sell-my-house/">Sell</a>
+      <a href="/blog/">Blog</a>
+      <a href="/join/" aria-current="page">Careers</a>
+      <a href="/listing-alerts.html" class="nav-cta">Free Alerts</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="jn-crumb"><a href="/">Home</a><span aria-hidden="true" style="margin:0 7px;color:#8a94a6">&rsaquo;</span><a href="/join/">Careers for Agents</a><span aria-hidden="true" style="margin:0 7px;color:#8a94a6">&rsaquo;</span><span>Commission calculator</span></nav>
+
+<main>
+
+  <section class="jn-hero">
+    <div class="jn-wrap">
+      <p class="jn-eyebrow">Commission calculator &middot; for licensed agents</p>
+      <h1>Compare what you would keep under different brokerage arrangements</h1>
+      <p class="jn-sub">Describe up to three arrangements &mdash; a split, an optional cap, per-transaction and monthly fees &mdash; and enter your expected gross commission income (GCI) for the year. The calculator shows, in dollars, what each arrangement would cost you and what you would keep.</p>
+      <p class="jn-sub"><strong>This calculator does arithmetic on numbers you type. It is not an offer, it does not describe Gadura Real Estate&rsquo;s terms or any other brokerage&rsquo;s terms, and it does not predict what you will earn.</strong></p>
+      <div class="jn-call">
+        <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+        <a class="jn-call-num" href="tel:+17188500010" data-rec-call="top" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="how-a-split-works">
+    <div class="jn-wrap">
+      <h2 id="how-a-split-works">How a split works</h2>
+      <p>Your share is the percentage of each commission you keep. The brokerage&rsquo;s share is the rest, taken from every commission you close. A cap is the most the brokerage takes from your split in a year: once its share reaches the cap, it takes no more of your split that year. Monthly fees stay the same in a slow year, so they take a bigger part of your income when you close fewer deals, and a flat fee per transaction takes a bigger part of a small commission than of a large one.</p>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="calculator">
+    <div class="jn-wrap">
+      <h2 id="calculator">Compare up to three arrangements</h2>
+      <p class="jn-lead">Enter your year once, then describe each arrangement as it was explained to you. Leave a field blank if it does not apply.</p>
+      <noscript><p>The calculator needs JavaScript to do the arithmetic. The explanation above and the list further down say what it counts and what it leaves out.</p></noscript>
+      <p class="jt-small jt-fallback" id="calc-fallback">If the calculator does not appear here, your browser has not run its script. The explanation above and the list further down say what it counts and what it leaves out.</p>
+      <div class="jt-tool" id="calc-tool" hidden>
+        <div class="jt-errsum" id="calc-errors" tabindex="-1" hidden>
+          <h3>There is a problem</h3>
+          <ul id="calc-error-list"></ul>
+        </div>
+        <form id="calc-form" novalidate>
+          <fieldset class="jt-set">
+            <legend>Your year</legend>
+            <div class="jt-field">
+              <label for="calc-gci">Your expected gross commission income (GCI) for the year, in US dollars</label>
+              <span class="jt-hint" id="calc-gci-hint">Your total commission on closed deals before the brokerage takes anything. You can type 150000, 150,000 or 150k.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-gci" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-gci-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-count">Number of closed transactions (sides) you expect in the year</label>
+              <span class="jt-hint" id="calc-count-hint">Used only for per-transaction fees.</span>
+              <input type="text" id="calc-count" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="calc-count-hint">
+            </div>
+          </fieldset>
+          <fieldset class="jt-set" id="calc-a1">
+            <legend id="calc-a1-legend">Arrangement 1</legend>
+            <div class="jt-field">
+              <label for="calc-a1-label">Label for this arrangement (optional)</label>
+              <span class="jt-hint" id="calc-a1-label-hint">For example, Firm A. Only shown on your screen.</span>
+              <input type="text" id="calc-a1-label" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-label-hint">
+            </div>
+            <div class="jt-field">
+              <label for="calc-a1-share">Share of each commission you keep (%)</label>
+              <span class="jt-hint" id="calc-a1-share-hint">If your split is 70/30 and you keep 70, enter 70.</span>
+              <div class="jt-in"><input type="text" id="calc-a1-share" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-share-hint"><span aria-hidden="true">%</span></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a1-cap">Annual cap on the brokerage&rsquo;s share, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a1-cap-hint">The most the brokerage takes from your split in a year. Leave blank if there is no cap.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a1-cap" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-cap-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a1-fee">Fee per transaction, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a1-fee-hint">Charged on every closed transaction.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a1-fee" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-fee-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a1-monthly">Monthly fees, in US dollars per month (optional)</label>
+              <span class="jt-hint" id="calc-a1-monthly-hint">Desk, technology or other monthly charges added together. Counted for 12 months.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a1-monthly" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-monthly-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a1-annual">Other yearly charges by this brokerage, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a1-annual-hint">For example an annual fee, an insurance charge, or your own estimate of a royalty fee.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a1-annual" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a1-annual-hint"></div>
+            </div>
+          </fieldset>
+          <fieldset class="jt-set" id="calc-a2" hidden>
+            <legend id="calc-a2-legend">Arrangement 2</legend>
+            <div class="jt-field">
+              <label for="calc-a2-label">Label for this arrangement (optional)</label>
+              <span class="jt-hint" id="calc-a2-label-hint">For example, Firm B. Only shown on your screen.</span>
+              <input type="text" id="calc-a2-label" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-label-hint">
+            </div>
+            <div class="jt-field">
+              <label for="calc-a2-share">Share of each commission you keep (%)</label>
+              <span class="jt-hint" id="calc-a2-share-hint">If your split is 70/30 and you keep 70, enter 70.</span>
+              <div class="jt-in"><input type="text" id="calc-a2-share" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-share-hint"><span aria-hidden="true">%</span></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a2-cap">Annual cap on the brokerage&rsquo;s share, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a2-cap-hint">The most the brokerage takes from your split in a year. Leave blank if there is no cap.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a2-cap" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-cap-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a2-fee">Fee per transaction, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a2-fee-hint">Charged on every closed transaction.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a2-fee" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-fee-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a2-monthly">Monthly fees, in US dollars per month (optional)</label>
+              <span class="jt-hint" id="calc-a2-monthly-hint">Desk, technology or other monthly charges added together. Counted for 12 months.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a2-monthly" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-monthly-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a2-annual">Other yearly charges by this brokerage, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a2-annual-hint">For example an annual fee, an insurance charge, or your own estimate of a royalty fee.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a2-annual" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a2-annual-hint"></div>
+            </div>
+            <div class="jt-actions"><button type="button" class="jt-btn jt-alt" data-remove="2">Remove arrangement 2</button></div>
+          </fieldset>
+          <fieldset class="jt-set" id="calc-a3" hidden>
+            <legend id="calc-a3-legend">Arrangement 3</legend>
+            <div class="jt-field">
+              <label for="calc-a3-label">Label for this arrangement (optional)</label>
+              <span class="jt-hint" id="calc-a3-label-hint">For example, Firm C. Only shown on your screen.</span>
+              <input type="text" id="calc-a3-label" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-label-hint">
+            </div>
+            <div class="jt-field">
+              <label for="calc-a3-share">Share of each commission you keep (%)</label>
+              <span class="jt-hint" id="calc-a3-share-hint">If your split is 70/30 and you keep 70, enter 70.</span>
+              <div class="jt-in"><input type="text" id="calc-a3-share" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-share-hint"><span aria-hidden="true">%</span></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a3-cap">Annual cap on the brokerage&rsquo;s share, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a3-cap-hint">The most the brokerage takes from your split in a year. Leave blank if there is no cap.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a3-cap" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-cap-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a3-fee">Fee per transaction, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a3-fee-hint">Charged on every closed transaction.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a3-fee" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-fee-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a3-monthly">Monthly fees, in US dollars per month (optional)</label>
+              <span class="jt-hint" id="calc-a3-monthly-hint">Desk, technology or other monthly charges added together. Counted for 12 months.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a3-monthly" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-monthly-hint"></div>
+            </div>
+            <div class="jt-field">
+              <label for="calc-a3-annual">Other yearly charges by this brokerage, in US dollars (optional)</label>
+              <span class="jt-hint" id="calc-a3-annual-hint">For example an annual fee, an insurance charge, or your own estimate of a royalty fee.</span>
+              <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-a3-annual" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="calc-a3-annual-hint"></div>
+            </div>
+            <div class="jt-actions"><button type="button" class="jt-btn jt-alt" data-remove="3">Remove arrangement 3</button></div>
+          </fieldset>
+          <div class="jt-actions"><button type="button" class="jt-btn jt-alt" id="calc-add">Add another arrangement</button></div>
+
+          <details id="calc-own">
+            <summary>Your own business costs (optional)</summary>
+            <fieldset class="jt-set" aria-describedby="calc-own-hint">
+              <legend>Your own business costs (the same under every arrangement)</legend>
+              <p class="jt-hint" id="calc-own-hint">For example marketing or travel. These do not change the comparison. They show what is left after all your costs.</p>
+              <div class="jt-field">
+                <label for="calc-own-label-1">Cost 1: what it is (optional)</label>
+                <input type="text" id="calc-own-label-1" maxlength="40" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-amount-1">Cost 1: amount per year, in US dollars</label>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-own-amount-1" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-label-2">Cost 2: what it is (optional)</label>
+                <input type="text" id="calc-own-label-2" maxlength="40" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-amount-2">Cost 2: amount per year, in US dollars</label>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-own-amount-2" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-label-3">Cost 3: what it is (optional)</label>
+                <input type="text" id="calc-own-label-3" maxlength="40" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-amount-3">Cost 3: amount per year, in US dollars</label>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-own-amount-3" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-label-4">Cost 4: what it is (optional)</label>
+                <input type="text" id="calc-own-label-4" maxlength="40" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-amount-4">Cost 4: amount per year, in US dollars</label>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-own-amount-4" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-label-5">Cost 5: what it is (optional)</label>
+                <input type="text" id="calc-own-label-5" maxlength="40" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-amount-5">Cost 5: amount per year, in US dollars</label>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-own-amount-5" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-label-6">Cost 6: what it is (optional)</label>
+                <input type="text" id="calc-own-label-6" maxlength="40" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="jt-field">
+                <label for="calc-own-amount-6">Cost 6: amount per year, in US dollars</label>
+                <div class="jt-in"><span aria-hidden="true">$</span><input type="text" id="calc-own-amount-6" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+            </fieldset>
+          </details>
+
+          <div class="jt-actions">
+            <button type="submit" class="jt-btn" id="calc-go">Calculate</button>
+            <button type="button" class="jt-btn jt-alt" id="calc-example">Show an example</button>
+            <button type="button" class="jt-btn jt-alt" id="calc-clear">Clear all</button>
+          </div>
+          <p class="jt-small" id="calc-privacy">What you type stays in this browser tab. Nothing is sent to us or anyone else, and nothing is saved. This page uses Google Analytics to measure visits and how the page is used, such as taps on its call buttons and links (see our <a href="/privacy-policy.html">privacy policy</a>). This page&rsquo;s code does not pass anything you type to Google Analytics.</p>
+        </form>
+        <p class="jt-banner" id="calc-banner" hidden>Example only. These numbers are invented to show how the arithmetic works. They are not typical, they are not Gadura Real Estate&rsquo;s terms, and they are not any real brokerage&rsquo;s terms.</p>
+        <p class="jt-status" id="calc-status" role="status"></p>
+        <div class="jt-out" id="calc-out" hidden>
+          <div class="jn-scroll" role="region" tabindex="0" aria-labelledby="calc-caption">
+          <table class="jn-tbl jt-cmp">
+            <caption id="calc-caption">What you would keep under each arrangement</caption>
+            <thead><tr id="calc-head"></tr></thead>
+            <tbody id="calc-rows"></tbody>
+          </table>
+          </div>
+          <p class="jt-small">Amounts are rounded to the nearest dollar and percentages to one decimal place, each on its own, so rows may not add up exactly.</p>
+          <ul class="jt-list" id="calc-notices"></ul>
+        </div>
+      </div>
+      <div class="jn-note jt-stack" id="calc-limits">
+        <p>These are estimates before taxes and before any costs you did not enter. Real agreements can include terms this calculator does not model. Read the agreement and ask the brokerage to confirm every figure in writing.</p>
+        <p>Nothing here is a promise or guarantee of income, transactions, leads or results, at Gadura Real Estate or anywhere else.</p>
+        <p><strong>Gadura Real Estate does not publish commission terms on this website. If you want ours, ask us directly.</strong></p>
+      </div>
+      <div class="jt-out" id="calc-cta" hidden>
+        <div class="jn-call jn-call-path jt-call">
+          <p class="jt-call-lead">Comparing arrangements is easier with real numbers. We do not publish our terms on this page; ask us directly.</p>
+          <p class="jn-call-line">Interested in joining Gadura Real Estate? Call our office to discuss your options.</p>
+          <a class="jn-btn jn-btn-call" href="tel:+17188500010" data-rec-call="tool-result">Call the office <span class="jt-nowrap">(718) 850-0010</span></a>
+          <p class="jt-call-alt"><a href="/join/contact/" data-rec-cta="calc-to-contact">Or request a conversation</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="leaves-out">
+    <div class="jn-wrap">
+      <h2 id="leaves-out">What this calculator leaves out</h2>
+      <p class="jn-lead">It counts the split, a yearly cap, per-transaction fees, monthly fees for 12 months and other yearly charges. It does not model:</p>
+      <ul class="jt-list">
+        <li>Royalty or franchise fees taken as a percentage of each commission. If one applies to you, enter your own dollar estimate under &ldquo;Other yearly charges&rdquo;.</li>
+        <li>Fees that change once the cap is reached, and caps that reset on your anniversary date rather than over the year you enter.</li>
+        <li>Monthly fees for fewer than 12 months.</li>
+        <li>Team splits, and referral fees you pay out.</li>
+        <li>Sliding or graduated splits that change as you close more.</li>
+        <li>Revenue share or equity programmes.</li>
+        <li>Taxes.</li>
+        <li>Different production under different arrangements: every arrangement uses the same income and the same number of transactions.</li>
+      </ul>
+      <p>It does not save, share or email your results, and it has no presets for any real brokerage, Gadura Real Estate included.</p>
+    </div>
+  </section>
+
+  <section class="jn-sec" aria-labelledby="related">
+    <div class="jn-wrap">
+      <h2 id="related">Related on this site</h2>
+      <ul class="jt-list jt-links">
+        <li><a href="/join/new-agents/#first-year-planner" data-rec-cta="calc-to-planner">Plan your first-year costs</a>: the State, association and MLS fees a new agent pays at the start, with a planner for the costs only you can price.</li>
+        <li><a href="/join/questions-to-ask-a-brokerage/" data-rec-cta="calc-to-questions">38 questions to ask any brokerage, including us</a>: splits, fees, supervision, leads, training and leaving, to put to every firm you talk to.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="jn-wrap">
+    <div class="jn-cta">
+      <h2>Questions about this guide, or about joining Gadura?</h2>
+      <a class="jn-btn jn-btn-call" href="tel:+17188500010" data-rec-call="page-end" aria-label="Call (718) 850-0010, the Gadura Real Estate office">Call our office: (718) 850-0010</a>
+      <span class="jn-alt">Or <a href="/join/contact/" data-rec-cta="calc-to-contact">request a conversation in writing</a></span>
+    </div>
+  </section>
+
+</main>
+
+<!-- GRE_LEGAL_FOOTER_START -->
+<footer class="gre-legal-footer" role="contentinfo" aria-label="Legal and compliance information">
+  <div class="gre-lf-inner">
+    <div class="gre-lf-identity">
+      <p><strong>Gadura Real Estate, LLC</strong> · 106-09 101st Ave, Ozone Park, NY 11416 · <a href="tel:+17188500010">(718) 850-0010</a> · <a href="mailto:info@gadurarealestate.com">info@gadurarealestate.com</a><br>
+      Licensed Real Estate Broker, State of New York · NYS Real Estate Principal Office #109926909 · Supervising Broker: Vinod K. Gadura · Independent, family-owned NY brokerage.</p>
+    </div>
+
+    <div class="gre-lf-logos" aria-label="Membership and compliance marks">
+      <span class="gre-lf-logo">OneKey® MLS — IDX Participant</span>
+      <span class="gre-lf-logo">REALTOR®</span>
+      <span class="gre-lf-logo">Equal Housing Opportunity</span>
+    </div>
+
+    <p class="gre-lf-idx">
+      <strong>IDX/MLS Attribution.</strong> Listing data displayed on this site comes in part from the Internet Data Exchange (IDX) program of OneKey® MLS. Real-estate listings held by brokerage firms other than Gadura Real Estate, LLC are marked with the OneKey® MLS logo or an abbreviated logo, and detailed information includes the name of the listing broker. IDX information is provided exclusively for consumers' personal, non-commercial use and may not be used for any purpose other than to identify prospective properties. Information is deemed reliable but not guaranteed. Listing photographs are copyrighted by the listing broker and displayed under the IDX license; takedown requests honored within 24 hours. © 2026 OneKey® MLS.
+    </p>
+
+    <p class="gre-lf-fh">
+      <strong>Equal Housing Opportunity.</strong> Gadura Real Estate, LLC complies with the federal Fair Housing Act (42 U.S.C. §§3601–3619), New York Human Rights Law §296 (including lawful source of income), and NYC Administrative Code §8-107. We do not discriminate on the basis of race, color, creed, religion, national origin, citizenship or immigration status, sex, sexual orientation, gender identity or expression, age, marital status, familial status, pregnancy, disability, military status, domestic-violence-victim status, or lawful source of income including Section 8 vouchers, CityFHEPS, SSDI, or any other lawful subsidy. All licensees complete the fair housing and implicit-bias continuing education New York requires for license renewal (Real Property Law §441(3)). <a href="/fair-housing.html">Fair Housing policy</a> · <a rel="nofollow" href="https://www.hud.gov/fairhousing">File a HUD complaint</a>.
+    </p>
+
+    <p class="gre-lf-agency">
+      <strong>NY Agency Disclosure (RPL §443):</strong> <a href="/agency-disclosure.html">Read the disclosure</a> · <a rel="nofollow" href="https://dos.ny.gov/buyer-and-seller-disclosure-form-english">Download DOS-1736 (PDF)</a>. <strong>Commissions are negotiable</strong> and are not set by law. Under practice changes that followed the 2024 NAR settlement, an MLS participant working with a buyer must have a written agreement with that buyer before touring a home. If you are currently represented by another broker, this is not a solicitation. <a href="/standard-operating-procedures.html">NY Standard Operating Procedures (RPL §442-h)</a>.
+    </p>
+
+    <p class="gre-lf-dmca">
+      <strong>DMCA (17 U.S.C. §512):</strong> Submit takedown notices to our designated agent at <a href="mailto:info@gadurarealestate.com">info@gadurarealestate.com</a> or (718) 850-0010. <a href="/dmca.html">DMCA policy</a> · <a href="/idx-policy.html">IDX & VOW policy</a>.
+    </p>
+
+    <p class="gre-lf-wire">
+      ⚠ <strong>Wire-Fraud Warning:</strong> Never wire funds based on email instructions. Always verbally confirm wire instructions by calling your attorney or title company at a number you have independently verified. Gadura Real Estate, LLC will never email you wire instructions.
+    </p>
+
+    <ul class="gre-lf-links" aria-label="Legal pages">
+      <li><a href="/privacy-policy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/accessibility.html">Accessibility (WCAG 2.1 AA)</a></li>
+      <li><a href="/fair-housing.html">Fair Housing</a></li>
+      <li><a rel="nofollow" href="https://dos.ny.gov/fair-housing-notice">NYS Housing and Anti-Discrimination Notice</a></li>
+      <li><a href="/agency-disclosure.html">Agency Disclosure</a></li>
+      <li><a href="/standard-operating-procedures.html">Standard Operating Procedures</a></li>
+      <li><a href="/dmca.html">DMCA</a></li>
+      <li><a href="/idx-policy.html">IDX & VOW Policy</a></li>
+      <li><a href="/compliance/">Compliance Hub</a></li>
+    </ul>
+
+    <ul class="gre-lf-links" aria-label="Quick links">
+      <li><a href="/listings/">MLS Search</a></li>
+      <li><a href="/open-houses/">Open Houses</a></li>
+      <li><a href="/past-sales/">Past Sales</a></li>
+      <li><a href="/market-reports/">Market Reports</a></li>
+      <li><a href="/agents/nitin-gadura.html">About Nitin</a></li>
+      <li><a href="/why-choose-a-broker/">Why a Broker</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+
+    <p class="gre-lf-copy">
+      © 2026 Gadura Real Estate, LLC. All rights reserved. Site content (excluding MLS data and listing photographs) is the property of Gadura Real Estate, LLC. Regulated by the New York State Department of State, Division of Licensing Services. <a rel="nofollow" href="https://dos.ny.gov/file-complaint">File a complaint with NY DOS</a>.
+    </p>
+  </div>
+</footer>
+<!-- GRE_LEGAL_FOOTER_END -->
+<div class="jn-callbar">
+  <p>Joining Gadura Real Estate?</p>
+  <a href="tel:+17188500010" data-rec-call="sticky-bar" aria-label="Call the Gadura Real Estate office at (718) 850-0010">(718) 850-0010</a>
+</div>
+<script src="/js/mobile-nav.js" defer></script>
+<script src="/js/recruiting-analytics.js" defer></script>
+<script src="/js/join-tools.js" defer></script>
+<script src="/js/commission-calculator.js" defer></script>
+</body>
+</html>

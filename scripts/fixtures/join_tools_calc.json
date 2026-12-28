@@ -1,0 +1,1545 @@
+{
+ "_note": "Synthetic test vectors for calculator arithmetic. Not the terms of Gadura Real Estate or any brokerage.",
+ "cases": [
+  {
+   "case": {
+    "id": "TC01",
+    "title": "Plain split, no fees",
+    "gci": "100000",
+    "count": "10",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 10000000,
+       "split_before_cap": 3000000,
+       "split_paid": 3000000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 3000000,
+       "kept_after_brokerage": 7000000,
+       "shared_expenses": 0,
+       "kept_after_all": 7000000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$30,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$30,000",
+       "kept_after_brokerage": "$70,000",
+       "kept_after_all": "$70,000",
+       "effective_share": "70.0%",
+       "brokerage_cost_rate": "30.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC02",
+    "title": "Split plus per-transaction and monthly fees",
+    "gci": "100000",
+    "count": "10",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "80",
+      "fee": "500",
+      "monthly": "100"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 10000000,
+       "split_before_cap": 2000000,
+       "split_paid": 2000000,
+       "transaction_fees": 500000,
+       "monthly_fees_x12": 120000,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2620000,
+       "kept_after_brokerage": 7380000,
+       "shared_expenses": 0,
+       "kept_after_all": 7380000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$20,000",
+       "transaction_fees": "$5,000",
+       "monthly_fees_x12": "$1,200",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$26,200",
+       "kept_after_brokerage": "$73,800",
+       "kept_after_all": "$73,800",
+       "effective_share": "73.8%",
+       "brokerage_cost_rate": "26.2%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC03",
+    "title": "Cap reached",
+    "gci": "150000",
+    "count": "12",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "80",
+      "cap": "16000",
+      "fee": "250"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 15000000,
+       "split_before_cap": 3000000,
+       "split_paid": 1600000,
+       "transaction_fees": 300000,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 1900000,
+       "kept_after_brokerage": 13100000,
+       "shared_expenses": 0,
+       "kept_after_all": 13100000,
+       "cap_threshold_gci": 8000000,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$16,000",
+       "transaction_fees": "$3,000",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$19,000",
+       "kept_after_brokerage": "$131,000",
+       "kept_after_all": "$131,000",
+       "effective_share": "87.3%",
+       "brokerage_cost_rate": "12.7%",
+       "cap_status": "reached",
+       "cap_threshold_gci": "$80,000",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC04",
+    "title": "Cap not reached",
+    "gci": "60000",
+    "count": "6",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "80",
+      "cap": "16000",
+      "fee": "250"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 6000000,
+       "split_before_cap": 1200000,
+       "split_paid": 1200000,
+       "transaction_fees": 150000,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 1350000,
+       "kept_after_brokerage": 4650000,
+       "shared_expenses": 0,
+       "kept_after_all": 4650000,
+       "cap_threshold_gci": 8000000,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$12,000",
+       "transaction_fees": "$1,500",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$13,500",
+       "kept_after_brokerage": "$46,500",
+       "kept_after_all": "$46,500",
+       "effective_share": "77.5%",
+       "brokerage_cost_rate": "22.5%",
+       "cap_status": "not_reached",
+       "cap_threshold_gci": "$80,000",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC05",
+    "title": "100% split with fees (cap entered but ignored)",
+    "gci": "80000",
+    "count": "8",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "100",
+      "cap": "10000",
+      "fee": "450",
+      "monthly": "95"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 8000000,
+       "split_before_cap": 0,
+       "split_paid": 0,
+       "transaction_fees": 360000,
+       "monthly_fees_x12": 114000,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 474000,
+       "kept_after_brokerage": 7526000,
+       "shared_expenses": 0,
+       "kept_after_all": 7526000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$0",
+       "transaction_fees": "$3,600",
+       "monthly_fees_x12": "$1,140",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$4,740",
+       "kept_after_brokerage": "$75,260",
+       "kept_after_all": "$75,260",
+       "effective_share": "94.1%",
+       "brokerage_cost_rate": "5.9%",
+       "cap_status": "not_applicable",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": [
+     "arr1:cap_ignored_at_100"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "TC06",
+    "title": "Zero GCI and zero transactions",
+    "gci": "0",
+    "count": "0",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "75",
+      "monthly": "150"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 0,
+       "split_before_cap": 0,
+       "split_paid": 0,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 180000,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 180000,
+       "kept_after_brokerage": -180000,
+       "shared_expenses": 0,
+       "kept_after_all": -180000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$0",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$1,800",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$1,800",
+       "kept_after_brokerage": "−$1,800",
+       "kept_after_all": "−$1,800",
+       "effective_share": "—",
+       "brokerage_cost_rate": "—",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC07",
+    "title": "Costs exceed income (negative result)",
+    "gci": "10000",
+    "count": "2",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "50",
+      "fee": "1000",
+      "monthly": "500",
+      "annual": "1200"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 1000000,
+       "split_before_cap": 500000,
+       "split_paid": 500000,
+       "transaction_fees": 200000,
+       "monthly_fees_x12": 600000,
+       "other_brokerage_charges": 120000,
+       "brokerage_total": 1420000,
+       "kept_after_brokerage": -420000,
+       "shared_expenses": 0,
+       "kept_after_all": -420000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$5,000",
+       "transaction_fees": "$2,000",
+       "monthly_fees_x12": "$6,000",
+       "other_brokerage_charges": "$1,200",
+       "brokerage_total": "$14,200",
+       "kept_after_brokerage": "−$4,200",
+       "kept_after_all": "−$4,200",
+       "effective_share": "−42.0%",
+       "brokerage_cost_rate": "142.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC08",
+    "title": "Rounding tie at the cent (half up)",
+    "gci": "100.01",
+    "count": "1",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "50"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 10001,
+       "split_before_cap": 5001,
+       "split_paid": 5001,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 5001,
+       "kept_after_brokerage": 5000,
+       "shared_expenses": 0,
+       "kept_after_all": 5000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$50",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$50",
+       "kept_after_brokerage": "$50",
+       "kept_after_all": "$50",
+       "effective_share": "50.0%",
+       "brokerage_cost_rate": "50.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC09",
+    "title": "Display rounding ties (half away from zero), positive and negative",
+    "gci": "2469",
+    "count": "1",
+    "shared": [
+     "2469"
+    ],
+    "arrangements": [
+     {
+      "share": "50"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 246900,
+       "split_before_cap": 123450,
+       "split_paid": 123450,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 123450,
+       "kept_after_brokerage": 123450,
+       "shared_expenses": 246900,
+       "kept_after_all": -123450,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$1,235",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$1,235",
+       "kept_after_brokerage": "$1,235",
+       "kept_after_all": "−$1,235",
+       "effective_share": "50.0%",
+       "brokerage_cost_rate": "50.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC10",
+    "title": "Three arrangements, shared expenses, cap reached exactly",
+    "gci": "120000",
+    "count": "10",
+    "shared": [
+     "6000",
+     "3600"
+    ],
+    "arrangements": [
+     {
+      "name": "Arrangement 1",
+      "share": "70"
+     },
+     {
+      "name": "Arrangement 2",
+      "share": "90",
+      "cap": "12000",
+      "fee": "300",
+      "monthly": "50"
+     },
+     {
+      "name": "Arrangement 3",
+      "share": "100",
+      "monthly": "400",
+      "annual": "1500"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 12000000,
+       "split_before_cap": 3600000,
+       "split_paid": 3600000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 3600000,
+       "kept_after_brokerage": 8400000,
+       "shared_expenses": 960000,
+       "kept_after_all": 7440000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$36,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$36,000",
+       "kept_after_brokerage": "$84,000",
+       "kept_after_all": "$74,400",
+       "effective_share": "70.0%",
+       "brokerage_cost_rate": "30.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     },
+     {
+      "arrangement": 2,
+      "name": "Arrangement 2",
+      "cents": {
+       "gci": 12000000,
+       "split_before_cap": 1200000,
+       "split_paid": 1200000,
+       "transaction_fees": 300000,
+       "monthly_fees_x12": 60000,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 1560000,
+       "kept_after_brokerage": 10440000,
+       "shared_expenses": 960000,
+       "kept_after_all": 9480000,
+       "cap_threshold_gci": 12000000,
+       "diff_vs_arrangement_1": 2040000
+      },
+      "display": {
+       "split_paid": "$12,000",
+       "transaction_fees": "$3,000",
+       "monthly_fees_x12": "$600",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$15,600",
+       "kept_after_brokerage": "$104,400",
+       "kept_after_all": "$94,800",
+       "effective_share": "87.0%",
+       "brokerage_cost_rate": "13.0%",
+       "cap_status": "reached",
+       "cap_threshold_gci": "$120,000",
+       "diff_vs_arrangement_1": "+$20,400"
+      }
+     },
+     {
+      "arrangement": 3,
+      "name": "Arrangement 3",
+      "cents": {
+       "gci": 12000000,
+       "split_before_cap": 0,
+       "split_paid": 0,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 480000,
+       "other_brokerage_charges": 150000,
+       "brokerage_total": 630000,
+       "kept_after_brokerage": 11370000,
+       "shared_expenses": 960000,
+       "kept_after_all": 10410000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": 2970000
+      },
+      "display": {
+       "split_paid": "$0",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$4,800",
+       "other_brokerage_charges": "$1,500",
+       "brokerage_total": "$6,300",
+       "kept_after_brokerage": "$113,700",
+       "kept_after_all": "$104,100",
+       "effective_share": "94.8%",
+       "brokerage_cost_rate": "5.3%",
+       "cap_status": "not_applicable",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "+$29,700"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC11",
+    "title": "Cap of $0 (no split paid)",
+    "gci": "50000",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70",
+      "cap": "0"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 5000000,
+       "split_before_cap": 1500000,
+       "split_paid": 0,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 0,
+       "kept_after_brokerage": 5000000,
+       "shared_expenses": 0,
+       "kept_after_all": 5000000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$0",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$0",
+       "kept_after_brokerage": "$50,000",
+       "kept_after_all": "$50,000",
+       "effective_share": "100.0%",
+       "brokerage_cost_rate": "0.0%",
+       "cap_status": "zero_cap",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": [
+     "arr1:zero_cap"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "TC12",
+    "title": "Same terms with and without a cap",
+    "gci": "200000",
+    "count": "15",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "75"
+     },
+     {
+      "share": "75",
+      "cap": "20000"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 20000000,
+       "split_before_cap": 5000000,
+       "split_paid": 5000000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 5000000,
+       "kept_after_brokerage": 15000000,
+       "shared_expenses": 0,
+       "kept_after_all": 15000000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$50,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$50,000",
+       "kept_after_brokerage": "$150,000",
+       "kept_after_all": "$150,000",
+       "effective_share": "75.0%",
+       "brokerage_cost_rate": "25.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     },
+     {
+      "arrangement": 2,
+      "name": "Arrangement 2",
+      "cents": {
+       "gci": 20000000,
+       "split_before_cap": 5000000,
+       "split_paid": 2000000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2000000,
+       "kept_after_brokerage": 18000000,
+       "shared_expenses": 0,
+       "kept_after_all": 18000000,
+       "cap_threshold_gci": 8000000,
+       "diff_vs_arrangement_1": 3000000
+      },
+      "display": {
+       "split_paid": "$20,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$20,000",
+       "kept_after_brokerage": "$180,000",
+       "kept_after_all": "$180,000",
+       "effective_share": "90.0%",
+       "brokerage_cost_rate": "10.0%",
+       "cap_status": "reached",
+       "cap_threshold_gci": "$80,000",
+       "diff_vs_arrangement_1": "+$30,000"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC13",
+    "title": "0% share with a cap",
+    "gci": "40000",
+    "count": "4",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "0",
+      "cap": "25000"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 4000000,
+       "split_before_cap": 4000000,
+       "split_paid": 2500000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2500000,
+       "kept_after_brokerage": 1500000,
+       "shared_expenses": 0,
+       "kept_after_all": 1500000,
+       "cap_threshold_gci": 2500000,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$25,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$25,000",
+       "kept_after_brokerage": "$15,000",
+       "kept_after_all": "$15,000",
+       "effective_share": "37.5%",
+       "brokerage_cost_rate": "62.5%",
+       "cap_status": "reached",
+       "cap_threshold_gci": "$25,000",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC14",
+    "title": "High producer, cap reached early",
+    "gci": "2500000",
+    "count": "60",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "95",
+      "cap": "25000",
+      "fee": "150",
+      "monthly": "75"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 250000000,
+       "split_before_cap": 12500000,
+       "split_paid": 2500000,
+       "transaction_fees": 900000,
+       "monthly_fees_x12": 90000,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 3490000,
+       "kept_after_brokerage": 246510000,
+       "shared_expenses": 0,
+       "kept_after_all": 246510000,
+       "cap_threshold_gci": 50000000,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$25,000",
+       "transaction_fees": "$9,000",
+       "monthly_fees_x12": "$900",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$34,900",
+       "kept_after_brokerage": "$2,465,100",
+       "kept_after_all": "$2,465,100",
+       "effective_share": "98.6%",
+       "brokerage_cost_rate": "1.4%",
+       "cap_status": "reached",
+       "cap_threshold_gci": "$500,000",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC15",
+    "title": "Decimal share and cents everywhere",
+    "gci": "87654.32",
+    "count": "7",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "72.5",
+      "fee": "199.99",
+      "monthly": "49.95"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 8765432,
+       "split_before_cap": 2410494,
+       "split_paid": 2410494,
+       "transaction_fees": 139993,
+       "monthly_fees_x12": 59940,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2610427,
+       "kept_after_brokerage": 6155005,
+       "shared_expenses": 0,
+       "kept_after_all": 6155005,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$24,105",
+       "transaction_fees": "$1,400",
+       "monthly_fees_x12": "$599",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$26,104",
+       "kept_after_brokerage": "$61,550",
+       "kept_after_all": "$61,550",
+       "effective_share": "70.2%",
+       "brokerage_cost_rate": "29.8%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC16",
+    "title": "Formatted input accepted ($, commas, %)",
+    "gci": "$85,000",
+    "count": "6",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "75%",
+      "fee": "$1,250.00"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 8500000,
+       "split_before_cap": 2125000,
+       "split_paid": 2125000,
+       "transaction_fees": 750000,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2875000,
+       "kept_after_brokerage": 5625000,
+       "shared_expenses": 0,
+       "kept_after_all": 5625000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$21,250",
+       "transaction_fees": "$7,500",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$28,750",
+       "kept_after_brokerage": "$56,250",
+       "kept_after_all": "$56,250",
+       "effective_share": "66.2%",
+       "brokerage_cost_rate": "33.8%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC17",
+    "title": "Maximum GCI accepted",
+    "gci": "100000000",
+    "count": "1000",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "99.99",
+      "fee": "1000000"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 10000000000,
+       "split_before_cap": 1000000,
+       "split_paid": 1000000,
+       "transaction_fees": 100000000000,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 100001000000,
+       "kept_after_brokerage": -90001000000,
+       "shared_expenses": 0,
+       "kept_after_all": -90001000000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$10,000",
+       "transaction_fees": "$1,000,000,000",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$1,000,010,000",
+       "kept_after_brokerage": "−$900,010,000",
+       "kept_after_all": "−$900,010,000",
+       "effective_share": "−900.0%",
+       "brokerage_cost_rate": "1000.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC18",
+    "title": "Shorthand: 150k and the word percent",
+    "gci": "150k",
+    "count": "10",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "80 percent",
+      "fee": "0.5k"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 15000000,
+       "split_before_cap": 3000000,
+       "split_paid": 3000000,
+       "transaction_fees": 500000,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 3500000,
+       "kept_after_brokerage": 11500000,
+       "shared_expenses": 0,
+       "kept_after_all": 11500000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$30,000",
+       "transaction_fees": "$5,000",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$35,000",
+       "kept_after_brokerage": "$115,000",
+       "kept_after_all": "$115,000",
+       "effective_share": "76.7%",
+       "brokerage_cost_rate": "23.3%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC19",
+    "title": "Shorthand: 1.25 million with a cap",
+    "gci": "1.25 million",
+    "count": "40",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "90",
+      "cap": "20k"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Arrangement 1",
+      "cents": {
+       "gci": 125000000,
+       "split_before_cap": 12500000,
+       "split_paid": 2000000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2000000,
+       "kept_after_brokerage": 123000000,
+       "shared_expenses": 0,
+       "kept_after_all": 123000000,
+       "cap_threshold_gci": 20000000,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$20,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$20,000",
+       "kept_after_brokerage": "$1,230,000",
+       "kept_after_all": "$1,230,000",
+       "effective_share": "98.4%",
+       "brokerage_cost_rate": "1.6%",
+       "cap_status": "reached",
+       "cap_threshold_gci": "$200,000",
+       "diff_vs_arrangement_1": "—"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "TC20",
+    "title": "The page's illustrative example set (invented values, not typical, not Gadura's terms)",
+    "gci": "90000",
+    "count": "9",
+    "shared": [
+     "4000"
+    ],
+    "arrangements": [
+     {
+      "name": "Example A",
+      "share": "70"
+     },
+     {
+      "name": "Example B",
+      "share": "85",
+      "cap": "18000",
+      "fee": "400",
+      "monthly": "75"
+     },
+     {
+      "name": "Example C",
+      "share": "100",
+      "fee": "500",
+      "monthly": "150",
+      "annual": "600"
+     }
+    ]
+   },
+   "expected": {
+    "results": [
+     {
+      "arrangement": 1,
+      "name": "Example A",
+      "cents": {
+       "gci": 9000000,
+       "split_before_cap": 2700000,
+       "split_paid": 2700000,
+       "transaction_fees": 0,
+       "monthly_fees_x12": 0,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 2700000,
+       "kept_after_brokerage": 6300000,
+       "shared_expenses": 400000,
+       "kept_after_all": 5900000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": null
+      },
+      "display": {
+       "split_paid": "$27,000",
+       "transaction_fees": "$0",
+       "monthly_fees_x12": "$0",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$27,000",
+       "kept_after_brokerage": "$63,000",
+       "kept_after_all": "$59,000",
+       "effective_share": "70.0%",
+       "brokerage_cost_rate": "30.0%",
+       "cap_status": "none",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "—"
+      }
+     },
+     {
+      "arrangement": 2,
+      "name": "Example B",
+      "cents": {
+       "gci": 9000000,
+       "split_before_cap": 1350000,
+       "split_paid": 1350000,
+       "transaction_fees": 360000,
+       "monthly_fees_x12": 90000,
+       "other_brokerage_charges": 0,
+       "brokerage_total": 1800000,
+       "kept_after_brokerage": 7200000,
+       "shared_expenses": 400000,
+       "kept_after_all": 6800000,
+       "cap_threshold_gci": 12000000,
+       "diff_vs_arrangement_1": 900000
+      },
+      "display": {
+       "split_paid": "$13,500",
+       "transaction_fees": "$3,600",
+       "monthly_fees_x12": "$900",
+       "other_brokerage_charges": "$0",
+       "brokerage_total": "$18,000",
+       "kept_after_brokerage": "$72,000",
+       "kept_after_all": "$68,000",
+       "effective_share": "80.0%",
+       "brokerage_cost_rate": "20.0%",
+       "cap_status": "not_reached",
+       "cap_threshold_gci": "$120,000",
+       "diff_vs_arrangement_1": "+$9,000"
+      }
+     },
+     {
+      "arrangement": 3,
+      "name": "Example C",
+      "cents": {
+       "gci": 9000000,
+       "split_before_cap": 0,
+       "split_paid": 0,
+       "transaction_fees": 450000,
+       "monthly_fees_x12": 180000,
+       "other_brokerage_charges": 60000,
+       "brokerage_total": 690000,
+       "kept_after_brokerage": 8310000,
+       "shared_expenses": 400000,
+       "kept_after_all": 7910000,
+       "cap_threshold_gci": null,
+       "diff_vs_arrangement_1": 2010000
+      },
+      "display": {
+       "split_paid": "$0",
+       "transaction_fees": "$4,500",
+       "monthly_fees_x12": "$1,800",
+       "other_brokerage_charges": "$600",
+       "brokerage_total": "$6,900",
+       "kept_after_brokerage": "$83,100",
+       "kept_after_all": "$79,100",
+       "effective_share": "92.3%",
+       "brokerage_cost_rate": "7.7%",
+       "cap_status": "not_applicable",
+       "cap_threshold_gci": "—",
+       "diff_vs_arrangement_1": "+$20,100"
+      }
+     }
+    ],
+    "notices": []
+   }
+  },
+  {
+   "case": {
+    "id": "V01",
+    "title": "GCI missing",
+    "gci": "",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:required"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V02",
+    "title": "Split typed as 70/30",
+    "gci": "90000",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70/30"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "arr1.share:split_format"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V03",
+    "title": "Share over 100",
+    "gci": "90000",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "101"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "arr1.share:over_100"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V04",
+    "title": "Fractional transaction count",
+    "gci": "90000",
+    "count": "2.5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "count:not_whole"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V05",
+    "title": "Negative GCI",
+    "gci": "-5000",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:negative"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V06",
+    "title": "Per-transaction fee but no transaction count",
+    "gci": "90000",
+    "count": "",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     },
+     {
+      "share": "80",
+      "fee": "300"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "count:required_for_fee"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V07",
+    "title": "Three decimal places",
+    "gci": "85000.505",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:decimals"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V08",
+    "title": "Scientific notation",
+    "gci": "1e5",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:not_a_number"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V09",
+    "title": "Above maximum GCI",
+    "gci": "100000000.01",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:too_large"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V10",
+    "title": "Second arrangement started without a share",
+    "gci": "90000",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     },
+     {
+      "monthly": "100"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "arr2.share:required"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V11",
+    "title": "Decimal comma is ambiguous",
+    "gci": "85,50",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:comma_decimal"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V12",
+    "title": "Too many decimals with k",
+    "gci": "92.5555k",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:decimals"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V13",
+    "title": "Currency letters inside the digits",
+    "gci": "1usd5",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:not_a_number"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V14",
+    "title": "Dollar sign inside the digits",
+    "gci": "8$5,000",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:not_a_number"
+    ]
+   }
+  },
+  {
+   "case": {
+    "id": "V15",
+    "title": "Trailing comma after a thousands group",
+    "gci": "1,000,",
+    "count": "5",
+    "shared": [],
+    "arrangements": [
+     {
+      "share": "70"
+     }
+    ]
+   },
+   "expected": {
+    "errors": [
+     "gci:not_a_number"
+    ]
+   }
+  }
+ ]
+}
