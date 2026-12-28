@@ -176,6 +176,21 @@ nav.primary .wrap {
 }
 @media (min-width: 960px) { .mobile-toggle { display: none; } }
 
+/* Small phones: the call button and menu button must both stay on screen. */
+@media (max-width: 480px) {
+  nav.primary .wrap { gap: 0.75rem; }
+  .logo { flex-direction: column; gap: 0; min-width: 0; }
+  .logo .sub { font-size: 0.6rem; letter-spacing: 0.06em; }
+  .nav-cta { gap: 0.35rem; }
+  .nav-cta .btn-sm { padding-left: 0.7rem; padding-right: 0.7rem; }
+  .reviews-lead { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .data-table, .cap-table, .zip-table, .tax-table-wrap { display: block; max-width: 100%; overflow-x: auto; }
+  .cl-item > div { min-width: 0; }
+}
+.agent-card, .stat-card { min-width: 0; overflow-wrap: anywhere; }
+
 /* mobile drawer */
 .mobile-menu {
   display: none;
